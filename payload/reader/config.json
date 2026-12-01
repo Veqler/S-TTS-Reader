@@ -1,0 +1,26 @@
+{
+  "engine": "silero",
+  "model_path": "models/v5_ru.pt",
+  "voice": "kseniya",
+  "speed": 1,
+  "model_sha256": "7ba04d42340fe0398042eed2e0d12d62e23096d626b1b9feff4dcb1309197ab4",
+  "language": "auto",
+  "voices": [
+    "kseniya",
+    "eugene",
+    "xenia"
+  ],
+  "models": {
+    "en": {
+      "model_path": "models/v3_en.pt",
+      "model_sha256": "02b71034d9f13bc4001195017bac9db1c6bb6115e03fea52983e8abcff13b665",
+      "voice": "en_0",
+      "voices": [
+        "en_0",
+        "en_21",
+        "en_11"
+      ]
+    }
+  },
+  "ui_language_protocol": 4
+}

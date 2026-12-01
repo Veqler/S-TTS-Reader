@@ -1,0 +1,118 @@
+{
+  "base": "content/content0/scripts/game/gui/menus/craftingMenu.ws",
+  "output": "payload/mods/modW3TTSSearchCrafting/content/scripts/game/gui/menus/craftingMenu.ws",
+  "release_member": "mods/modW3TTSSearchCrafting/content/scripts/game/gui/menus/craftingMenu.ws",
+  "baseline_lines_sha256": "80f0a64b85ddc4b99e9e9d8cfcb77c9d5962d6e707d152aa8139d67527e16f61",
+  "result_sha256": "f04d3aab291fdab73929735e171a49057e0be138208e664c3fb34ca3dad91579",
+  "encoding": "utf-8",
+  "newline": "CRLF",
+  "trailing_newline": true,
+  "edits": [
+    {
+      "start": 133,
+      "end": 133,
+      "lines": [
+        "\t\tW3TTSUnlockSearchParent();"
+      ]
+    },
+    {
+      "start": 596,
+      "end": 596,
+      "lines": [
+        "\t\t\t\tl_DataFlashObject.SetMemberFlashString(\"w3SearchLocale\", theGame.GetCurrentLocale());",
+        "\t\t\t\tl_DataFlashObject.SetMemberFlashBool(\"w3SearchEnabled\", true);"
+      ]
+    },
+    {
+      "start": 815,
+      "end": 815,
+      "lines": [
+        {
+          "line": 11,
+          "indent": "",
+          "tail": ""
+        },
+        "private var m_w3SearchParentLocked : bool;",
+        {
+          "line": 11,
+          "indent": "",
+          "tail": ""
+        },
+        "function W3TTSUnlockSearchParent()",
+        {
+          "line": 6,
+          "indent": "",
+          "tail": ""
+        },
+        {
+          "line": 131,
+          "indent": "    ",
+          "tail": ""
+        },
+        "    if (!m_w3SearchParentLocked) return;",
+        "    commonMenu = (CR4CommonMenu)theGame.GetGuiManager().GetRootMenu();",
+        "    if (commonMenu) commonMenu.SetLockedInHub(false);",
+        "    m_w3SearchParentLocked = false;"
+      ]
+    },
+    {
+      "start": 816,
+      "end": 816,
+      "lines": [
+        {
+          "line": 11,
+          "indent": "",
+          "tail": ""
+        },
+        "event OnW3TTSAudioCommand(command : string)",
+        {
+          "line": 6,
+          "indent": "",
+          "tail": ""
+        },
+        {
+          "line": 131,
+          "indent": "    ",
+          "tail": ""
+        },
+        "    if (command == \"search_focus\")",
+        {
+          "line": 6,
+          "indent": "    ",
+          "tail": ""
+        },
+        "        Log(\"W3TTS_SEARCH_FOCUS\");",
+        "        commonMenu = (CR4CommonMenu)theGame.GetGuiManager().GetRootMenu();",
+        "        if (commonMenu && !commonMenu.IsLockedInHub())",
+        {
+          "line": 6,
+          "indent": "        ",
+          "tail": ""
+        },
+        "            commonMenu.SetLockedInHub(true);",
+        "            m_w3SearchParentLocked = true;",
+        {
+          "line": 64,
+          "indent": "        ",
+          "tail": ""
+        },
+        {
+          "line": 64,
+          "indent": "    ",
+          "tail": ""
+        },
+        "    else if (command == \"search_blur\") { W3TTSUnlockSearchParent(); Log(\"W3TTS_SEARCH_BLUR\"); }",
+        {
+          "line": 64,
+          "indent": "",
+          "tail": ""
+        },
+        {
+          "line": 64,
+          "indent": "",
+          "tail": ""
+        }
+      ]
+    }
+  ]
+}

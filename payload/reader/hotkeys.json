@@ -1,0 +1,7 @@
+{
+  "game_exe_paths": [],
+  "pause_scan": "0x2B",
+  "stop_scan": "0x1B",
+  "play_scan": "0x1A",
+  "require_no_modifiers": true
+}

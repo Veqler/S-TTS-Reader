@@ -1,0 +1,196 @@
+{
+  "base": "content/content0/scripts/game/gui/menus/inventoryMenu.ws",
+  "output": "payload/mods/modW3TTSSearchInventory/content/scripts/game/gui/menus/inventoryMenu.ws",
+  "release_member": "mods/modW3TTSSearchInventory/content/scripts/game/gui/menus/inventoryMenu.ws",
+  "baseline_lines_sha256": "1d29c2c467ceb87c0178c86e30e262ba0d5dfe584786e6971cf2846d6dee3678",
+  "result_sha256": "48991468775f66176ec7116888446551e961869179e0df06e67dd2ef010f9375",
+  "encoding": "utf-8",
+  "newline": "CRLF",
+  "trailing_newline": false,
+  "edits": [
+    {
+      "start": 231,
+      "end": 232,
+      "lines": [
+        "\t\t_playerInv = new W3TTSSearchInventory in this;"
+      ]
+    },
+    {
+      "start": 369,
+      "end": 369,
+      "lines": [
+        {
+          "line": 13,
+          "indent": "\t",
+          "tail": ""
+        },
+        "        W3TTSInventorySearchLocale();"
+      ]
+    },
+    {
+      "start": 369,
+      "end": 370,
+      "lines": [
+        {
+          "line": 12,
+          "indent": "",
+          "tail": ""
+        }
+      ]
+    },
+    {
+      "start": 1764,
+      "end": 1764,
+      "lines": [
+        "        W3TTSUnlockSearchParent();",
+        "        Log(\"W3TTS_SEARCH_BLUR\");"
+      ]
+    },
+    {
+      "start": 4580,
+      "end": 4580,
+      "lines": [
+        {
+          "line": 13,
+          "indent": "",
+          "tail": ""
+        },
+        "private var m_w3SearchParentLocked : bool;",
+        {
+          "line": 13,
+          "indent": "",
+          "tail": ""
+        },
+        "function W3TTSUnlockSearchParent()",
+        {
+          "line": 6,
+          "indent": "",
+          "tail": ""
+        },
+        "    var commonMenu : CR4CommonMenu;",
+        "    if (!m_w3SearchParentLocked) return;",
+        "    commonMenu = (CR4CommonMenu)theGame.GetGuiManager().GetRootMenu();",
+        "    if (commonMenu) commonMenu.SetLockedInHub(false);",
+        "    m_w3SearchParentLocked = false;",
+        {
+          "line": 12,
+          "indent": "",
+          "tail": ""
+        },
+        {
+          "line": 13,
+          "indent": "",
+          "tail": ""
+        },
+        "event OnW3TTSAudioCommand(command : string)",
+        {
+          "line": 6,
+          "indent": "",
+          "tail": ""
+        },
+        "    var commonMenu : CR4CommonMenu;",
+        "    if (command == \"search_descriptions_on\" || command == \"search_descriptions_off\")",
+        {
+          "line": 6,
+          "indent": "    ",
+          "tail": ""
+        },
+        "        if (_defaultInventoryState != IMS_Shop)",
+        {
+          "line": 6,
+          "indent": "        ",
+          "tail": ""
+        },
+        "            ((W3TTSSearchInventory)_playerInv).W3TTSSetDescriptionProvider(_tooltipDataProvider, command == \"search_descriptions_on\");",
+        "            if (command == \"search_descriptions_on\") updateCurrentTab();",
+        {
+          "line": 12,
+          "indent": "        ",
+          "tail": ""
+        },
+        {
+          "line": 12,
+          "indent": "    ",
+          "tail": ""
+        },
+        {
+          "line": 342,
+          "indent": "    ",
+          "tail": ""
+        },
+        "    if (command == \"search_focus\")",
+        {
+          "line": 6,
+          "indent": "    ",
+          "tail": ""
+        },
+        "        Log(\"W3TTS_SEARCH_FOCUS\");",
+        "        commonMenu = (CR4CommonMenu)theGame.GetGuiManager().GetRootMenu();",
+        "        if (commonMenu && !commonMenu.IsLockedInHub())",
+        {
+          "line": 6,
+          "indent": "        ",
+          "tail": ""
+        },
+        "            commonMenu.SetLockedInHub(true);",
+        "            m_w3SearchParentLocked = true;",
+        {
+          "line": 12,
+          "indent": "        ",
+          "tail": ""
+        },
+        {
+          "line": 12,
+          "indent": "    ",
+          "tail": ""
+        },
+        "    else if (command == \"search_blur\") { W3TTSUnlockSearchParent(); Log(\"W3TTS_SEARCH_BLUR\"); }",
+        {
+          "line": 12,
+          "indent": "",
+          "tail": ""
+        },
+        {
+          "line": 13,
+          "indent": "",
+          "tail": ""
+        },
+        "function W3TTSInventorySearchLocale()",
+        {
+          "line": 6,
+          "indent": "",
+          "tail": ""
+        },
+        "    var moduleObject : CScriptedFlashObject;",
+        "    var callback : CScriptedFlashFunction;",
+        "    moduleObject = m_flashModule.GetMemberFlashObject(\"mcPlayerInventory\");",
+        "    if (moduleObject)",
+        {
+          "line": 6,
+          "indent": "    ",
+          "tail": ""
+        },
+        "        callback = moduleObject.GetMemberFlashFunction(\"setW3SearchLocale\");",
+        "        callback.InvokeSelfOneArg(FlashArgString(theGame.GetCurrentLocale()));",
+        "        callback = moduleObject.GetMemberFlashFunction(\"setW3InventorySearchEnabled\");",
+        "        callback.InvokeSelfOneArg(FlashArgBool(_defaultInventoryState != IMS_Shop));",
+        {
+          "line": 12,
+          "indent": "    ",
+          "tail": ""
+        },
+        {
+          "line": 12,
+          "indent": "",
+          "tail": ""
+        },
+        {
+          "line": 13,
+          "indent": "",
+          "tail": ""
+        },
+        "event OnW3InventorySearchReady() { W3TTSInventorySearchLocale(); }"
+      ]
+    }
+  ]
+}

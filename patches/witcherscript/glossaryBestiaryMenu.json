@@ -1,0 +1,441 @@
+{
+  "base": "content/content0/scripts/game/gui/menus/glossaryBestiaryMenu.ws",
+  "output": "payload/mods/modW3TTSTW3SEBestiary/content/scripts/game/gui/menus/glossaryBestiaryMenu.ws",
+  "release_member": "mods/modW3TTSTW3SEBestiary/content/scripts/game/gui/menus/glossaryBestiaryMenu.ws",
+  "baseline_lines_sha256": "a46e225ae0791253f58d115da1eeb5c78ac9710b3eb5ccc749ffe53e0341708e",
+  "result_sha256": "cf8b489613da2327c32745c4e3589426023616029674402bd0a38ba4a13a3ba8",
+  "encoding": "utf-8",
+  "newline": "CRLF",
+  "trailing_newline": true,
+  "edits": [
+    {
+      "start": 15,
+      "end": 15,
+      "lines": [
+        "\tprivate var m_fxW3SearchLocale : CScriptedFlashFunction;",
+        "\tprivate var m_w3SearchParentLocked : bool;"
+      ]
+    },
+    {
+      "start": 46,
+      "end": 46,
+      "lines": [
+        "\t\tm_fxW3SearchLocale = m_flashModule.GetMemberFlashFunction(\"setW3SearchLocale\");",
+        "\t\tm_fxW3SearchLocale.InvokeSelfOneArg(FlashArgString(theGame.GetCurrentLocale()));"
+      ]
+    },
+    {
+      "start": 77,
+      "end": 78,
+      "lines": [
+        {
+          "line": 77,
+          "indent": "\t\t\t",
+          "tail": ""
+        }
+      ]
+    },
+    {
+      "start": 78,
+      "end": 78,
+      "lines": [
+        "\t\t\tW3TTSCaptureSelectedBestiaryEntry(tag);\t\t\t"
+      ]
+    },
+    {
+      "start": 188,
+      "end": 188,
+      "lines": [
+        "\t\t\tl_DataFlashObject.SetMemberFlashString(\"w3SearchText\", W3TTSSearchDescription(l_creature));"
+      ]
+    },
+    {
+      "start": 484,
+      "end": 484,
+      "lines": [
+        "\t\tW3TTSUnlockSearchParent();"
+      ]
+    },
+    {
+      "start": 499,
+      "end": 499,
+      "lines": [
+        {
+          "line": 10,
+          "indent": "",
+          "tail": ""
+        },
+        {
+          "line": 10,
+          "indent": "",
+          "tail": ""
+        },
+        "\t// Called with the selected creature's GetUniqueScriptTag() value from",
+        "// CR4GlossaryBestiaryMenu.OnEntrySelected. No record-specific tag is baked in.",
+        "function W3TTSCaptureSelectedBestiaryEntry(entryName : name)",
+        {
+          "line": 6,
+          "indent": "",
+          "tail": ""
+        },
+        {
+          "line": 111,
+          "indent": "\t",
+          "tail": ""
+        },
+        {
+          "line": 281,
+          "indent": "\t",
+          "tail": ""
+        },
+        {
+          "line": 280,
+          "indent": "\t",
+          "tail": ""
+        },
+        "\tvar childIndex : int;",
+        "\tvar hasDescriptionGroup : bool;",
+        "\tvar descriptionsGroup : CJournalCreatureDescriptionGroup;",
+        {
+          "line": 10,
+          "indent": "",
+          "tail": ""
+        },
+        "\tcreature = (CJournalCreature)m_journalManager.GetEntryByTag(entryName);",
+        "\tif (!creature)",
+        {
+          "line": 6,
+          "indent": "\t",
+          "tail": ""
+        },
+        "\t\treturn;"
+      ]
+    },
+    {
+      "start": 499,
+      "end": 500,
+      "lines": [
+        {
+          "line": 39,
+          "indent": "\t",
+          "tail": ""
+        }
+      ]
+    },
+    {
+      "start": 501,
+      "end": 502,
+      "lines": [
+        "\t// GetDescription sorts active localized entries using the game menu's own",
+        "\t// ordering rules. Verify the group exists before calling that helper.",
+        "\thasDescriptionGroup = false;",
+        "\tfor (childIndex = 0; childIndex < creature.GetNumChildren(); childIndex += 1)"
+      ]
+    },
+    {
+      "start": 502,
+      "end": 503,
+      "lines": [
+        {
+          "line": 6,
+          "indent": "\t",
+          "tail": ""
+        }
+      ]
+    },
+    {
+      "start": 503,
+      "end": 504,
+      "lines": [
+        "\t\tdescriptionsGroup = (CJournalCreatureDescriptionGroup)creature.GetChild(childIndex);",
+        "\t\tif (descriptionsGroup)",
+        {
+          "line": 6,
+          "indent": "\t\t",
+          "tail": ""
+        },
+        "\t\t\thasDescriptionGroup = true;",
+        {
+          "line": 223,
+          "indent": "\t\t\t",
+          "tail": ""
+        },
+        {
+          "line": 39,
+          "indent": "\t\t",
+          "tail": ""
+        },
+        {
+          "line": 39,
+          "indent": "\t",
+          "tail": ""
+        },
+        "\tif (!hasDescriptionGroup)",
+        {
+          "line": 6,
+          "indent": "\t",
+          "tail": ""
+        },
+        "\t\treturn;",
+        {
+          "line": 39,
+          "indent": "\t",
+          "tail": ""
+        }
+      ]
+    },
+    {
+      "start": 504,
+      "end": 505,
+      "lines": [
+        {
+          "line": 10,
+          "indent": "",
+          "tail": ""
+        }
+      ]
+    },
+    {
+      "start": 505,
+      "end": 506,
+      "lines": [
+        "\ttitle = GetLocStringById(creature.GetNameStringId());",
+        "\tdescription = GetDescription(creature);",
+        "\tif (title == \"\" || description == \"\")",
+        {
+          "line": 6,
+          "indent": "\t",
+          "tail": ""
+        },
+        "\t\treturn;",
+        {
+          "line": 39,
+          "indent": "\t",
+          "tail": ""
+        }
+      ]
+    },
+    {
+      "start": 506,
+      "end": 507,
+      "lines": [
+        {
+          "line": 10,
+          "indent": "",
+          "tail": ""
+        }
+      ]
+    },
+    {
+      "start": 507,
+      "end": 508,
+      "lines": [
+        "\t// Same frame markers consumed by the existing Books TTS reader/session.",
+        "\tLog(\"W3TTS_M0_BEGIN\");",
+        "\tLog(\"W3TTS_M0_TITLE_BEGIN\");",
+        "\tLog(title);",
+        "\tLog(\"W3TTS_M0_TITLE_END\");",
+        "\tLog(\"W3TTS_M0_BODY_BEGIN\");",
+        "\tLog(description);",
+        "\tLog(\"W3TTS_M0_BODY_END\");",
+        "\tLog(\"W3TTS_M0_END\");"
+      ]
+    },
+    {
+      "start": 509,
+      "end": 509,
+      "lines": [
+        {
+          "line": 10,
+          "indent": "",
+          "tail": ""
+        },
+        "// Bestiary screen adapter for the existing P5 reader and TW3SE state channel.",
+        "private var m_w3ttsPlayerToken : string;",
+        {
+          "line": 10,
+          "indent": "",
+          "tail": ""
+        },
+        "event OnW3TTSPlayerPoll(token : string)",
+        {
+          "line": 6,
+          "indent": "",
+          "tail": ""
+        },
+        "\tvar callback : CScriptedFlashFunction;",
+        "\tvar payload : string;",
+        "\tif (token != m_w3ttsPlayerToken)",
+        {
+          "line": 6,
+          "indent": "\t",
+          "tail": ""
+        },
+        "\t\tm_w3ttsPlayerToken = token;",
+        "\t\tLog(\"W3TTS_SHORTCUT_UI|\" + token);",
+        "        Log(\"W3TTS_P5_UI|\" + token);",
+        {
+          "line": 39,
+          "indent": "\t",
+          "tail": ""
+        },
+        "\tpayload = W3TTSBridgeReadState();",
+        "\tcallback = m_flashModule.GetMemberFlashFunction(\"acceptW3TTSProbeState\");",
+        "\tcallback.InvokeSelfOneArg(FlashArgString(payload));",
+        {
+          "line": 39,
+          "indent": "",
+          "tail": ""
+        },
+        {
+          "line": 10,
+          "indent": "",
+          "tail": ""
+        },
+        "event OnW3TTSSeek(payload : string)",
+        {
+          "line": 6,
+          "indent": "",
+          "tail": ""
+        },
+        "\tLog(\"W3TTS_P5_SEEK|\" + payload);",
+        {
+          "line": 39,
+          "indent": "",
+          "tail": ""
+        },
+        {
+          "line": 10,
+          "indent": "",
+          "tail": ""
+        },
+        "event OnW3TTSPlayerDisplayed(payload : string)",
+        {
+          "line": 6,
+          "indent": "",
+          "tail": ""
+        },
+        "\tW3TTSBridgeDiagnostic(\"W3TTS_PLAYER_ACK|\" + payload);",
+        {
+          "line": 39,
+          "indent": "",
+          "tail": ""
+        },
+        {
+          "line": 10,
+          "indent": "",
+          "tail": ""
+        },
+        "function W3TTSUnlockSearchParent()",
+        {
+          "line": 6,
+          "indent": "",
+          "tail": ""
+        },
+        {
+          "line": 480,
+          "indent": "\t",
+          "tail": ""
+        },
+        "\tif (!m_w3SearchParentLocked) return;",
+        "\tcommonMenu = (CR4CommonMenu)theGame.GetGuiManager().GetRootMenu();",
+        "\tif (commonMenu) commonMenu.SetLockedInHub(false);",
+        "\tm_w3SearchParentLocked = false;",
+        {
+          "line": 39,
+          "indent": "",
+          "tail": ""
+        },
+        {
+          "line": 10,
+          "indent": "",
+          "tail": ""
+        },
+        "event OnW3TTSAudioCommand(command : string)",
+        {
+          "line": 6,
+          "indent": "",
+          "tail": ""
+        },
+        {
+          "line": 480,
+          "indent": "\t",
+          "tail": ""
+        },
+        "\tif (command == \"search_focus\")",
+        {
+          "line": 6,
+          "indent": "\t",
+          "tail": ""
+        },
+        "\t\tcommonMenu = (CR4CommonMenu)theGame.GetGuiManager().GetRootMenu();",
+        "\t\tif (commonMenu && !commonMenu.IsLockedInHub())",
+        {
+          "line": 6,
+          "indent": "\t\t",
+          "tail": ""
+        },
+        "\t\t\tcommonMenu.SetLockedInHub(true);",
+        "\t\t\tm_w3SearchParentLocked = true;",
+        {
+          "line": 39,
+          "indent": "\t\t",
+          "tail": ""
+        },
+        {
+          "line": 39,
+          "indent": "\t",
+          "tail": ""
+        },
+        "\telse if (command == \"search_blur\") W3TTSUnlockSearchParent();",
+        "\tLog(\"W3TTS_BESTIARY_CB_IN|\" + command);",
+        "\tW3TTSBridgeDiagnostic(\"W3TTS_PANEL_COMMAND|\" + command);",
+        "\tLog(\"W3TTS_BESTIARY_CB_OUT|\" + command);",
+        "\tif (command == \"search_key\") Log(\"W3TTS_SEARCH_KEY\");",
+        "\telse if (command == \"search_focus\") Log(\"W3TTS_SEARCH_FOCUS\");",
+        "\telse if (command == \"search_blur\") Log(\"W3TTS_SEARCH_BLUR\");",
+        "\telse if (command == \"stop\") Log(\"W3TTS_P5_STOP\");",
+        "\telse if (command == \"play\") Log(\"W3TTS_P5_TOGGLE\");",
+        "\telse if (command == \"speed_up\") Log(\"W3TTS_P5_SPEED_UP\");",
+        "\telse if (command == \"speed_down\") Log(\"W3TTS_P5_SPEED_DOWN\");",
+        "\telse if (command == \"volume_up\") Log(\"W3TTS_P5_VOLUME_UP\");",
+        "\telse if (command == \"volume_down\") Log(\"W3TTS_P5_VOLUME_DOWN\");",
+        "\telse if (command == \"voice_up\") Log(\"W3TTS_P5_VOICE_UP\");",
+        "\telse if (command == \"voice_down\") Log(\"W3TTS_P5_VOICE_DOWN\");",
+        {
+          "line": 39,
+          "indent": "",
+          "tail": ""
+        },
+        "private function W3TTSSearchDescription(creature : CJournalCreature) : string",
+        {
+          "line": 6,
+          "indent": "",
+          "tail": ""
+        },
+        {
+          "line": 205,
+          "indent": "    ",
+          "tail": ""
+        },
+        "    var group : CJournalCreatureDescriptionGroup;",
+        "    if (!creature) return \"\";",
+        "    for (i = 0; i < creature.GetNumChildren(); i += 1)",
+        {
+          "line": 6,
+          "indent": "    ",
+          "tail": ""
+        },
+        "        group = (CJournalCreatureDescriptionGroup)creature.GetChild(i);",
+        "        if (group) return GetDescription(creature);",
+        {
+          "line": 39,
+          "indent": "    ",
+          "tail": ""
+        },
+        "    return \"\";",
+        "}}"
+      ]
+    }
+  ]
+}

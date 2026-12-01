@@ -1,0 +1,25 @@
+{
+  "status": "BETA_CANDIDATE",
+  "game_installable": false,
+  "model_sha256": {
+    "ru": "7ba04d42340fe0398042eed2e0d12d62e23096d626b1b9feff4dcb1309197ab4",
+    "en": "02b71034d9f13bc4001195017bac9db1c6bb6115e03fea52983e8abcff13b665"
+  },
+  "voices": {
+    "ru": [
+      "kseniya",
+      "eugene",
+      "xenia"
+    ],
+    "en": [
+      "en_0",
+      "en_21",
+      "en_11"
+    ]
+  },
+  "contains_game_files": false,
+  "notes": [
+    "hotkeys.json requires game path discovery at installation",
+    "TW3SE is a separately installed requirement; no TW3SE files included"
+  ]
+}

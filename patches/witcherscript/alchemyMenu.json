@@ -1,0 +1,152 @@
+{
+  "base": "content/content0/scripts/game/gui/menus/alchemyMenu.ws",
+  "output": "payload/mods/modW3TTSSearchAlchemy/content/scripts/game/gui/menus/alchemyMenu.ws",
+  "release_member": "mods/modW3TTSSearchAlchemy/content/scripts/game/gui/menus/alchemyMenu.ws",
+  "baseline_lines_sha256": "d4caeacaa657a1db752b04462e9263db134aa3bc59cfd13e737f6972fe3e5413",
+  "result_sha256": "cf4e196ca0f77ae9b99ee2aabc9555d0bb55f18c85f1d3f0913c15fff58f8265",
+  "encoding": "utf-8",
+  "newline": "CRLF",
+  "trailing_newline": false,
+  "edits": [
+    {
+      "start": 117,
+      "end": 117,
+      "lines": [
+        "\t\tW3TTSUnlockSearchParent();"
+      ]
+    },
+    {
+      "start": 357,
+      "end": 359,
+      "lines": []
+    },
+    {
+      "start": 359,
+      "end": 360,
+      "lines": [
+        {
+          "line": 359,
+          "indent": "\t\t\t\t",
+          "tail": ""
+        }
+      ]
+    },
+    {
+      "start": 360,
+      "end": 361,
+      "lines": []
+    },
+    {
+      "start": 502,
+      "end": 502,
+      "lines": [
+        "            l_DataFlashObject.SetMemberFlashString(\"w3SearchLocale\", theGame.GetCurrentLocale());",
+        "            l_DataFlashObject.SetMemberFlashBool(\"w3SearchEnabled\", true);"
+      ]
+    },
+    {
+      "start": 518,
+      "end": 518,
+      "lines": [
+        "\t\t\tl_DataFlashObject.SetMemberFlashString(\"w3SearchText\", W3TTSSearchAlchemyDescription(m_recipeList[i].cookedItemName));"
+      ]
+    },
+    {
+      "start": 728,
+      "end": 728,
+      "lines": [
+        {
+          "line": 10,
+          "indent": "",
+          "tail": ""
+        },
+        "private var m_w3SearchParentLocked : bool;",
+        {
+          "line": 10,
+          "indent": "",
+          "tail": ""
+        },
+        "function W3TTSUnlockSearchParent()",
+        {
+          "line": 6,
+          "indent": "",
+          "tail": ""
+        },
+        {
+          "line": 115,
+          "indent": "    ",
+          "tail": ""
+        },
+        "    if (!m_w3SearchParentLocked) return;",
+        "    commonMenu = (CR4CommonMenu)theGame.GetGuiManager().GetRootMenu();",
+        "    if (commonMenu) commonMenu.SetLockedInHub(false);",
+        "    m_w3SearchParentLocked = false;"
+      ]
+    },
+    {
+      "start": 729,
+      "end": 729,
+      "lines": [
+        {
+          "line": 10,
+          "indent": "",
+          "tail": ""
+        },
+        "event OnW3TTSAudioCommand(command : string)",
+        {
+          "line": 6,
+          "indent": "",
+          "tail": ""
+        },
+        {
+          "line": 115,
+          "indent": "    ",
+          "tail": ""
+        },
+        "    if (command == \"search_focus\")",
+        {
+          "line": 6,
+          "indent": "    ",
+          "tail": ""
+        },
+        "        Log(\"W3TTS_SEARCH_FOCUS\");",
+        "        commonMenu = (CR4CommonMenu)theGame.GetGuiManager().GetRootMenu();",
+        "        if (commonMenu && !commonMenu.IsLockedInHub())",
+        {
+          "line": 6,
+          "indent": "        ",
+          "tail": ""
+        },
+        "            commonMenu.SetLockedInHub(true);",
+        "            m_w3SearchParentLocked = true;",
+        {
+          "line": 64,
+          "indent": "        ",
+          "tail": ""
+        },
+        {
+          "line": 64,
+          "indent": "    ",
+          "tail": ""
+        },
+        "    else if (command == \"search_blur\") { W3TTSUnlockSearchParent(); Log(\"W3TTS_SEARCH_BLUR\"); }",
+        {
+          "line": 64,
+          "indent": "",
+          "tail": ""
+        },
+        "private function W3TTSSearchAlchemyDescription(itemName : name) : string",
+        {
+          "line": 6,
+          "indent": "",
+          "tail": ""
+        },
+        "    var key : string;",
+        "    key = m_definitionsManager.GetItemLocalisationKeyDesc(itemName);",
+        "    if (key == \"\" || key == \"<br>\") key = \"panel_journal_quest_empty_description\";",
+        "    return GetLocStringByKeyExt(key);",
+        "}}"
+      ]
+    }
+  ]
+}

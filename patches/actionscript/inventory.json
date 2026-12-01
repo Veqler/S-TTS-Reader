@@ -1,0 +1,1230 @@
+{
+  "base_export": "baseline-ui/inventory/scripts/red/game/witcher3/menus/inventory_menu/InventoryTabbedListModule.as",
+  "class": "red.game.witcher3.menus.inventory_menu.InventoryTabbedListModule",
+  "resource": "gameplay/gui_new/swf/inventory/panel_inventory.redswf",
+  "output": "ui-source/inventory/InventoryTabbedListModule.as",
+  "release_bundle": "mods/modW3TTSSearchInventory/content/blob0.bundle",
+  "release_bundle_sha256": "5674b4a41128ecb7931e6d81fc4635b6085111f1b6abb464cde5c9a2a0bcf15a",
+  "release_swf_sha256": "f69777650e69341d2d8c19193aadb26aa6b7e4c3ace615d5c2657df55c725685",
+  "baseline_lines_sha256": "96a52e49bde175f0c29775299816c9e182a08016acb55dd56410cae20fba0331",
+  "result_sha256": "0103d42bc5618a07f2336fee21cb865d7a14a4c57e344e64e7de988c4af1c1f4",
+  "encoding": "utf-8",
+  "newline": "CRLF",
+  "trailing_newline": true,
+  "edits": [
+    {
+      "start": 6,
+      "end": 6,
+      "lines": [
+        "   import flash.display.Loader;",
+        "   import flash.utils.ByteArray;",
+        "   import flash.display.Sprite;",
+        "   import flash.geom.Rectangle;",
+        "   import flash.events.KeyboardEvent;",
+        "   import flash.events.FocusEvent;",
+        "   import scaleform.clik.managers.InputDelegate;",
+        "   import flash.text.TextFieldType;",
+        "   import flash.ui.Keyboard;",
+        "   import flash.text.TextFormat;",
+        "   import flash.display.DisplayObject;",
+        "   import scaleform.clik.ui.InputDetails;",
+        "   import scaleform.clik.constants.InputValue;",
+        "   import red.core.CoreMenuModule;",
+        "   import red.core.events.GestureEventEx;",
+        "   import red.game.witcher3.controls.W3DropDownList;",
+        "   import red.game.witcher3.controls.W3DropdownMenuListItem;",
+        "   import red.game.witcher3.events.CategoryChangeEvent;",
+        "   import red.game.witcher3.managers.InputFeedbackManager;",
+        "   import scaleform.clik.constants.WrappingMode;",
+        "   import scaleform.clik.controls.ScrollBar;",
+        "   import flash.utils.Dictionary;"
+      ]
+    },
+    {
+      "start": 95,
+      "end": 95,
+      "lines": [
+        "         buildW3Search();",
+        "         addEventListener(Event.ENTER_FRAME,onInventorySearchFrame);"
+      ]
+    },
+    {
+      "start": 301,
+      "end": 301,
+      "lines": [
+        "         restoreInventoryVisibility();"
+      ]
+    },
+    {
+      "start": 323,
+      "end": 323,
+      "lines": [
+        "               refreshInventorySearch();"
+      ]
+    },
+    {
+      "start": 327,
+      "end": 327,
+      "lines": [
+        "         restoreInventoryVisibility();"
+      ]
+    },
+    {
+      "start": 366,
+      "end": 366,
+      "lines": [
+        "               refreshInventorySearch();"
+      ]
+    },
+    {
+      "start": 459,
+      "end": 459,
+      "lines": [
+        "         restoreInventoryVisibility();"
+      ]
+    },
+    {
+      "start": 464,
+      "end": 464,
+      "lines": [
+        "               refreshInventorySearch();"
+      ]
+    },
+    {
+      "start": 518,
+      "end": 518,
+      "lines": [
+        "         private var w3Search:TextField;",
+        {
+          "line": 28,
+          "indent": "      ",
+          "tail": ""
+        },
+        {
+          "line": 28,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      private var w3SearchCaret:TextField;",
+        "      private var w3SearchDisplay:TextField;",
+        "      private var w3SearchIcon:Sprite;",
+        "      private var w3SearchClear:Sprite;",
+        "      private var w3SearchSource:Array;",
+        "      private var w3SearchRefresh:Boolean = false;",
+        "      private var w3SearchLocale:String = \"ru\";",
+        "      private var w3SearchSawKey:Boolean = false;",
+        {
+          "line": 28,
+          "indent": "",
+          "tail": ""
+        },
+        "      public function setW3SearchLocale(locale:String):void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         w3SearchLocale = locale && locale.toLowerCase().indexOf(\"ru\") == 0 ? \"ru\" : \"en\";",
+        "         drawW3DescriptionToggle();",
+        {
+          "line": 63,
+          "indent": "      ",
+          "tail": ""
+        },
+        {
+          "line": 28,
+          "indent": "",
+          "tail": ""
+        },
+        "      private function buildW3Search():void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         if(w3Search || !parent || !mcPlayerGrid || !mcTabList) return;",
+        "         w3Search = new TextField();",
+        "         w3Search.type = TextFieldType.INPUT;",
+        "         w3Search.defaultTextFormat = new TextFormat(\"$NormalFont\",18,0x11100F);",
+        "         w3Search.textColor = 0x11100F;",
+        "         w3Search.background = true;",
+        "         w3Search.backgroundColor = 0x11100F;",
+        "         w3Search.border = true;",
+        "         w3Search.borderColor = 0xA58650;",
+        "         w3Search.width = 187;",
+        "         w3Search.height = 34;",
+        "         w3Search.selectable = true;",
+        "         var bounds:Rectangle = mcPlayerGrid.getBounds(parent);",
+        "         w3Search.x = bounds.left + (bounds.width - w3Search.width + 34) / 2 - 68;",
+        "         w3Search.y = mcTabList.getBounds(parent).top - 44;",
+        "         parent.addChild(w3Search);",
+        "         w3SearchIcon = new Sprite();",
+        "         var iconBytes:ByteArray = new ByteArray();",
+        {
+          "line": 28,
+          "indent": "",
+          "tail": ""
+        },
+        {
+          "png_sha256": "2c08ee1fa51511bcbb14e7f103442545e912c454a412795586e81b400b378d52",
+          "before": "         var iconHex:String = \"",
+          "after": "\";"
+        },
+        {
+          "line": 28,
+          "indent": "",
+          "tail": ""
+        },
+        "         for(var iconIndex:int = 0;iconIndex < iconHex.length;iconIndex += 2)",
+        {
+          "line": 28,
+          "indent": "",
+          "tail": ""
+        },
+        "            iconBytes.writeByte(parseInt(iconHex.substr(iconIndex,2),16));",
+        {
+          "line": 28,
+          "indent": "",
+          "tail": ""
+        },
+        "         iconBytes.position = 0;",
+        {
+          "line": 28,
+          "indent": "",
+          "tail": ""
+        },
+        "         var iconLoader:Loader = new Loader();",
+        {
+          "line": 28,
+          "indent": "",
+          "tail": ""
+        },
+        "         iconLoader.mouseEnabled = false;",
+        "         iconLoader.scaleX = iconLoader.scaleY = 0.84;",
+        {
+          "line": 28,
+          "indent": "",
+          "tail": ""
+        },
+        "         w3SearchIcon.addChild(iconLoader);",
+        {
+          "line": 28,
+          "indent": "",
+          "tail": ""
+        },
+        "         iconLoader.loadBytes(iconBytes);",
+        {
+          "line": 28,
+          "indent": "",
+          "tail": ""
+        },
+        "         w3SearchIcon.x = w3Search.x - 34;",
+        "         w3SearchIcon.y = w3Search.y + 2;",
+        "         w3SearchIcon.mouseEnabled = false;",
+        "         w3SearchIcon.mouseChildren = false;",
+        "         parent.addChild(w3SearchIcon);",
+        "         w3SearchClear = new Sprite();",
+        "         w3SearchClear.graphics.beginFill(0x11100F,0.01);",
+        "         w3SearchClear.graphics.drawRect(0,0,28,30);",
+        "         w3SearchClear.graphics.endFill();",
+        "         w3SearchClear.graphics.lineStyle(1.5,0xBBA573);",
+        "         w3SearchClear.graphics.moveTo(9,10);",
+        "         w3SearchClear.graphics.lineTo(19,20);",
+        "         w3SearchClear.graphics.moveTo(19,10);",
+        "         w3SearchClear.graphics.lineTo(9,20);",
+        "         w3SearchClear.x = w3Search.x + w3Search.width - 33;",
+        "         w3SearchClear.y = w3Search.y + 2;",
+        "         w3SearchClear.buttonMode = true;",
+        "         w3SearchClear.visible = false;",
+        "         w3SearchClear.addEventListener(MouseEvent.CLICK,onW3SearchClear);",
+        "         parent.addChild(w3SearchClear);",
+        "         // Scaleform INPUT fields lack Cyrillic glyphs; dynamic labels render them.",
+        "         w3SearchDisplay = new TextField();",
+        "         w3SearchDisplay.defaultTextFormat = new TextFormat(\"$NormalFont\",18,0xD2C29A);",
+        "         w3SearchDisplay.x = w3Search.x + 6;",
+        "         w3SearchDisplay.y = w3Search.y + 4;",
+        "         w3SearchDisplay.width = w3Search.width - 42;",
+        "         w3SearchDisplay.height = 26;",
+        "         w3SearchDisplay.mouseEnabled = false;",
+        "         w3SearchDisplay.selectable = false;",
+        "         parent.addChild(w3SearchDisplay);",
+        "         w3SearchCaret = new TextField();",
+        "         w3SearchCaret.defaultTextFormat = new TextFormat(\"$NormalFont\",18,0xD2C29A);",
+        "         w3SearchCaret.width = 15;",
+        "         w3SearchCaret.height = 30;",
+        "         w3SearchCaret.mouseEnabled = false;",
+        "         w3SearchCaret.text = \"|\";",
+        "         w3SearchCaret.visible = false;",
+        "         parent.addChild(w3SearchCaret);",
+        "         w3Search.addEventListener(FocusEvent.FOCUS_IN,onW3SearchFocus);",
+        "         w3Search.addEventListener(FocusEvent.FOCUS_OUT,onW3SearchBlur);",
+        "         addEventListener(Event.REMOVED_FROM_STAGE,onW3SearchRemoved);",
+        "         InputDelegate.getInstance().addEventListener(InputEvent.INPUT,onW3SearchInput,false,int.MAX_VALUE,true);",
+        "         buildW3DescriptionToggle();",
+        "         dispatchEvent(new GameEvent(GameEvent.CALL,\"OnW3InventorySearchReady\"));",
+        {
+          "line": 63,
+          "indent": "      ",
+          "tail": ""
+        },
+        {
+          "line": 28,
+          "indent": "",
+          "tail": ""
+        },
+        {
+          "line": 28,
+          "indent": "",
+          "tail": ""
+        },
+        {
+          "line": 28,
+          "indent": "",
+          "tail": ""
+        },
+        "      private function onW3SearchChange():void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         mcPlayerGrid.scrollPosition = 0;",
+        "         refreshInventorySearch();",
+        {
+          "line": 63,
+          "indent": "      ",
+          "tail": ""
+        },
+        {
+          "line": 28,
+          "indent": "",
+          "tail": ""
+        },
+        "      private function updateW3SearchCaret():void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         w3SearchDisplay.text = w3Search.text;",
+        "         var cursor:Number = 1;",
+        "         if(w3SearchDisplay.length)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            var lastGlyph:Rectangle = w3SearchDisplay.getCharBoundaries(w3SearchDisplay.length - 1);",
+        "            cursor = lastGlyph ? Math.max(1,lastGlyph.right - 2) : Math.max(1,w3SearchDisplay.textWidth - 6);",
+        {
+          "line": 63,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         w3SearchCaret.x = w3SearchDisplay.x + Math.min(w3SearchDisplay.width - 12,cursor);",
+        "         w3SearchClear.visible = w3Search.text.length > 0;",
+        "         w3SearchCaret.y = w3Search.y + 1;",
+        {
+          "line": 63,
+          "indent": "      ",
+          "tail": ""
+        },
+        {
+          "line": 28,
+          "indent": "",
+          "tail": ""
+        },
+        "      private function onW3SearchClear(event:MouseEvent):void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         w3Search.text = \"\";",
+        "         onW3SearchChange();",
+        "         updateW3SearchCaret();",
+        "         if(stage) stage.focus = w3Search;",
+        {
+          "line": 63,
+          "indent": "      ",
+          "tail": ""
+        },
+        {
+          "line": 28,
+          "indent": "",
+          "tail": ""
+        },
+        "      private function onW3SearchInput(event:InputEvent):void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         if(!stage || stage.focus != w3Search || event.handled) return;",
+        "         var details:InputDetails = event.details;",
+        "         if(!details || details.type != \"key\") return;",
+        "         if(!w3SearchSawKey)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3SearchSawKey = true;",
+        "            dispatchEvent(new GameEvent(GameEvent.CALL,\"OnW3TTSAudioCommand\",[\"search_key\"]));",
+        {
+          "line": 63,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         // Consume the native CLIK event before the glossary navigation modules.",
+        "         event.handled = true;",
+        "         event.stopImmediatePropagation();",
+        "         if(details.value != InputValue.KEY_DOWN && details.value != InputValue.KEY_HOLD) return;",
+        "         var code:int = details.code;",
+        "         var value:String = w3Search.text;",
+        "         if(code == Keyboard.ESCAPE)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            if(value.length) w3Search.text = \"\";",
+        "            else stage.focus = null;",
+        {
+          "line": 63,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         else if(code == Keyboard.ENTER)",
+        "            stage.focus = null;",
+        "         else if(code == Keyboard.BACKSPACE)",
+        "            w3Search.text = value.substr(0,value.length - 1);",
+        "         else if(code == Keyboard.DELETE)",
+        "            w3Search.text = \"\";",
+        {
+          "line": 146,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            var letter:String = w3SearchCharacter(code,details.shiftKey);",
+        "            if(letter) w3Search.text = value + letter;",
+        {
+          "line": 63,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(value != w3Search.text) onW3SearchChange();",
+        "         updateW3SearchCaret();",
+        {
+          "line": 63,
+          "indent": "      ",
+          "tail": ""
+        },
+        {
+          "line": 28,
+          "indent": "",
+          "tail": ""
+        },
+        "      private function w3SearchCharacter(code:int,shift:Boolean):String",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         if(code == Keyboard.SPACE) return \" \";",
+        "         if(code >= 48 && code <= 57) return String.fromCharCode(code);",
+        "         if(w3SearchLocale == \"ru\")",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            var codes:Array = [81,87,69,82,84,89,85,73,79,80,219,221,",
+        "               65,83,68,70,71,72,74,75,76,186,222,",
+        "               90,88,67,86,66,78,77,188,190,192];",
+        "            var letters:String = \"йцукенгшщзхъфывапролджэячсмитьбюё\";",
+        "            var index:int = codes.indexOf(code);",
+        "            if(index >= 0)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               var ru:String = letters.charAt(index);",
+        "               return shift ? ru.toUpperCase() : ru;",
+        {
+          "line": 63,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 63,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         else if(code >= 65 && code <= 90)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            var en:String = String.fromCharCode(code);",
+        "            return shift ? en : en.toLowerCase();",
+        {
+          "line": 63,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         return code == 189 ? \"-\" : \"\";",
+        {
+          "line": 63,
+          "indent": "      ",
+          "tail": ""
+        },
+        {
+          "line": 28,
+          "indent": "",
+          "tail": ""
+        },
+        "      private function onW3SearchFocus(event:FocusEvent):void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         w3Search.borderColor = 0xD2B870;",
+        "         w3SearchCaret.visible = true;",
+        "         updateW3SearchCaret();",
+        "         dispatchEvent(new GameEvent(GameEvent.CALL,\"OnW3TTSAudioCommand\",[\"search_focus\"]));",
+        {
+          "line": 63,
+          "indent": "      ",
+          "tail": ""
+        },
+        {
+          "line": 28,
+          "indent": "",
+          "tail": ""
+        },
+        "      private function onW3SearchBlur(event:FocusEvent):void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         w3Search.borderColor = 0xA58650;",
+        "         w3SearchCaret.visible = false;",
+        "         dispatchEvent(new GameEvent(GameEvent.CALL,\"OnW3TTSAudioCommand\",[\"search_blur\"]));",
+        {
+          "line": 63,
+          "indent": "      ",
+          "tail": ""
+        },
+        {
+          "line": 28,
+          "indent": "",
+          "tail": ""
+        },
+        "      private function onW3SearchRemoved(event:Event):void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         InputDelegate.getInstance().removeEventListener(InputEvent.INPUT,onW3SearchInput);",
+        "         removeEventListener(Event.ENTER_FRAME,onInventorySearchFrame);",
+        "         finishInventoryTyping(true);",
+        "         restoreInventoryVisibility();",
+        "         for each(var view:DisplayObject in [w3Search,w3SearchDisplay,w3SearchCaret,w3SearchIcon,w3SearchClear])",
+        "            if(view && view.parent) view.parent.removeChild(view);",
+        "         dispatchEvent(new GameEvent(GameEvent.CALL,\"OnW3TTSAudioCommand\",[\"search_blur\"]));",
+        {
+          "line": 63,
+          "indent": "      ",
+          "tail": ""
+        },
+        {
+          "line": 28,
+          "indent": "",
+          "tail": ""
+        },
+        {
+          "line": 28,
+          "indent": "",
+          "tail": ""
+        },
+        {
+          "line": 28,
+          "indent": "",
+          "tail": ""
+        },
+        {
+          "line": 28,
+          "indent": "",
+          "tail": ""
+        },
+        "      private var w3InventoryRefreshing:Boolean = false;",
+        "      private var w3InventoryDropBlocked:Boolean = false;",
+        "      private var w3InventoryDropSaved:Boolean = true;",
+        "      private var w3InventoryVisibility:Dictionary = new Dictionary(true);",
+        "      private function restoreInventoryVisibility():void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         for(var key:Object in w3InventoryVisibility)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            var slot:SlotBase = key as SlotBase;",
+        "            var saved:Object = w3InventoryVisibility[key];",
+        "            slot.visible = saved.visible;",
+        "            slot.mouseEnabled = saved.mouseEnabled;",
+        "            slot.mouseChildren = saved.mouseChildren;",
+        "            slot.x = saved.x;",
+        "            slot.y = saved.y;",
+        "            slot.draggingEnabled = saved.draggingEnabled;",
+        {
+          "line": 63,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         w3InventoryVisibility = new Dictionary(true);",
+        "         if(w3InventoryDropBlocked)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            mcPlayerGrid.dropEnabled = w3InventoryDropSaved;",
+        "            w3InventoryDropBlocked = false;",
+        {
+          "line": 63,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 63,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      private function onInventorySearchFrame(event:Event):void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         if(w3InventorySearchEnabled && w3Search && w3Search.text.length) refreshInventorySearch();",
+        {
+          "line": 63,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      private function refreshInventorySearch():void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         if(w3InventoryRefreshing || !mcPlayerGrid || !w3Search) return;",
+        "         w3InventoryRefreshing = true;",
+        "         try",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            restoreInventoryVisibility();",
+        "            mcPlayerGrid.validateNow();",
+        "            var query:String = w3Search.text.toLocaleLowerCase();",
+        "            if(query.length)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               w3InventoryDropSaved = mcPlayerGrid.dropEnabled;",
+        "               mcPlayerGrid.dropEnabled = false;",
+        "               w3InventoryDropBlocked = true;",
+        {
+          "line": 63,
+          "indent": "            ",
+          "tail": ""
+        },
+        "            var firstMatch:int = -1;",
+        "            var matches:Array = [];",
+        "            var matchData:Array = [];",
+        "            var origins:Array = [];",
+        "            var columns:int = mcPlayerGrid.columns;",
+        "            for(var column:int = 0;column < columns;column++)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               var origin:SlotBase = mcPlayerGrid.getRendererAt(column) as SlotBase;",
+        "               if(origin) origins.push(new Point(origin.x,origin.y));",
+        {
+          "line": 63,
+          "indent": "            ",
+          "tail": ""
+        },
+        "            var firstRow:SlotBase = mcPlayerGrid.getRendererAt(0) as SlotBase;",
+        "            var secondRow:SlotBase = mcPlayerGrid.getRendererAt(columns) as SlotBase;",
+        "            var rowStep:Number = firstRow && secondRow ? secondRow.y - firstRow.y : mcPlayerGrid.gridSquareSize;",
+        "            for(var index:int = 0;index < mcPlayerGrid.getRenderersLength();index++)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               var slot:SlotBase = mcPlayerGrid.getRendererAt(index) as SlotBase;",
+        "               if(!slot || !slot.data || !slot.visible) continue;",
+        "               var title:String = String(slot.data.itemName).toLocaleLowerCase();",
+        "               if(query.length)",
+        "                  w3InventoryVisibility[slot] = {visible:slot.visible,mouseEnabled:slot.mouseEnabled,mouseChildren:slot.mouseChildren,x:slot.x,y:slot.y,draggingEnabled:slot.draggingEnabled};",
+        "               if(query.length && ((title.indexOf(query) < 0 && !(w3DescriptionEnabled && w3DescriptionMatch(slot.data,query))) || (slot is SlotInventoryGrid && SlotInventoryGrid(slot).uplink != null)))",
+        {
+          "line": 1,
+          "indent": "               ",
+          "tail": ""
+        },
+        "                  slot.visible = false;",
+        "                  slot.mouseEnabled = false;",
+        "                  slot.mouseChildren = false;",
+        {
+          "line": 63,
+          "indent": "               ",
+          "tail": ""
+        },
+        {
+          "line": 146,
+          "indent": "               ",
+          "tail": ""
+        },
+        {
+          "line": 1,
+          "indent": "               ",
+          "tail": ""
+        },
+        "                  if(firstMatch < 0) firstMatch = index;",
+        "                  if(query.length)",
+        {
+          "line": 1,
+          "indent": "                  ",
+          "tail": ""
+        },
+        "                     matches.push(slot);",
+        "                     matchData.push(slot.data);",
+        "                     slot.draggingEnabled = false;",
+        {
+          "line": 63,
+          "indent": "                  ",
+          "tail": ""
+        },
+        {
+          "line": 63,
+          "indent": "               ",
+          "tail": ""
+        },
+        {
+          "line": 63,
+          "indent": "            ",
+          "tail": ""
+        },
+        "            if(query.length && columns > 0 && origins.length == columns)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               var sections:Array = _itemSectionsList ? _itemSectionsList.getTabSections(mcTabList.selectedIndex) : [];",
+        "               var cells:Array = inventorySearchCells(matchData,columns,sections);",
+        "               for(var matchIndex:int = 0;matchIndex < matches.length;matchIndex++)",
+        {
+          "line": 1,
+          "indent": "               ",
+          "tail": ""
+        },
+        "                  var cell:int = cells[matchIndex];",
+        "                  var point:Point = origins[cell % columns];",
+        "                  matches[matchIndex].x = point.x;",
+        "                  matches[matchIndex].y = point.y + Math.floor(cell / columns) * rowStep;",
+        {
+          "line": 63,
+          "indent": "               ",
+          "tail": ""
+        },
+        {
+          "line": 63,
+          "indent": "            ",
+          "tail": ""
+        },
+        "            var selected:SlotBase = mcPlayerGrid.getSelectedRenderer() as SlotBase;",
+        "            if(query.length && !w3InventoryTyping && (!selected || !selected.visible))",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               mcPlayerGrid.selectedIndex = firstMatch;",
+        {
+          "line": 238,
+          "indent": "               ",
+          "tail": ""
+        },
+        {
+          "line": 63,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 63,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         finally { w3InventoryRefreshing = false; }",
+        {
+          "line": 63,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      override protected function updateSubData(index:int):void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         restoreInventoryVisibility();",
+        "         super.updateSubData(index);",
+        {
+          "line": 63,
+          "indent": "      ",
+          "tail": ""
+        },
+        {
+          "line": 28,
+          "indent": "",
+          "tail": ""
+        },
+        "// Visual placement only: returns cells without modifying any item object.",
+        "private function inventorySearchCells(matches:Array, columns:int, sections:Array):Array",
+        {
+          "line": 1,
+          "indent": "",
+          "tail": ""
+        },
+        "    var occupied:Object = {};",
+        "    var result:Array = [];",
+        "    for each(var item:ItemDataStub in matches)",
+        {
+          "line": 1,
+          "indent": "    ",
+          "tail": ""
+        },
+        "        var start:int = 0;",
+        "        var end:int = columns - 1;",
+        "        for each(var section:ItemSectionData in sections)",
+        {
+          "line": 1,
+          "indent": "        ",
+          "tail": ""
+        },
+        "            if(section.id == item.sectionId)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "                start = section.start;",
+        "                end = section.end;",
+        {
+          "line": 288,
+          "indent": "                ",
+          "tail": ""
+        },
+        {
+          "line": 63,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 63,
+          "indent": "        ",
+          "tail": ""
+        },
+        "        var cell:int = start;",
+        "        while(occupied[cell] || (item.gridSize > 1 && occupied[cell + columns]))",
+        {
+          "line": 1,
+          "indent": "        ",
+          "tail": ""
+        },
+        "            cell++;",
+        "            if(cell % columns < start) cell += start - cell % columns;",
+        "            else if(cell % columns > end) cell += columns - cell % columns + start;",
+        {
+          "line": 63,
+          "indent": "        ",
+          "tail": ""
+        },
+        "        occupied[cell] = true;",
+        "        if(item.gridSize > 1) occupied[cell + columns] = true;",
+        "        result.push(cell);",
+        {
+          "line": 63,
+          "indent": "    ",
+          "tail": ""
+        },
+        "    return result;",
+        {
+          "line": 63,
+          "indent": "",
+          "tail": ""
+        },
+        {
+          "line": 28,
+          "indent": "",
+          "tail": ""
+        },
+        "private var w3InventoryModalPrevious:Function;",
+        "private var w3InventoryHeld:Object = {};",
+        "private var w3InventoryTyping:Boolean = false;",
+        {
+          "line": 28,
+          "indent": "",
+          "tail": ""
+        },
+        "private function beginInventoryTyping():void",
+        {
+          "line": 1,
+          "indent": "",
+          "tail": ""
+        },
+        "    w3InventoryTyping = true;",
+        "    var delegate:InputDelegate = InputDelegate.getInstance();",
+        "    if(delegate.modalInputHandler != inventorySearchModal)",
+        {
+          "line": 1,
+          "indent": "    ",
+          "tail": ""
+        },
+        "        w3InventoryModalPrevious = delegate.modalInputHandler;",
+        "        delegate.modalInputHandler = inventorySearchModal;"
+      ]
+    },
+    {
+      "start": 518,
+      "end": 519,
+      "lines": [
+        {
+          "line": 63,
+          "indent": "    ",
+          "tail": ""
+        }
+      ]
+    },
+    {
+      "start": 521,
+      "end": 521,
+      "lines": [
+        "private function finishInventoryTyping(force:Boolean = false):void",
+        {
+          "line": 1,
+          "indent": "",
+          "tail": ""
+        },
+        "    w3InventoryTyping = false;",
+        "    if(!force)",
+        "        for(var held:String in w3InventoryHeld) return;",
+        "    var delegate:InputDelegate = InputDelegate.getInstance();",
+        "    if(delegate.modalInputHandler == inventorySearchModal)",
+        "        delegate.modalInputHandler = w3InventoryModalPrevious;",
+        "    w3InventoryModalPrevious = null;",
+        "    w3InventoryHeld = {};",
+        {
+          "line": 63,
+          "indent": "",
+          "tail": ""
+        },
+        {
+          "line": 28,
+          "indent": "",
+          "tail": ""
+        },
+        "private function inventorySearchModal(event:InputEvent):void",
+        {
+          "line": 1,
+          "indent": "",
+          "tail": ""
+        },
+        "    var code:String = String(event.details.code);",
+        "    if(w3InventoryTyping)",
+        {
+          "line": 1,
+          "indent": "    ",
+          "tail": ""
+        },
+        "        if(event.details.value == InputValue.KEY_UP) delete w3InventoryHeld[code];",
+        "        else if(event.details.value == InputValue.KEY_DOWN || event.details.value == InputValue.KEY_HOLD) w3InventoryHeld[code] = true;",
+        "        onW3SearchInput(event);",
+        {
+          "line": 388,
+          "indent": "        ",
+          "tail": ""
+        },
+        {
+          "line": 63,
+          "indent": "    ",
+          "tail": ""
+        },
+        "    if(w3InventoryHeld[code])",
+        {
+          "line": 1,
+          "indent": "    ",
+          "tail": ""
+        },
+        "        if(event.details.value == InputValue.KEY_UP)",
+        {
+          "line": 1,
+          "indent": "        ",
+          "tail": ""
+        },
+        "            delete w3InventoryHeld[code];",
+        "            finishInventoryTyping();",
+        {
+          "line": 63,
+          "indent": "        ",
+          "tail": ""
+        },
+        "        event.handled = true;",
+        {
+          "line": 388,
+          "indent": "        ",
+          "tail": ""
+        },
+        {
+          "line": 63,
+          "indent": "    ",
+          "tail": ""
+        },
+        "    if(w3InventoryModalPrevious != null) w3InventoryModalPrevious(event);",
+        "    else InputDelegate.getInstance().dispatchEvent(new InputEvent(InputEvent.INPUT,event.details));",
+        {
+          "line": 63,
+          "indent": "",
+          "tail": ""
+        },
+        {
+          "line": 28,
+          "indent": "",
+          "tail": ""
+        },
+        "private var w3InventorySearchEnabled:Boolean = true;",
+        "public function setW3InventorySearchEnabled(enabled:Boolean):void",
+        {
+          "line": 1,
+          "indent": "",
+          "tail": ""
+        },
+        "    if(!enabled)",
+        {
+          "line": 1,
+          "indent": "    ",
+          "tail": ""
+        },
+        "        if(stage && stage.focus == w3Search) stage.focus = null;",
+        "        finishInventoryTyping(true);",
+        "        w3Search.text = \"\";",
+        "        refreshInventorySearch();",
+        {
+          "line": 63,
+          "indent": "    ",
+          "tail": ""
+        },
+        "    w3InventorySearchEnabled = enabled;",
+        "    for each(var view:DisplayObject in [w3Search,w3SearchDisplay,w3SearchIcon,w3DescriptionToggle])",
+        "        if(view) view.visible = enabled;",
+        "    if(w3SearchClear) w3SearchClear.visible = enabled && w3Search.text.length > 0;",
+        "    if(w3SearchCaret) w3SearchCaret.visible = enabled && stage && stage.focus == w3Search;",
+        {
+          "line": 63,
+          "indent": "",
+          "tail": ""
+        },
+        "      private var w3DescriptionEnabled:Boolean = false;",
+        "      private var w3DescriptionToggle:Sprite;",
+        "      private var w3DescriptionLabel:TextField;",
+        "      private var w3DescriptionCache:Dictionary = new Dictionary(true);",
+        "      private var w3DescriptionNormalizer:TextField;",
+        {
+          "line": 28,
+          "indent": "",
+          "tail": ""
+        },
+        "      private function buildW3DescriptionToggle():void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         if(w3DescriptionToggle || !w3Search || !w3Search.parent || isHorse) return;",
+        "         w3DescriptionToggle = new Sprite();",
+        "         w3DescriptionToggle.x = w3Search.x + w3Search.width + 12;",
+        "         w3DescriptionToggle.y = w3Search.y + (w3Search.height - 20) / 2;",
+        "         w3DescriptionToggle.buttonMode = true;",
+        "         w3DescriptionToggle.mouseChildren = false;",
+        "         w3Search.parent.addChild(w3DescriptionToggle);",
+        "         w3DescriptionLabel = new TextField();",
+        "         w3DescriptionLabel.defaultTextFormat = new TextFormat(\"$NormalFont\",14,0xB9A479);",
+        "         w3DescriptionLabel.x = 22;",
+        "         w3DescriptionLabel.y = -1;",
+        "         w3DescriptionLabel.width = 205;",
+        "         w3DescriptionLabel.height = 22;",
+        "         w3DescriptionLabel.mouseEnabled = false;",
+        "         w3DescriptionLabel.selectable = false;",
+        "         w3DescriptionToggle.addChild(w3DescriptionLabel);",
+        "         w3DescriptionToggle.addEventListener(MouseEvent.CLICK,onW3DescriptionToggle);",
+        "         drawW3DescriptionToggle();",
+        {
+          "line": 63,
+          "indent": "      ",
+          "tail": ""
+        },
+        {
+          "line": 28,
+          "indent": "",
+          "tail": ""
+        },
+        "      private function drawW3DescriptionToggle():void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         if(!w3DescriptionToggle) return;",
+        "         w3DescriptionToggle.graphics.clear();",
+        "         w3DescriptionToggle.graphics.beginFill(0,0);",
+        "         w3DescriptionToggle.graphics.drawRect(0,0,227,20);",
+        "         w3DescriptionToggle.graphics.endFill();",
+        "         w3DescriptionToggle.graphics.lineStyle(1,0xA58A5E,0.9);",
+        "         w3DescriptionToggle.graphics.beginFill(0x171613,0.95);",
+        "         w3DescriptionToggle.graphics.drawRect(0,1,15,15);",
+        "         w3DescriptionToggle.graphics.endFill();",
+        "         if(w3DescriptionEnabled)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3DescriptionToggle.graphics.lineStyle(2,0xD4C5A1,1);",
+        "            w3DescriptionToggle.graphics.moveTo(3,8);",
+        "            w3DescriptionToggle.graphics.lineTo(6,12);",
+        "            w3DescriptionToggle.graphics.lineTo(12,4);",
+        {
+          "line": 63,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         w3DescriptionLabel.text = w3SearchLocale == \"ru\" ? \"Искать в тексте\" : \"Search descriptions\";",
+        {
+          "line": 63,
+          "indent": "      ",
+          "tail": ""
+        },
+        {
+          "line": 28,
+          "indent": "",
+          "tail": ""
+        },
+        "      private function onW3DescriptionToggle(event:MouseEvent):void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         event.stopImmediatePropagation();",
+        "         w3DescriptionEnabled = !w3DescriptionEnabled;",
+        "         drawW3DescriptionToggle();",
+        "         dispatchEvent(new GameEvent(GameEvent.CALL,\"OnW3TTSAudioCommand\",[w3DescriptionEnabled ? \"search_descriptions_on\" : \"search_descriptions_off\"]));",
+        "         onW3SearchChange();",
+        {
+          "line": 63,
+          "indent": "      ",
+          "tail": ""
+        },
+        {
+          "line": 28,
+          "indent": "",
+          "tail": ""
+        },
+        "      private function w3DescriptionMatch(item:Object, query:String):Boolean",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         var raw:String = item.w3SearchText ? String(item.w3SearchText) : \"\";",
+        "         var cached:Object = w3DescriptionCache[item];",
+        "         if(!cached || cached.raw != raw)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            if(!w3DescriptionNormalizer)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               w3DescriptionNormalizer = new TextField();",
+        "               w3DescriptionNormalizer.multiline = true;",
+        {
+          "line": 63,
+          "indent": "            ",
+          "tail": ""
+        },
+        "            // Parse visible HTML, never attributes, image paths or comments.",
+        "            w3DescriptionNormalizer.htmlText = raw.replace(/<!--[\\s\\S]*?-->/g,\"\").replace(/<img\\b[^>]*>/gi,\" \").replace(/<br\\s*\\/?\\s*>|<\\/(?:p|div|li)>/gi,\" \");",
+        "            cached = {raw:raw, value:w3DescriptionNormalizer.text.replace(/[\\s\\u00a0]+/g,\" \").toLocaleLowerCase()};",
+        "            w3DescriptionCache[item] = cached;",
+        {
+          "line": 63,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         var needle:String = query.replace(/[\\s\\u00a0]+/g,\" \").toLocaleLowerCase();",
+        "         return needle.length > 0 && cached.value.indexOf(needle) >= 0;",
+        {
+          "line": 63,
+          "indent": "      ",
+          "tail": ""
+        },
+        {
+          "line": 63,
+          "indent": "",
+          "tail": ""
+        },
+        {
+          "line": 63,
+          "indent": "",
+          "tail": ""
+        },
+        {
+          "line": 28,
+          "indent": "",
+          "tail": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "python_runtime": {
+    "python": "3.12.2",
+    "openssl": "OpenSSL 3.0.13 30 Jan 2024",
+    "sqlite": "3.43.1",
+    "zlib": "1.3.1",
+    "libmpdec": "2.5.1",
+    "expat": "expat_2.5.0"
+  },
+  "python_packages": [
+    {
+      "name": "filelock",
+      "version": "3.32.3",
+      "license": "MIT",
+      "source": "https://github.com/tox-dev/py-filelock"
+    },
+    {
+      "name": "fsspec",
+      "version": "2026.7.0",
+      "license": "BSD-3-Clause",
+      "source": "https://filesystem-spec.readthedocs.io/en/latest/changelog.html"
+    },
+    {
+      "name": "Jinja2",
+      "version": "3.1.6",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/pallets/jinja/"
+    },
+    {
+      "name": "MarkupSafe",
+      "version": "3.0.3",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/pallets/markupsafe/"
+    },
+    {
+      "name": "mpmath",
+      "version": "1.3.0",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/fredrik-johansson/mpmath"
+    },
+    {
+      "name": "networkx",
+      "version": "3.6.1",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx"
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.2",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "source": "https://github.com/numpy/numpy"
+    },
+    {
+      "name": "scipy",
+      "version": "1.18.1",
+      "license": "BSD-3-Clause + bundled numerical runtime notices",
+      "source": "https://github.com/scipy/scipy"
+    },
+    {
+      "name": "sympy",
+      "version": "1.14.0",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/sympy/sympy"
+    },
+    {
+      "name": "torch",
+      "version": "2.14.1+cpu",
+      "license": "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND MIT",
+      "source": "https://github.com/pytorch/pytorch"
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "license": "PSF-2.0",
+      "source": "https://github.com/python/typing_extensions"
+    }
+  ],
+  "ffmpeg": {
+    "source": "Xiragi/FFmpeg-Audio-Builds",
+    "download_url": "https://github.com/Xiragi/FFmpeg-Audio-Builds/releases/download/latest/ffmpeg-master-latest-win64-lgpl-audio-shared.zip",
+    "downloaded_archive_sha256": "9a149c4033c975aab07c1f3d4d6f98f0d2742fa889a61facd8b20abbeb868f6a",
+    "recipe_commit": "8af875620b8aa273a471dc59a7981d6affd0a92f",
+    "ffmpeg_commit": "83572f1315b97a6b1f1a77dfb224a54bc80ccf1b",
+    "runtime_files": {
+      "avcodec-63.dll": {
+        "sha256": "162af8361d8c00770cccea63000fb7d25ce6f30c8caabeb34ad321807d01539a",
+        "bytes": 4571648
+      },
+      "avdevice-63.dll": {
+        "sha256": "9f5dddf8d83f354b246e1db73c8d0106d72c1a9edac0859f9a344b2383ea004e",
+        "bytes": 18432
+      },
+      "avfilter-12.dll": {
+        "sha256": "b559a3593865d512125689c78b9740f6b00015fc41b4045e8fd12ff93472593b",
+        "bytes": 451072
+      },
+      "avformat-63.dll": {
+        "sha256": "cda49013e00e6aff7faf3668c6dae1f50c37029e80954ffd6ee7c1b696286377",
+        "bytes": 2840064
+      },
+      "avutil-61.dll": {
+        "sha256": "04558d90a9e259fdbb3c54f2835d6249a3bbf20977a85a6a79e6fb83ed564241",
+        "bytes": 738304
+      },
+      "ffmpeg.exe": {
+        "sha256": "eae4657d38970e8dc2c3f9ffb29cdddc21175f7e438ffbc50eae398fec0a09c2",
+        "bytes": 477184
+      },
+      "swresample-7.dll": {
+        "sha256": "20dfef7fe8ae3367c93b98993912677dabf166d1510efadcdaf67977536f6d49",
+        "bytes": 656896
+      },
+      "swscale-10.dll": {
+        "sha256": "27513f259115fba3f564427f6df400076b9236dc431f0769e9e02fcdfddde625",
+        "bytes": 1013248
+      }
+    },
+    "LGPL_version": "3 or later; enable-version3 with disable-gpl and disable-nonfree"
+  },
+  "ffmpeg_corresponding_sources": [
+    {
+      "name": "20-zlib",
+      "revision": "e3dc0a85b7032e98380dec011bc8f2c2ee0d8fca",
+      "url": "https://codeload.github.com/madler/zlib/tar.gz/e3dc0a85b7032e98380dec011bc8f2c2ee0d8fca",
+      "sha256": "33356dac6140d584347fe46bcf7083bd949dec49ac4b52417ae334ec70e3dbc3"
+    },
+    {
+      "name": "25-gmp",
+      "revision": "9994908f090c694f8a152d660dc6852e0c48557a",
+      "url": "https://codeload.github.com/BtbN/gmplib/tar.gz/9994908f090c694f8a152d660dc6852e0c48557a",
+      "sha256": "b98eeeee30c8e05708de02808351d96feaa8da84c48f7824096f3df6eb46d658"
+    },
+    {
+      "name": "25-libogg",
+      "revision": "06a5e0262cdc28aa4ae6797627a783b5010440f0",
+      "url": "https://codeload.github.com/xiph/ogg/tar.gz/06a5e0262cdc28aa4ae6797627a783b5010440f0",
+      "sha256": "fd7ab06f9fe9ace6b75d4223cf9034c9648cbe9f16120a344ec82f27c605ca11"
+    },
+    {
+      "name": "25-xz",
+      "revision": "c8b8ab2ef1eb0a0217ad2027d7f5d242ceb944d3",
+      "url": "https://codeload.github.com/tukaani-project/xz/tar.gz/c8b8ab2ef1eb0a0217ad2027d7f5d242ceb944d3",
+      "sha256": "411ce8dc4397c4e980e35b5c0184ca50db4e0ecc22441404fb9c0142611337d6"
+    },
+    {
+      "name": "45-libvorbis",
+      "revision": "1b75110b5a2754ba1931d82dd83cb822b266a21d",
+      "url": "https://codeload.github.com/xiph/vorbis/tar.gz/1b75110b5a2754ba1931d82dd83cb822b266a21d",
+      "sha256": "bd0f08c8a63debdce27dd71de7d953f9c92e410d1cfe263220bcb49fff2ab749"
+    },
+    {
+      "name": "50-chromaprint",
+      "revision": "aed8eba2202dd9d7b3b0a56c77904cc805490d72",
+      "url": "https://codeload.github.com/acoustid/chromaprint/tar.gz/aed8eba2202dd9d7b3b0a56c77904cc805490d72",
+      "sha256": "eba1536d49daa17ae3c56904ea004342c42135dfdaabd7e9c5decbdb473d95ca"
+    },
+    {
+      "name": "50-gme",
+      "revision": "fe8da4b6d3876d7542c2fb69d94487e19836d678",
+      "url": "https://codeload.github.com/libgme/game-music-emu/tar.gz/fe8da4b6d3876d7542c2fb69d94487e19836d678",
+      "sha256": "4968af007ea7c71a1aeaeca3acb3fcb4d8e4e3e370f717af673b8b4fb4c0e965"
+    },
+    {
+      "name": "50-libopus",
+      "revision": "3da9f7a6db1c05c3996cb363a9d1931a978bf1be",
+      "url": "https://codeload.github.com/xiph/opus/tar.gz/3da9f7a6db1c05c3996cb363a9d1931a978bf1be",
+      "sha256": "abf7897b2ee053f450a9f0da8f6f2d642c61a6896c68b57952178d551c7ddeb1"
+    },
+    {
+      "name": "50-openal",
+      "revision": "c157b87cb9eb58d747748e49f82ee4a64d1dcf8b",
+      "url": "https://codeload.github.com/kcat/openal-soft/tar.gz/c157b87cb9eb58d747748e49f82ee4a64d1dcf8b",
+      "sha256": "3f0ed61cfd56d1e5d50a8ccac00af4970fdec07a80f311c3e24eac8c2f40e612"
+    },
+    {
+      "name": "50-openmpt",
+      "revision": "1b000d4bca071364157b5d35940efe4feecd2e0a",
+      "url": "https://codeload.github.com/OpenMPT/openmpt/tar.gz/1b000d4bca071364157b5d35940efe4feecd2e0a",
+      "sha256": "b500e5ae8138aae5993e496ad4f645e27cffe789fd9bf60abcdb8231d1c9ce46"
+    },
+    {
+      "name": "50-soxr",
+      "revision": "945b592b70470e29f917f4de89b4281fbbd540c0",
+      "url": "https://codeload.github.com/chirlu/soxr/tar.gz/945b592b70470e29f917f4de89b4281fbbd540c0",
+      "sha256": "ae970b44833c7dd2b088d5928b27c7f1796198ff5bc5386b90393aaf33e53d51"
+    },
+    {
+      "name": "50-twolame",
+      "revision": "6fced852d4d5cfad58cf9dbe3ea619b08e87d398",
+      "url": "https://codeload.github.com/njh/twolame/tar.gz/6fced852d4d5cfad58cf9dbe3ea619b08e87d398",
+      "sha256": "6fd32a3d16a57ceacd5a64c4b6c54d6118b213fe8c63bc2900045200e2012000"
+    },
+    {
+      "name": "build-only-fftw3-93ed4c786934aec9946f8dda4b4e3eb08f8be41c.tar.gz",
+      "revision": "93ed4c786934aec9946f8dda4b4e3eb08f8be41c",
+      "url": "https://github.com/FFTW/fftw3",
+      "sha256": "b4789c0f864f1237629c752075e6bf98c05d723873f59f9f50f604c1c0978369"
+    },
+    {
+      "name": "FFmpeg",
+      "revision": "83572f1315b97a6b1f1a77dfb224a54bc80ccf1b",
+      "url": "https://codeload.github.com/FFmpeg/FFmpeg/tar.gz/83572f1315b97a6b1f1a77dfb224a54bc80ccf1b",
+      "sha256": "c4703a32d3e44ec3f2397b087d2a761baed7e123292d33f442bbd9d55d550964"
+    },
+    {
+      "name": "gnulib",
+      "revision": "09b1597470c456aeac7e7d19b214821d4526934d",
+      "url": "https://codeload.github.com/coreutils/gnulib/tar.gz/09b1597470c456aeac7e7d19b214821d4526934d",
+      "sha256": "b7117129b7f46b54d6589e3e383ac1bbe0244ce84dbf76efd4ea9827588da6bd"
+    },
+    {
+      "name": "lame-r6761.tar.gz",
+      "revision": "6761",
+      "url": "https://svn.code.sf.net/p/lame/svn/!svn/bc/6761/trunk/lame/",
+      "sha256": "77bcca4fa2e868218b58ca195c4433ff2107268489dc1448e6b4ce8494b1cb61"
+    },
+    {
+      "name": "libiconv",
+      "revision": "5e517e5bf0e1b4575ad431e81d7a4750fa2b284e",
+      "url": "https://skia.googlesource.com/third_party/libiconv/+archive/5e517e5bf0e1b4575ad431e81d7a4750fa2b284e.tar.gz",
+      "sha256": "028bedb53439f267483d9566e0346b9eea702b7ccdf4638c37bf9ae86efa284a"
+    },
+    {
+      "name": "mingw-w64-5ea8e9facd013b815f5f29f20ef26a566319a3de.tar.gz",
+      "revision": "5ea8e9facd013b815f5f29f20ef26a566319a3de",
+      "url": "https://github.com/mingw-w64/mingw-w64",
+      "sha256": "eb0475e680742867515ba09aa9b342ffd7d3241dd2f5038358803ff00ccfbcfc"
+    },
+    {
+      "name": "opencore-amr-7dba8c32238418ce0b316a852b2224df586ca896.tar.gz",
+      "revision": "7dba8c32238418ce0b316a852b2224df586ca896",
+      "url": "https://git.code.sf.net/p/opencore-amr/code",
+      "sha256": "a81ce11c41542443152f3b68ca12f2338b8f542298797b572826d2abdf0343eb"
+    }
+  ]
+}

@@ -1,0 +1,430 @@
+{
+  "base": "content/content0/scripts/game/gui/menus/popupMenu.ws",
+  "output": "payload/mods/modW3TTSTW3SEPanel/content/scripts/game/gui/menus/popupMenu.ws",
+  "release_member": "mods/modW3TTSTW3SEPanel/content/scripts/game/gui/menus/popupMenu.ws",
+  "baseline_lines_sha256": "e59cb81129aa4fd88e1e33a875a45b99d55f9ca77d8afebf5d4ba23c1c17f746",
+  "result_sha256": "e899491c9c52cec452df73ccc50b929a9ac55abb2861b3492186e7295512ae5d",
+  "encoding": "utf-8",
+  "newline": "CRLF",
+  "trailing_newline": true,
+  "edits": [
+    {
+      "start": 8,
+      "end": 8,
+      "lines": [
+        "\tprivate var m_w3ttsBookActive : bool;",
+        "\tprivate var m_w3ttsPlayerToken : string;",
+        "\tprivate var m_w3ttsSelectedItem : SItemUniqueId;"
+      ]
+    },
+    {
+      "start": 105,
+      "end": 106,
+      "lines": [
+        {
+          "line": 6,
+          "indent": "    ",
+          "tail": ""
+        }
+      ]
+    },
+    {
+      "start": 106,
+      "end": 107,
+      "lines": [
+        {
+          "line": 106,
+          "indent": "        ",
+          "tail": ""
+        }
+      ]
+    },
+    {
+      "start": 107,
+      "end": 108,
+      "lines": [
+        {
+          "line": 36,
+          "indent": "    ",
+          "tail": ""
+        }
+      ]
+    },
+    {
+      "start": 108,
+      "end": 109,
+      "lines": [
+        {
+          "line": 8,
+          "indent": "",
+          "tail": ""
+        }
+      ]
+    },
+    {
+      "start": 109,
+      "end": 109,
+      "lines": [
+        "    event OnW3TTSPlayerPoll(token : string)",
+        {
+          "line": 6,
+          "indent": "    ",
+          "tail": ""
+        },
+        "        var callback : CScriptedFlashFunction;",
+        "        var payload : string;",
+        "        if (m_w3ttsBookActive)",
+        {
+          "line": 6,
+          "indent": "        ",
+          "tail": ""
+        },
+        "            if (token != m_w3ttsPlayerToken)",
+        {
+          "line": 6,
+          "indent": "            ",
+          "tail": ""
+        },
+        "                m_w3ttsPlayerToken = token;",
+        "                Log(\"W3TTS_SHORTCUT_UI|\" + token);",
+        "                Log(\"W3TTS_P5_UI|\" + token);",
+        {
+          "line": 36,
+          "indent": "            ",
+          "tail": ""
+        },
+        "            payload = W3TTSBridgeReadState();",
+        "            callback = m_flashModule.GetMemberFlashFunction(\"w3ttsProbeState\");",
+        "            callback.InvokeSelfOneArg(FlashArgString(payload));",
+        {
+          "line": 36,
+          "indent": "        ",
+          "tail": ""
+        },
+        {
+          "line": 36,
+          "indent": "    ",
+          "tail": ""
+        },
+        {
+          "line": 8,
+          "indent": "",
+          "tail": ""
+        },
+        "    event OnW3TTSSeek(payload : string)",
+        {
+          "line": 6,
+          "indent": "    ",
+          "tail": ""
+        },
+        "        if (m_w3ttsBookActive)",
+        {
+          "line": 6,
+          "indent": "        ",
+          "tail": ""
+        },
+        "            Log(\"W3TTS_P5_SEEK|\" + payload);",
+        {
+          "line": 36,
+          "indent": "        ",
+          "tail": ""
+        },
+        {
+          "line": 36,
+          "indent": "    ",
+          "tail": ""
+        },
+        {
+          "line": 8,
+          "indent": "",
+          "tail": ""
+        },
+        "    event OnW3TTSPlayerDisplayed(payload : string)",
+        {
+          "line": 6,
+          "indent": "    ",
+          "tail": ""
+        },
+        "        if (m_w3ttsBookActive)",
+        {
+          "line": 6,
+          "indent": "        ",
+          "tail": ""
+        },
+        "            W3TTSBridgeDiagnostic(\"W3TTS_PLAYER_ACK|\" + payload);",
+        {
+          "line": 36,
+          "indent": "        ",
+          "tail": ""
+        },
+        {
+          "line": 36,
+          "indent": "    ",
+          "tail": ""
+        },
+        {
+          "line": 8,
+          "indent": "",
+          "tail": ""
+        },
+        "\t// P5 own callback; Flash dispatches OnW3TTSAudioCommand(command).",
+        "\tevent OnW3TTSAudioCommand(command : string)",
+        {
+          "line": 6,
+          "indent": "\t",
+          "tail": ""
+        },
+        "\t\tW3TTSBridgeDiagnostic(\"W3TTS_PANEL_COMMAND|\" + command);",
+        "\t\tif (command == \"stop\")",
+        {
+          "line": 6,
+          "indent": "\t\t",
+          "tail": ""
+        },
+        "\t\t\tLog(\"W3TTS_P5_STOP\");",
+        {
+          "line": 36,
+          "indent": "\t\t",
+          "tail": ""
+        },
+        "\t\telse if (command == \"play\" && m_w3ttsBookActive)",
+        {
+          "line": 6,
+          "indent": "\t\t",
+          "tail": ""
+        },
+        "\t\t\tLog(\"W3TTS_P5_TOGGLE\");",
+        {
+          "line": 36,
+          "indent": "\t\t",
+          "tail": ""
+        },
+        "        else if (command == \"volume_up\")",
+        {
+          "line": 6,
+          "indent": "        ",
+          "tail": ""
+        },
+        "            Log(\"W3TTS_P5_VOLUME_UP\");",
+        {
+          "line": 36,
+          "indent": "        ",
+          "tail": ""
+        },
+        "        else if (command == \"volume_down\")",
+        {
+          "line": 6,
+          "indent": "        ",
+          "tail": ""
+        },
+        "            Log(\"W3TTS_P5_VOLUME_DOWN\");",
+        {
+          "line": 36,
+          "indent": "        ",
+          "tail": ""
+        },
+        "        else if (command == \"speed_up\")",
+        {
+          "line": 6,
+          "indent": "        ",
+          "tail": ""
+        },
+        "            Log(\"W3TTS_P5_SPEED_UP\");",
+        {
+          "line": 36,
+          "indent": "        ",
+          "tail": ""
+        },
+        "        else if (command == \"speed_down\")",
+        {
+          "line": 6,
+          "indent": "        ",
+          "tail": ""
+        },
+        "            Log(\"W3TTS_P5_SPEED_DOWN\");",
+        {
+          "line": 36,
+          "indent": "        ",
+          "tail": ""
+        },
+        "        else if (command == \"voice_up\")",
+        {
+          "line": 6,
+          "indent": "        ",
+          "tail": ""
+        },
+        "            Log(\"W3TTS_P5_VOICE_UP\");",
+        {
+          "line": 36,
+          "indent": "        ",
+          "tail": ""
+        },
+        {
+          "line": 36,
+          "indent": "\t",
+          "tail": ""
+        },
+        {
+          "line": 8,
+          "indent": "",
+          "tail": ""
+        }
+      ]
+    },
+    {
+      "start": 115,
+      "end": 115,
+      "lines": [
+        {
+          "line": 123,
+          "indent": "\t\t",
+          "tail": ""
+        },
+        "\t\tW3TTSProbeBook(popupData, bookItemId);"
+      ]
+    },
+    {
+      "start": 135,
+      "end": 135,
+      "lines": [
+        "\t\tW3TTSProbeClose();"
+      ]
+    },
+    {
+      "start": 167,
+      "end": 167,
+      "lines": [
+        "\t\tW3TTSProbeClose();"
+      ]
+    },
+    {
+      "start": 175,
+      "end": 175,
+      "lines": [
+        {
+          "line": 8,
+          "indent": "",
+          "tail": ""
+        },
+        "\t// W3TTS M0 V5: verified V3 text transport with early close notification.",
+        "\tprivate function W3TTSProbeClose()",
+        {
+          "line": 6,
+          "indent": "\t",
+          "tail": ""
+        },
+        "\t\tif (m_w3ttsBookActive)",
+        {
+          "line": 6,
+          "indent": "\t\t",
+          "tail": ""
+        },
+        "\t\t\tLog(\"W3TTS_M0_CLOSE\");",
+        "\t\t\tm_w3ttsBookActive = false;",
+        {
+          "line": 36,
+          "indent": "\t\t",
+          "tail": ""
+        },
+        {
+          "line": 36,
+          "indent": "\t",
+          "tail": ""
+        },
+        {
+          "line": 8,
+          "indent": "",
+          "tail": ""
+        },
+        "\tprivate function W3TTSProbeBook(data : BookPopupFeedback, item : SItemUniqueId)",
+        {
+          "line": 6,
+          "indent": "\t",
+          "tail": ""
+        },
+        "\t\tif (data && data.curInventory && data.curInventory.IsIdValid(item))",
+        {
+          "line": 6,
+          "indent": "\t\t",
+          "tail": ""
+        },
+        "\t\t\tm_w3ttsBookActive = true;",
+        "\t\t\tm_w3ttsSelectedItem = item;",
+        "\t\t\tLog(\"W3TTS_M0_BEGIN\");",
+        "\t\t\tLog(\"W3TTS_M0_TITLE_BEGIN\");",
+        "\t\t\tLog(GetLocStringByKeyExt(data.curInventory.GetItemLocalizedNameByUniqueID(item)));",
+        "\t\t\tLog(\"W3TTS_M0_TITLE_END\");",
+        "\t\t\tLog(\"W3TTS_M0_BODY_BEGIN\");",
+        "\t\t\tLog(data.curInventory.GetBookText(item));",
+        "\t\t\tLog(\"W3TTS_M0_BODY_END\");",
+        "\t\t\tLog(\"W3TTS_M0_END\");",
+        {
+          "line": 36,
+          "indent": "\t\t",
+          "tail": ""
+        },
+        {
+          "line": 36,
+          "indent": "\t",
+          "tail": ""
+        },
+        {
+          "line": 8,
+          "indent": "",
+          "tail": ""
+        }
+      ]
+    },
+    {
+      "start": 179,
+      "end": 180,
+      "lines": [
+        "\t\tvar w3ttsBook : BookPopupFeedback;"
+      ]
+    },
+    {
+      "start": 187,
+      "end": 187,
+      "lines": [
+        {
+          "line": 8,
+          "indent": "",
+          "tail": ""
+        },
+        "\t\t// Visible M0 diagnostic: distinguish script loading from log delivery.",
+        "\t\tw3ttsBook = (BookPopupFeedback)m_DataObject;",
+        "\t\tif (w3ttsBook && w3ttsBook.curInventory && w3ttsBook.curInventory.IsIdValid(w3ttsBook.bookItemId))",
+        {
+          "line": 6,
+          "indent": "\t\t",
+          "tail": ""
+        },
+        "\t\t\tGFxDataObject.SetMemberFlashString(\"TextTitle\", \"[W3TTS M0: \" + StrLen(w3ttsBook.curInventory.GetBookText(w3ttsBook.bookItemId)) + \"] \" + GetLocStringByKeyExt(w3ttsBook.curInventory.GetItemLocalizedNameByUniqueID(w3ttsBook.bookItemId)));",
+        {
+          "line": 36,
+          "indent": "\t\t",
+          "tail": ""
+        }
+      ]
+    },
+    {
+      "start": 188,
+      "end": 188,
+      "lines": [
+        "\t\tw3ttsBook = (BookPopupFeedback)m_DataObject;",
+        "\t\tif (w3ttsBook)",
+        {
+          "line": 6,
+          "indent": "\t\t",
+          "tail": ""
+        },
+        "\t\t\tW3TTSProbeBook(w3ttsBook, w3ttsBook.bookItemId);",
+        {
+          "line": 36,
+          "indent": "\t\t",
+          "tail": ""
+        }
+      ]
+    }
+  ]
+}

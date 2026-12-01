@@ -1,0 +1,338 @@
+{
+  "base": "content/content0/scripts/game/gui/menus/glossary/glossaryEncyclopediaMenu.ws",
+  "output": "payload/mods/modW3TTSTW3SEGlossaryCharacters/content/scripts/game/gui/menus/glossary/glossaryEncyclopediaMenu.ws",
+  "release_member": "mods/modW3TTSTW3SEGlossaryCharacters/content/scripts/game/gui/menus/glossary/glossaryEncyclopediaMenu.ws",
+  "baseline_lines_sha256": "87b10d2517680e33091e898bf24e8e273f52e232d7aefdf06c5e2f19ec06c003",
+  "result_sha256": "cee9f046a54679bba879a00dd1acfd7351dc193a515085a8f78965fd4832e24f",
+  "encoding": "utf-8",
+  "newline": "CRLF",
+  "trailing_newline": false,
+  "edits": [
+    {
+      "start": 37,
+      "end": 37,
+      "lines": [
+        "\t\tW3TTSUnlockSearchParent();"
+      ]
+    },
+    {
+      "start": 43,
+      "end": 43,
+      "lines": [
+        {
+          "line": 27,
+          "indent": "\t",
+          "tail": ""
+        },
+        {
+          "line": 10,
+          "indent": "\t",
+          "tail": ""
+        },
+        "\tevent OnEntrySelected(tag : name)",
+        {
+          "line": 6,
+          "indent": "\t",
+          "tail": ""
+        },
+        "\t\tsuper.OnEntrySelected(tag);",
+        "\t\tW3TTSCaptureSelectedCharacter(tag);"
+      ]
+    },
+    {
+      "start": 44,
+      "end": 45,
+      "lines": [
+        {
+          "line": 10,
+          "indent": "",
+          "tail": ""
+        }
+      ]
+    },
+    {
+      "start": 122,
+      "end": 122,
+      "lines": [
+        "\t\tl_DataFlashObject.SetMemberFlashString(\"w3SearchLocale\", theGame.GetCurrentLocale());"
+      ]
+    },
+    {
+      "start": 124,
+      "end": 124,
+      "lines": [
+        "\t\tl_DataFlashObject.SetMemberFlashString(\"w3SearchText\", GetCharacterDescription(journalCharacter));"
+      ]
+    },
+    {
+      "start": 124,
+      "end": 125,
+      "lines": [
+        {
+          "line": 124,
+          "indent": "\t\t\t",
+          "tail": ""
+        }
+      ]
+    },
+    {
+      "start": 271,
+      "end": 271,
+      "lines": [
+        "\t\tl_DataFlashObject.SetMemberFlashString(\"w3SearchLocale\", theGame.GetCurrentLocale());"
+      ]
+    },
+    {
+      "start": 273,
+      "end": 273,
+      "lines": [
+        "\t\t\tl_DataFlashObject.SetMemberFlashString(\"w3SearchText\", GetPlaceDescription(l_entry));"
+      ]
+    },
+    {
+      "start": 373,
+      "end": 373,
+      "lines": [
+        "\t\tl_DataFlashObject.SetMemberFlashString(\"w3SearchLocale\", theGame.GetCurrentLocale());"
+      ]
+    },
+    {
+      "start": 375,
+      "end": 375,
+      "lines": [
+        "\t\t\tl_DataFlashObject.SetMemberFlashString(\"w3SearchText\", GetEventsDescription(l_entry));"
+      ]
+    },
+    {
+      "start": 499,
+      "end": 499,
+      "lines": [
+        "// Only the currently selected character is sent to the existing M0 reader.",
+        "private function W3TTSCaptureSelectedCharacter(entryName : name)",
+        {
+          "line": 6,
+          "indent": "",
+          "tail": ""
+        },
+        "    var character : CJournalCharacter;",
+        "    var title : string;",
+        "    var body : string;",
+        "    character = (CJournalCharacter)m_journalManager.GetEntryByTag(entryName);",
+        "    if (!character) return;",
+        "    title = GetLocStringById(character.GetNameStringId());",
+        "    body = GetCharacterDescription(character);",
+        "    if (title == \"\" || body == \"\" ||",
+        "        body == GetLocStringByKeyExt(\"panel_journal_quest_empty_description\")) return;",
+        "    Log(\"W3TTS_M0_BEGIN\");",
+        "    Log(\"W3TTS_M0_TITLE_BEGIN\");",
+        "    Log(title);",
+        "    Log(\"W3TTS_M0_TITLE_END\");",
+        "    Log(\"W3TTS_M0_BODY_BEGIN\");",
+        "    Log(body);",
+        "    Log(\"W3TTS_M0_BODY_END\");",
+        "    Log(\"W3TTS_M0_END\");",
+        {
+          "line": 27,
+          "indent": "",
+          "tail": ""
+        },
+        {
+          "line": 10,
+          "indent": "",
+          "tail": ""
+        },
+        "// Bestiary screen adapter for the existing P5 reader and TW3SE state channel.",
+        "private var m_w3ttsPlayerToken : string;",
+        {
+          "line": 10,
+          "indent": "",
+          "tail": ""
+        },
+        "event OnW3TTSPlayerPoll(token : string)",
+        {
+          "line": 6,
+          "indent": "",
+          "tail": ""
+        },
+        "\tvar callback : CScriptedFlashFunction;",
+        "\tvar payload : string;",
+        "\tif (token != m_w3ttsPlayerToken)",
+        {
+          "line": 6,
+          "indent": "\t",
+          "tail": ""
+        },
+        "\t\tm_w3ttsPlayerToken = token;",
+        "\t\tLog(\"W3TTS_SHORTCUT_UI|\" + token);",
+        "        Log(\"W3TTS_P5_UI|\" + token);",
+        {
+          "line": 27,
+          "indent": "\t",
+          "tail": ""
+        },
+        "\tpayload = W3TTSBridgeReadState();",
+        "\tcallback = m_flashModule.GetMemberFlashFunction(\"acceptW3TTSProbeState\");",
+        "\tcallback.InvokeSelfOneArg(FlashArgString(payload));",
+        {
+          "line": 27,
+          "indent": "",
+          "tail": ""
+        },
+        {
+          "line": 10,
+          "indent": "",
+          "tail": ""
+        },
+        "event OnW3TTSSeek(payload : string)",
+        {
+          "line": 6,
+          "indent": "",
+          "tail": ""
+        },
+        "\tLog(\"W3TTS_P5_SEEK|\" + payload);",
+        {
+          "line": 27,
+          "indent": "",
+          "tail": ""
+        },
+        {
+          "line": 10,
+          "indent": "",
+          "tail": ""
+        },
+        "event OnW3TTSPlayerDisplayed(payload : string)",
+        {
+          "line": 6,
+          "indent": "",
+          "tail": ""
+        },
+        "\tW3TTSBridgeDiagnostic(\"W3TTS_PLAYER_ACK|\" + payload);",
+        {
+          "line": 27,
+          "indent": "",
+          "tail": ""
+        },
+        {
+          "line": 10,
+          "indent": "",
+          "tail": ""
+        },
+        "event OnW3TTSAudioCommand(command : string)",
+        {
+          "line": 6,
+          "indent": "",
+          "tail": ""
+        },
+        "    var commonMenu : CR4CommonMenu;",
+        "    if (command == \"search_focus\")",
+        {
+          "line": 6,
+          "indent": "    ",
+          "tail": ""
+        },
+        "        commonMenu = (CR4CommonMenu)theGame.GetGuiManager().GetRootMenu();",
+        "        if (commonMenu && !commonMenu.IsLockedInHub())",
+        {
+          "line": 6,
+          "indent": "        ",
+          "tail": ""
+        },
+        "            commonMenu.SetLockedInHub(true);",
+        "            m_w3SearchParentLocked = true;",
+        {
+          "line": 27,
+          "indent": "        ",
+          "tail": ""
+        },
+        "        Log(\"W3TTS_SEARCH_FOCUS\");",
+        {
+          "line": 27,
+          "indent": "    ",
+          "tail": ""
+        },
+        "    else if (command == \"search_blur\")",
+        {
+          "line": 6,
+          "indent": "    ",
+          "tail": ""
+        },
+        "        W3TTSUnlockSearchParent();",
+        "        Log(\"W3TTS_SEARCH_BLUR\");",
+        {
+          "line": 27,
+          "indent": "    ",
+          "tail": ""
+        },
+        "    else if (command != \"search_key\")",
+        {
+          "line": 6,
+          "indent": "    ",
+          "tail": ""
+        },
+        {
+          "line": 10,
+          "indent": "",
+          "tail": ""
+        },
+        "\tLog(\"W3TTS_CHARACTER_CB_IN|\" + command);",
+        "\tW3TTSBridgeDiagnostic(\"W3TTS_PANEL_COMMAND|\" + command);",
+        "\tLog(\"W3TTS_CHARACTER_CB_OUT|\" + command);",
+        "\tif (command == \"stop\") Log(\"W3TTS_P5_STOP\");",
+        "\telse if (command == \"play\") Log(\"W3TTS_P5_TOGGLE\");",
+        "\telse if (command == \"speed_up\") Log(\"W3TTS_P5_SPEED_UP\");",
+        "\telse if (command == \"speed_down\") Log(\"W3TTS_P5_SPEED_DOWN\");",
+        "\telse if (command == \"volume_up\") Log(\"W3TTS_P5_VOLUME_UP\");",
+        "\telse if (command == \"volume_down\") Log(\"W3TTS_P5_VOLUME_DOWN\");",
+        "\telse if (command == \"voice_up\") Log(\"W3TTS_P5_VOICE_UP\");",
+        "\telse if (command == \"voice_down\") Log(\"W3TTS_P5_VOICE_DOWN\");",
+        {
+          "line": 10,
+          "indent": "",
+          "tail": ""
+        },
+        {
+          "line": 27,
+          "indent": "    ",
+          "tail": ""
+        },
+        {
+          "line": 27,
+          "indent": "",
+          "tail": ""
+        },
+        {
+          "line": 10,
+          "indent": "",
+          "tail": ""
+        },
+        "private var m_w3SearchParentLocked : bool;",
+        {
+          "line": 10,
+          "indent": "",
+          "tail": ""
+        },
+        "function W3TTSUnlockSearchParent()",
+        {
+          "line": 6,
+          "indent": "",
+          "tail": ""
+        },
+        "    var commonMenu : CR4CommonMenu;",
+        "    if (!m_w3SearchParentLocked) return;",
+        "    commonMenu = (CR4CommonMenu)theGame.GetGuiManager().GetRootMenu();",
+        "    if (commonMenu) commonMenu.SetLockedInHub(false);",
+        "    m_w3SearchParentLocked = false;",
+        {
+          "line": 27,
+          "indent": "",
+          "tail": ""
+        },
+        {
+          "line": 10,
+          "indent": "",
+          "tail": ""
+        }
+      ]
+    }
+  ]
+}
