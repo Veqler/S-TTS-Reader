@@ -3,19 +3,22 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import re
 import secrets
 import subprocess
 import time
 import wave
 
 if __package__:
+    from .paragraph_alignment import ParagraphLayout, ParagraphTiming
     from .session import BackgroundSession
-    from .tts_language import audio_identity, current_game_text_settings, document_language, game_text_language, model_settings
+    from .tts_language import configured_languages, audio_identity, current_game_text_settings, document_language, game_text_language, model_settings
     from .voice_alignment import audio_to_text, text_to_audio, valid_alignment
     from .voice_preferences import save_choice
 else:
+    from paragraph_alignment import ParagraphLayout, ParagraphTiming
     from session import BackgroundSession
-    from tts_language import audio_identity, current_game_text_settings, document_language, game_text_language, model_settings
+    from tts_language import configured_languages, audio_identity, current_game_text_settings, document_language, game_text_language, model_settings
     from voice_alignment import audio_to_text, text_to_audio, valid_alignment
     from voice_preferences import save_choice
 
@@ -48,6 +51,9 @@ class WarmSession(BackgroundSession):
         self.voice_resume_due = None
         self.voice_resume_requested = False
         self.alignment_cache = {}
+        self.paragraph_cache = {}
+        self.paragraph_layout = None
+        self.paragraph_timing = None
         self._launch_worker()
 
     def _launch_worker(self):
@@ -57,11 +63,11 @@ class WarmSession(BackgroundSession):
                    '--config', str(self.args.config), '--root', str(self.folder),
                    '--ffmpeg', str(getattr(self.args, 'ffmpeg', 'ffmpeg'))]
         config = getattr(self.args, 'tts_config', None)
-        if config is not None and 'en' in config.get('models', {}):
+        if config is not None and config.get('models'):
             preferred = config.get('preload_language')
-            if preferred not in ('ru', 'en'):
+            if preferred not in configured_languages(config):
                 preferred = self._game_text_language()
-            if preferred in ('ru', 'en'):
+            if preferred in configured_languages(config):
                 command.extend(('--preload-language', preferred))
         try:
             self.worker = self.popen(command, stdin=subprocess.PIPE,
@@ -97,7 +103,33 @@ class WarmSession(BackgroundSession):
         self.warm_offset = 0
         self.warm_started = None
         self.progressive_total_unknown = False
+        self.paragraph_layout = None
+        self.paragraph_timing = None
         super()._clear_active()
+
+    def visible_paragraph(self, snapshot):
+        if (self.paragraph_layout is not None and self.paragraph_timing is not None and
+                snapshot['selected_is_active'] and snapshot['state'] in ('playing', 'paused')):
+            return self.paragraph_timing.capture(self.paragraph_layout,
+                snapshot['position_ms'], snapshot['buffered_ms'])
+        return None
+
+    def _promote_paragraph_timing(self, wav, name):
+        self.paragraph_timing = None
+        if self.paragraph_layout is None:
+            return
+        filename = 'paragraphs.json' if name == 'full' else f'{name}.paragraphs.json'
+        try:
+            data = json.loads(wav.with_name(filename).read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            return  # Early and legacy workers can supply audio without paragraph markers.
+        count = len(self.paragraph_layout.ranges)
+        timing = ParagraphTiming.from_sidecar(data, count)
+        if timing is None or (name == 'full' and len(timing.starts) != count):
+            return
+        self.paragraph_timing = timing
+        if name == 'full':
+            self.paragraph_cache[self.warm_key] = self.paragraph_layout, self.paragraph_timing
 
     def _game_text_language(self):
         source = getattr(self.args, 'text_language_file', None)
@@ -111,13 +143,14 @@ class WarmSession(BackgroundSession):
         config = getattr(self.args, 'tts_config', None)
         if config is None:
             return 'ru'
+        available = configured_languages(config)
         fallback = self._game_text_language()
+        if fallback not in available:
+            fallback = available[0]
         language = document_language(self.plain(book[1]),
                                      getattr(self.args, 'language_mode', 'auto'),
                                      fallback=fallback or 'ru')
-        if language == 'en' and 'en' not in config.get('models', {}):
-            return 'ru'  # Legacy Russian-only configuration keeps its behavior.
-        return language
+        return language if language in available else fallback
 
     def selected_voice(self, language):
         config = getattr(self.args, 'tts_config', None)
@@ -125,8 +158,16 @@ class WarmSession(BackgroundSession):
             return self.args.voice
         return model_settings(config, language)['voice']
 
+    def missing_voice_language(self):
+        language = self._game_text_language()
+        config = getattr(self.args, 'tts_config', None)
+        if (language is not None and config is not None and
+                language not in configured_languages(config)):
+            return language
+        return None
+
     def cycle_voice(self, step):
-        if self.selected is None:
+        if self.selected is None or self.missing_voice_language():
             return False
         language = self._language_for(self.selected)
         config = getattr(self.args, 'tts_config', None)
@@ -243,6 +284,10 @@ class WarmSession(BackgroundSession):
                 return
         if self.selected is None or self.active == self.selected:
             return super().play_selected()
+        missing_language = self.missing_voice_language()
+        if missing_language:
+            self.emit({'event': 'voice_pack_missing', 'language': missing_language})
+            return
         language = self._language_for(self.selected)
         config = getattr(self.args, 'tts_config', None)
         settings = model_settings(config, language) if config is not None else None
@@ -251,7 +296,10 @@ class WarmSession(BackgroundSession):
         key = self.identity(self.selected)
         if (key in self.cache and self.cache[key].is_file()) or (
                 key in self.base_cache and self.base_cache[key].is_file()):
-            return super().play_selected()
+            super().play_selected()
+            if self.active == self.selected and key in self.paragraph_cache:
+                self.paragraph_layout, self.paragraph_timing = self.paragraph_cache[key]
+            return
         content = self.plain(self.selected[1])
         if not content:
             return
@@ -267,6 +315,15 @@ class WarmSession(BackgroundSession):
         self.progressive_total_unknown = True
         self.stage = 'synthesizing'
         (self.folder / f'job-{self.warm_id}.txt').write_text(content, encoding='utf-8')
+        self.paragraph_layout = ParagraphLayout.from_html(self.active[1], content, by_sentence=True)
+        if self.paragraph_layout is not None:
+            try:
+                (self.folder / f'job-{self.warm_id}.paragraph-input.json').write_text(
+                    json.dumps({'sentences': self.paragraph_layout.sentences}, ensure_ascii=False),
+                    encoding='utf-8')
+            except OSError as exc:
+                self.paragraph_layout = None
+                self.emit({'event': 'paragraph_input_error', 'error': str(exc)})
         self.emit({'event': 'warm_queued', 'title': self.active[0],
                    'service_state': self.service_state, 'characters': len(content)})
         if self.service_state == 'Ready':
@@ -369,9 +426,7 @@ class WarmSession(BackgroundSession):
         try:
             if previous is not None and mode == 'playing':
                 previous.pause()
-            player.play(start_ms=position)
-            if mode == 'paused':
-                player.pause()
+            player.play(start_ms=position, start_paused=(mode == 'paused'))
         except BaseException:
             player.close()
             if previous is not None and mode == 'playing':
@@ -387,6 +442,26 @@ class WarmSession(BackgroundSession):
                    'position_ms': position, 'length_ms': player.status()['length_ms'],
                    'seconds_since_play_request': round(time.monotonic() - self.warm_started, 3)})
         return True
+
+    def _ready_checkpoint(self, folder):
+        if (folder / 'full.wav').is_file():
+            return 'full'
+        try:
+            data = json.loads((folder / 'progress.json').read_text(encoding='utf-8'))
+        except FileNotFoundError:
+            # Compatibility with workers that publish only the named checkpoints.
+            eligible = ('first', 'middle', 'resume')
+            ready = [((folder / f'{name}.wav').stat().st_mtime_ns, index, name)
+                     for index, name in enumerate(eligible) if (folder / f'{name}.wav').is_file()]
+            return max(ready)[2] if ready else None
+        except (OSError, ValueError):
+            return None
+        name = data.get('checkpoint') if isinstance(data, dict) else None
+        if (isinstance(name, str) and
+                (name in ('first', 'middle', 'resume') or re.fullmatch(r'progress-[1-9][0-9]{0,6}', name)) and
+                (folder / f'{name}.wav').is_file()):
+            return name
+        return None
 
     def tick(self):
         self._worker_tick()
@@ -416,17 +491,22 @@ class WarmSession(BackgroundSession):
             self.voice_resume_due = None
             self.voice_resume_requested = False
             return
-        ready = [name for name in ('first', 'middle', 'resume', 'full')
-                 if (folder / f'{name}.wav').is_file()]
-        if ready:
-            name = max(ready, key=lambda value: (
-                (folder / f'{value}.wav').stat().st_mtime_ns,
-                {'first': 0, 'middle': 1, 'resume': 2, 'full': 3}[value]))
-        else:
-            name = None
+        name = self._ready_checkpoint(folder)
         if name is not None and name != self.warm_stage:
-            if not self._promote(folder / f'{name}.wav', name):
-                return
+            if name.startswith('progress-') and self.player is not None:
+                status = self.player.status()
+                if (status['mode'] in ('playing', 'paused') and
+                        status['length_ms'] - status['position_ms'] > 1200):
+                    return  # Keep the current device until its buffer is nearly consumed.
+            wav = folder / f'{name}.wav'
+            try:
+                if not self._promote(wav, name):
+                    return
+            except FileNotFoundError:
+                if not name.startswith('progress-'):
+                    raise
+                return  # The worker advanced the rolling checkpoints before this read.
+            self._promote_paragraph_timing(wav, name)
             if name == 'full':
                 self.base_cache[self.warm_key] = folder / 'full.base.wav'
                 self.cache[self.warm_key] = folder / 'full.wav'

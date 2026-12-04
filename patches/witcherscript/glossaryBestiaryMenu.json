@@ -3,7 +3,7 @@
   "output": "payload/mods/modW3TTSTW3SEBestiary/content/scripts/game/gui/menus/glossaryBestiaryMenu.ws",
   "release_member": "mods/modW3TTSTW3SEBestiary/content/scripts/game/gui/menus/glossaryBestiaryMenu.ws",
   "baseline_lines_sha256": "a46e225ae0791253f58d115da1eeb5c78ac9710b3eb5ccc749ffe53e0341708e",
-  "result_sha256": "cf8b489613da2327c32745c4e3589426023616029674402bd0a38ba4a13a3ba8",
+  "result_sha256": "573be61003de68e46f97cd552ee5bd24c0383b476fba3bc7b2e32ee8c1009147",
   "encoding": "utf-8",
   "newline": "CRLF",
   "trailing_newline": true,
@@ -32,13 +32,7 @@
           "line": 77,
           "indent": "\t\t\t",
           "tail": ""
-        }
-      ]
-    },
-    {
-      "start": 78,
-      "end": 78,
-      "lines": [
+        },
         "\t\t\tW3TTSCaptureSelectedBestiaryEntry(tag);\t\t\t"
       ]
     },
@@ -60,16 +54,8 @@
       "start": 499,
       "end": 499,
       "lines": [
-        {
-          "line": 10,
-          "indent": "",
-          "tail": ""
-        },
-        {
-          "line": 10,
-          "indent": "",
-          "tail": ""
-        },
+        "",
+        "",
         "\t// Called with the selected creature's GetUniqueScriptTag() value from",
         "// CR4GlossaryBestiaryMenu.OnEntrySelected. No record-specific tag is baked in.",
         "function W3TTSCaptureSelectedBestiaryEntry(entryName : name)",
@@ -96,11 +82,8 @@
         "\tvar childIndex : int;",
         "\tvar hasDescriptionGroup : bool;",
         "\tvar descriptionsGroup : CJournalCreatureDescriptionGroup;",
-        {
-          "line": 10,
-          "indent": "",
-          "tail": ""
-        },
+        "    m_w3ttsLogEntry = entryName;",
+        "",
         "\tcreature = (CJournalCreature)m_journalManager.GetEntryByTag(entryName);",
         "\tif (!creature)",
         {
@@ -108,45 +91,22 @@
           "indent": "\t",
           "tail": ""
         },
-        "\t\treturn;"
-      ]
-    },
-    {
-      "start": 499,
-      "end": 500,
-      "lines": [
+        "\t\treturn;",
         {
           "line": 39,
           "indent": "\t",
           "tail": ""
-        }
-      ]
-    },
-    {
-      "start": 501,
-      "end": 502,
-      "lines": [
+        },
+        "",
         "\t// GetDescription sorts active localized entries using the game menu's own",
         "\t// ordering rules. Verify the group exists before calling that helper.",
         "\thasDescriptionGroup = false;",
-        "\tfor (childIndex = 0; childIndex < creature.GetNumChildren(); childIndex += 1)"
-      ]
-    },
-    {
-      "start": 502,
-      "end": 503,
-      "lines": [
+        "\tfor (childIndex = 0; childIndex < creature.GetNumChildren(); childIndex += 1)",
         {
           "line": 6,
           "indent": "\t",
           "tail": ""
-        }
-      ]
-    },
-    {
-      "start": 503,
-      "end": 504,
-      "lines": [
+        },
         "\t\tdescriptionsGroup = (CJournalCreatureDescriptionGroup)creature.GetChild(childIndex);",
         "\t\tif (descriptionsGroup)",
         {
@@ -181,24 +141,8 @@
           "line": 39,
           "indent": "\t",
           "tail": ""
-        }
-      ]
-    },
-    {
-      "start": 504,
-      "end": 505,
-      "lines": [
-        {
-          "line": 10,
-          "indent": "",
-          "tail": ""
-        }
-      ]
-    },
-    {
-      "start": 505,
-      "end": 506,
-      "lines": [
+        },
+        "",
         "\ttitle = GetLocStringById(creature.GetNameStringId());",
         "\tdescription = GetDescription(creature);",
         "\tif (title == \"\" || description == \"\")",
@@ -212,24 +156,8 @@
           "line": 39,
           "indent": "\t",
           "tail": ""
-        }
-      ]
-    },
-    {
-      "start": 506,
-      "end": 507,
-      "lines": [
-        {
-          "line": 10,
-          "indent": "",
-          "tail": ""
-        }
-      ]
-    },
-    {
-      "start": 507,
-      "end": 508,
-      "lines": [
+        },
+        "",
         "\t// Same frame markers consumed by the existing Books TTS reader/session.",
         "\tLog(\"W3TTS_M0_BEGIN\");",
         "\tLog(\"W3TTS_M0_TITLE_BEGIN\");",
@@ -242,29 +170,39 @@
       ]
     },
     {
-      "start": 509,
-      "end": 509,
+      "start": 501,
+      "end": 502,
       "lines": [
-        {
-          "line": 10,
-          "indent": "",
-          "tail": ""
-        },
         "// Bestiary screen adapter for the existing P5 reader and TW3SE state channel.",
         "private var m_w3ttsPlayerToken : string;",
-        {
-          "line": 10,
-          "indent": "",
-          "tail": ""
-        },
-        "event OnW3TTSPlayerPoll(token : string)",
-        {
-          "line": 6,
-          "indent": "",
-          "tail": ""
-        },
+        "private var m_w3ttsLogEntry : name;",
+        "private var m_w3ttsLogEpoch : string;",
+        "",
+        "event OnW3TTSPlayerPoll(token : string)"
+      ]
+    },
+    {
+      "start": 503,
+      "end": 508,
+      "lines": [
         "\tvar callback : CScriptedFlashFunction;",
         "\tvar payload : string;",
+        "    var logEpoch : string;",
+        "\tlogEpoch = W3TTSBridgeReadLogEpoch();",
+        "\tif (logEpoch != \"\" && logEpoch != \"0\" && logEpoch != m_w3ttsLogEpoch)",
+        {
+          "line": 6,
+          "indent": "\t",
+          "tail": ""
+        },
+        "\t    m_w3ttsLogEpoch = logEpoch;",
+        "\t    m_w3ttsPlayerToken = \"\";",
+        "\t    if (m_w3ttsLogEntry != '') W3TTSCaptureSelectedBestiaryEntry(m_w3ttsLogEntry);",
+        {
+          "line": 39,
+          "indent": "\t",
+          "tail": ""
+        },
         "\tif (token != m_w3ttsPlayerToken)",
         {
           "line": 6,
@@ -272,6 +210,7 @@
           "tail": ""
         },
         "\t\tm_w3ttsPlayerToken = token;",
+        "\t\tLog(\"W3TTS_PARAGRAPH_UI|\" + token);",
         "\t\tLog(\"W3TTS_SHORTCUT_UI|\" + token);",
         "        Log(\"W3TTS_P5_UI|\" + token);",
         {
@@ -281,17 +220,14 @@
         },
         "\tpayload = W3TTSBridgeReadState();",
         "\tcallback = m_flashModule.GetMemberFlashFunction(\"acceptW3TTSProbeState\");",
-        "\tcallback.InvokeSelfOneArg(FlashArgString(payload));",
-        {
-          "line": 39,
-          "indent": "",
-          "tail": ""
-        },
-        {
-          "line": 10,
-          "indent": "",
-          "tail": ""
-        },
+        "\tcallback.InvokeSelfOneArg(FlashArgString(theGame.GetCurrentLocale() + \"~\" + W3TTSBridgeReadLogStatus() + \"~\" + payload));"
+      ]
+    },
+    {
+      "start": 509,
+      "end": 509,
+      "lines": [
+        "",
         "event OnW3TTSSeek(payload : string)",
         {
           "line": 6,
@@ -304,11 +240,7 @@
           "indent": "",
           "tail": ""
         },
-        {
-          "line": 10,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "event OnW3TTSPlayerDisplayed(payload : string)",
         {
           "line": 6,
@@ -321,11 +253,7 @@
           "indent": "",
           "tail": ""
         },
-        {
-          "line": 10,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "function W3TTSUnlockSearchParent()",
         {
           "line": 6,
@@ -346,11 +274,7 @@
           "indent": "",
           "tail": ""
         },
-        {
-          "line": 10,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "event OnW3TTSAudioCommand(command : string)",
         {
           "line": 6,

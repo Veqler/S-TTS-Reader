@@ -42,3 +42,98 @@ exec function w3tts_bridge_probe(nonce : string)
     }
     TW3SE_Emit("W3TTS_BRIDGE_OK|" + nonce);
 }
+
+function W3TTSLogPopupItem(item : SItemUniqueId)
+{
+    Log("W3TTS_REOPEN_ITEM|" + TW3SE_GetVar("w3tts.book.world") + "|" + ItemToFlashUInt(item));
+}
+
+exec function w3tts_book_world(world : int)
+{
+    if (world > 0)
+        TW3SE_SetVar("w3tts.book.world", IntToString(world));
+}
+
+exec function w3tts_book_request()
+{
+    // Reject an open request before queuing it if the key belongs to an open menu.
+    if (!thePlayer || !theGame.GetGuiManager() || theGame.GetGuiManager().IsAnyMenu()
+        || theGame.IsBlackscreenOrFading() || theGame.IsDialogOrCutscenePlaying())
+        return;
+    Log("W3TTS_REOPEN_REQUEST|" + TW3SE_GetVar("w3tts.book.world"));
+}
+
+exec function w3tts_book_open(world : int, preferred : int)
+{
+    var inventory : CInventoryComponent;
+    var items : array<SItemUniqueId>;
+    var item, firstUnread, wanted : SItemUniqueId;
+    var popup : BookPopupFeedback;
+    var category : name;
+    var i : int;
+
+    if (world <= 0 || TW3SE_GetVar("w3tts.book.world") != IntToString(world))
+        return;
+    if (!thePlayer || thePlayer.IsCiri() || !theGame.GetGuiManager()
+        || theGame.GetGuiManager().IsAnyMenu() || theGame.IsBlackscreenOrFading()
+        || theGame.IsDialogOrCutscenePlaying())
+        return;
+    inventory = thePlayer.inv;
+    if (!inventory) return;
+    firstUnread = GetInvalidUniqueId();
+    wanted = GetInvalidUniqueId();
+    inventory.GetAllItems(items);
+    for (i = 0; i < items.Size(); i += 1)
+    {
+        item = items[i];
+        if (!inventory.IsIdValid(item) || !inventory.ItemHasTag(item, 'ReadableItem')
+            || inventory.ItemHasTag(item, 'NoShow') || inventory.ItemHasTag(item, 'Painting'))
+            continue;
+        category = inventory.GetItemCategory(item);
+        if (category == 'crafting_schematic' || category == 'alchemy_recipe')
+            continue;
+        if (preferred != 0 && ItemToFlashUInt(item) == preferred)
+        {
+            wanted = item;
+            break;
+        }
+        if (!inventory.IsIdValid(firstUnread) && !inventory.IsBookRead(item))
+            firstUnread = item;
+    }
+    if (!inventory.IsIdValid(wanted)) wanted = firstUnread;
+    if (!inventory.IsIdValid(wanted)) return;
+
+    popup = new BookPopupFeedback in thePlayer;
+    popup.SetMessageTitle(GetLocStringByKeyExt(inventory.GetItemLocalizedNameByUniqueID(wanted)));
+    popup.SetMessageText(inventory.GetBookText(wanted));
+    popup.curInventory = inventory;
+    popup.bookItemId = wanted;
+    popup.singleBookMode = false;
+    popup.PauseGame = true;
+    theGame.RequestMenu('PopupMenu', popup);
+}
+
+function W3TTSBridgeReadLogStatus() : string
+{
+    return TW3SE_GetVar("w3tts.log.status");
+}
+
+function W3TTSBridgeReadLogEpoch() : string
+{
+    return TW3SE_GetVar("w3tts.log.epoch");
+}
+
+exec function w3tts_game_log(status : string, epoch : string)
+{
+    if (status != "missing" && status != "inaccessible" && status != "waiting" &&
+        status != "ready" && status != "model_starting" && status != "model_error")
+    {
+        return;
+    }
+    if (epoch != "0" && StrLen(epoch) != 16)
+    {
+        return;
+    }
+    TW3SE_SetVar("w3tts.log.status", status);
+    TW3SE_SetVar("w3tts.log.epoch", epoch);
+}

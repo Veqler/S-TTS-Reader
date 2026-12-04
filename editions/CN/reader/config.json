@@ -1,0 +1,24 @@
+{
+  "engine": "silero",
+  "language": "auto",
+  "speed": 1,
+  "models": {
+    "zh": {
+      "model_path": "models/kokoro-int8-multi-lang-v1_1/model.fp32.onnx",
+      "model_sha256": "99db0bc8fd0c5033d249fe922db16768b71b4a6b26cfd93d206fbf66c76efb5f",
+      "voice": "zf_001",
+      "voices": [
+        "zf_001",
+        "zf_002",
+        "zm_010"
+      ],
+      "backend": "kokoro",
+      "speaker_ids": {
+        "zf_001": 3,
+        "zf_002": 4,
+        "zm_010": 59
+      }
+    }
+  },
+  "ui_language_protocol": 4
+}

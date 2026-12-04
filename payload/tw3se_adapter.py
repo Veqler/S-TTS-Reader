@@ -136,9 +136,9 @@ def inspect_installation(game):
                 'The reader will check the contract after you start the game. '
                 'Unknown/missing imports can stop game script compilation before that check; '
                 'inspect tw3se.log on a compile error.']
-    if version != (1, 1, 0):
+    if version not in ((1, 1, 0), (1, 4, 3)):
         warnings.append('TW3SE '+'.'.join(map(str, version))+
-                        ' is not yet game-verified with this candidate; it is not rejected by release number.')
+                        ' is outside the tested versions; the runtime contract will be checked at startup.')
     return {'version': '.'.join(map(str, version)), 'warnings': warnings,
             'architecture': 'AMD64', 'compatibility': 'RUNTIME_CONTRACT_PENDING'}
 
@@ -162,8 +162,8 @@ def probe_contract(send, pipe, *, expected_version=None, timeout=30, clock=time.
                    sleep=time.sleep, nonce=None):
     """Bounded nonce check, no gameplay/state commands or vendor code execution here.
 
-    Only explicit exec rejection is retried during startup. A transport timeout
-    has unknown outcome and is not replayed. The probe writes one fixed own key.
+    Only explicit exec rejection is retried during startup. After an exec
+    timeout, use the matching event as proof without replaying the command.
     """
     nonce = nonce or uuid.uuid4().hex
     if not re.fullmatch('[0-9a-f]{32}', nonce):
@@ -171,10 +171,11 @@ def probe_contract(send, pipe, *, expected_version=None, timeout=30, clock=time.
     def request(command):
         try:
             return send(command, pipe=pipe, timeout=2)
-        except (OSError, TimeoutError, RuntimeError) as exc:
+        except RuntimeError as exc:
             # The existing subprocess client reports worker I/O errors as RuntimeError.
             raise OSError(str(exc)) from exc
     deadline, last = clock()+timeout, 'TW3SE is not ready'
+    exec_timeout = None
     while clock() < deadline:
         exec_started = False
         try:
@@ -185,7 +186,12 @@ def probe_contract(send, pipe, *, expected_version=None, timeout=30, clock=time.
                 raise RuntimeError('Loaded TW3SE version differs from its installed DLL. Restart/check installation.')
             seq, _ = event_lines(request('events'))
             exec_started = True
-            answer = request('exec w3tts_bridge_probe("'+nonce+'")')
+            try:
+                answer = request('exec w3tts_bridge_probe("'+nonce+'")')
+            except TimeoutError as exc:
+                # The game may finish executing after the pipe worker stops waiting.
+                exec_timeout = exc
+                break
             if answer == 'ok 1':
                 break
             if not answer.startswith('error '):
@@ -203,11 +209,17 @@ def probe_contract(send, pipe, *, expected_version=None, timeout=30, clock=time.
         try:
             seq, lines = event_lines(request('events '+str(seq)))
         except OSError as exc:
-            raise RuntimeError('TW3SE acknowledgement transport failed; no exec replayed. '+str(exc)) from exc
+            if exec_timeout is None:
+                raise RuntimeError('TW3SE acknowledgement transport failed; no exec replayed. '+str(exc)) from exc
+            sleep(.1)
+            continue
         if 'W3TTS_BRIDGE_ERROR|'+nonce in lines:
             raise RuntimeError('TW3SE SetVar/GetVar contract failed.')
         if 'W3TTS_BRIDGE_OK|'+nonce in lines:
             return {'version': installed, 'contract': 'SetVar(bool)/GetVar(string)/Emit + pipe/exec/events',
                     'status': 'PASS', 'scope': 'contract handshake, not full game/UI compatibility'}
         sleep(.1)
+    if exec_timeout is not None:
+        raise RuntimeError('TW3SE pipe/exec did not answer and no matching event arrived. '
+                           'No failed exec request was replayed. '+str(exec_timeout)) from exec_timeout
     raise RuntimeError('No nonce acknowledgement from the game. Emit/API/script compilation may be incompatible.')

@@ -2,26 +2,30 @@
 from __future__ import annotations
 import argparse
 import codecs
+from dataclasses import dataclass
 from html.parser import HTMLParser
 import json
 import math
 import os
 from pathlib import Path
+from queue import Empty, Full, Queue
+import secrets
 import subprocess
 import sys
 import tempfile
+from threading import Event, Thread
 import time
 
 if __package__:
     from .session import BackgroundSession
     from .session_audio_cleanup import SessionAudioLease, cleanup_orphan_audio
-    from .tts_language import current_game_text_settings, model_settings
-    from .voice_preferences import apply_saved
+    from .tts_language import configured_languages, current_game_text_settings, model_settings
+    from .voice_preferences import apply_saved, player_preferences
 else:
     from session import BackgroundSession
     from session_audio_cleanup import SessionAudioLease, cleanup_orphan_audio
-    from tts_language import current_game_text_settings, model_settings
-    from voice_preferences import apply_saved
+    from tts_language import configured_languages, current_game_text_settings, model_settings
+    from voice_preferences import apply_saved, player_preferences
 
 LIMIT = 400_000
 PREFIX = 'W3TTS_M0_'
@@ -196,64 +200,139 @@ class Speech:
             self.launch([self.args.ffplay, '-nodisp', '-autoexit', '-loglevel', 'error', str(self.wav)], 'playback')
 
 
+@dataclass(frozen=True)
+class LogRead:
+    status: str
+    reset: bool = False
+    discard_partial: bool = False
+    data: bytes = b''
+    error: str = ''
+
+
+class GameLog:
+    def __init__(self, path, from_start=False):
+        self.path = path
+        self.stream = None
+        self.identity = None
+        self.anchor = b''
+        self.start_at_end = not from_start
+
+    def close(self):
+        if self.stream is not None:
+            self.stream.close()
+            self.stream = None
+
+    def read(self):
+        had_stream = self.stream is not None
+        try:
+            stat = self.path.stat()
+            identity = (stat.st_dev, stat.st_ino)
+            replaced = self.stream is None or identity != self.identity
+            if not replaced:
+                cursor = self.stream.tell()
+                if stat.st_size < cursor:
+                    replaced = True
+                elif self.anchor:
+                    self.stream.seek(cursor - len(self.anchor))
+                    replaced = self.stream.read(len(self.anchor)) != self.anchor
+            discard_partial = False
+            if replaced:
+                self.close()
+                self.stream = self.path.open('rb')
+                self.identity = identity
+                if self.start_at_end:
+                    self.stream.seek(0, 2)
+                    if self.stream.tell():
+                        self.stream.seek(-1, 2)
+                        discard_partial = self.stream.read(1) != b'\n'
+                self.start_at_end = False
+                self.anchor = b''
+            data = self.stream.read(65536)
+            if data:
+                self.anchor = (self.anchor + data)[-64:]
+            return LogRead('waiting', replaced, discard_partial, data)
+        except OSError as exc:
+            was_open = had_stream or self.stream is not None
+            self.close()
+            if was_open:
+                # The game resends the active entry on recovery. Skip any
+                # commands written while the reader could not see the journal.
+                self.start_at_end = True
+            status = 'missing' if isinstance(exc, FileNotFoundError) else 'inaccessible'
+            return LogRead(status, reset=was_open, error=str(exc))
+
+
+def poll_game_log(path, from_start, updates, stop):
+    log = GameLog(path, from_start)
+    last_status = None
+    try:
+        while not stop.is_set():
+            update = log.read()
+            if update.status != last_status or update.reset or update.data:
+                while not stop.is_set():
+                    try:
+                        updates.put(update, timeout=.1)
+                        break
+                    except Full:
+                        pass
+                last_status = update.status
+            if not update.data:
+                stop.wait(.1 if update.status != 'waiting' else .05)
+    finally:
+        log.close()
+
+
 def follow(args, speech):
     frames = Frames(speech.event)
     lines = Lines(frames.line)
-    stream = None
-    identity = None
-    anchor = b''
-    first = True
+    updates = Queue(maxsize=8)
+    stop_log = Event()
+    # Redirected or remote Documents can block on open/read. Keep that I/O
+    # away from the synthesis watchdog and the stop request.
+    log_thread = Thread(target=poll_game_log, args=(args.log, args.from_start, updates, stop_log),
+                        name='w3tts-game-log', daemon=True)
+    log_status = None
+    speech.game_log_status = 'waiting'
+    speech.game_log_epoch = '0'
     started = time.monotonic()
     stop_request = speech.folder / 'stop.request'
     requested_stop = False
+    log_thread.start()
     try:
         while args.seconds is None or time.monotonic() - started < args.seconds:
             if stop_request.is_file():
                 requested_stop = True
                 print(json.dumps({'event': 'reader_stop_requested'}), flush=True)
                 break
-            try: stat = args.log.stat()
-            except FileNotFoundError:
-                if stream:
-                    stream.close()
-                    stream = None
+            try:
+                update = updates.get(timeout=.05)
+            except Empty:
+                update = None
+            if update is not None:
+                speech.game_log_status = update.status
+                if update.status != 'waiting':
+                    speech.game_log_epoch = '0'
+                if update.status != log_status or update.reset:
+                    print(json.dumps({'event': 'game_log', 'state': update.status,
+                                      'path': str(args.log), 'error': update.error}), flush=True)
+                    log_status = update.status
+                if update.reset:
                     speech.event('reset', None)
-                time.sleep(.1)
-                continue
-            current = (stat.st_dev, stat.st_ino)
-            rewritten = False
-            if stream and anchor and stat.st_size >= stream.tell():
-                cursor = stream.tell()
-                stream.seek(cursor - len(anchor))
-                rewritten = stream.read(len(anchor)) != anchor
-            if stream is None or current != identity or stat.st_size < stream.tell() or rewritten:
-                if stream: stream.close()
-                speech.event('reset', None)
-                frames.reset()
-                lines = Lines(frames.line)
-                stream = args.log.open('rb')
-                identity = current
-                if first and not args.from_start:
-                    stream.seek(0, 2)
-                    if stream.tell():
-                        stream.seek(-1, 2)
-                        lines.discard_partial = stream.read(1) != b'\n'
-                first = False
-                anchor = b''
-            data = stream.read(65536)
-            if data:
-                anchor = (anchor + data)[-64:]
-                lines.feed(data)
+                    frames.reset()
+                    lines = Lines(frames.line, discard_partial=update.discard_partial)
+                    if update.status == 'waiting':
+                        speech.game_log_epoch = secrets.token_hex(8)
+                if update.data:
+                    lines.feed(update.data)
             if frames.started is not None and time.monotonic() - frames.started > 5:
                 frames.reset()
                 speech.event('invalid', None)
             if hasattr(speech, 'poll_controls'):
                 speech.poll_controls()
             speech.tick()
-            if not data:
-                time.sleep(.05)
     finally:
-        if stream: stream.close()
+        stop_log.set()
+        log_thread.join(timeout=.2)
         if hasattr(speech, 'close'):
             speech.close()
         else:
@@ -272,9 +351,6 @@ def make_background(args, folder):
     if getattr(args, 'warm_stream', False):
         from warm_session import WarmSession
         session = WarmSession(args, folder, plain, Player)
-    elif getattr(args, 'early_start', False):
-        from early_start import EarlySession
-        session = EarlySession(args, folder, plain, Player)
     else:
         session = BackgroundSession(args, folder, plain, Player)
     keys = Hotkeys(load_config(args.hotkeys))
@@ -314,6 +390,7 @@ def make_background(args, folder):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--log', type=Path, required=True)
+    parser.add_argument('--game-settings-dir')
     parser.add_argument('--config', type=Path)
     parser.add_argument('--python', default=sys.executable)
     parser.add_argument('--reader', type=Path, default=Path(__file__).resolve().parents[1] / 'tts/reader.py')
@@ -321,13 +398,11 @@ def main():
     parser.add_argument('--work-dir', type=Path, default=Path(__file__).resolve().parents[2] / 'work/bridge')
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--manual-play', action='store_true',
-                        help='Disable first-book autoplay for in-game Play button testing')
-    parser.add_argument('--early-start', action='store_true',
-                        help='Experimental first-fragment playback for long Silero books')
+                        help='Start reading only after an explicit Play command')
     parser.add_argument('--warm-stream', action='store_true',
-                        help='Experimental preloaded Silero worker with progressive checkpoints')
+                        help='Use a preloaded synthesis worker with progressive playback')
     parser.add_argument('--buffered-seek', action='store_true',
-                        help='Opt-in v3 panel protocol and seek within already prepared PCM')
+                        help='Enable the player timeline and seeking in generated audio')
     parser.add_argument('--from-start', action='store_true', help='Explicit replay, normally use only with --dry-run')
     parser.add_argument('--seconds', type=float)
     parser.add_argument('--hotkeys', type=Path,
@@ -347,7 +422,8 @@ def main():
         if config.get('engine') != 'silero':
             parser.error('background bridge requires local Silero')
         try:
-            args.speed = normalize_speed_config(config.get('speed', 1))
+            args.speed = normalize_speed_config(
+                player_preferences(args.work_dir).get('speed', config.get('speed', 1)))
         except ValueError as exc:
             parser.error(str(exc))
         args.voice_prefs_file = args.work_dir / 'voice-preferences.json'
@@ -359,14 +435,14 @@ def main():
         args.auto_text_settings = not bool(config.get('game_text_language_file'))
         if config.get('game_text_language_file'):
             args.text_language_file = Path(config['game_text_language_file'])
-        else:
-            args.text_language_file = current_game_text_settings(args.log.parent)
-        if args.language_mode not in ('auto', 'ru', 'en'):
-            parser.error('language must be auto, ru or en')
+        elif args.game_settings_dir != '':
+            directory = Path(args.game_settings_dir) if args.game_settings_dir else args.log.parent
+            args.text_language_file = current_game_text_settings(directory)
+        if args.language_mode not in ('auto', *configured_languages(config)):
+            parser.error('language must be auto or a configured language')
         try:
-            model_settings(config, 'ru')
-            if args.language_mode == 'en' or 'en' in config.get('models', {}):
-                model_settings(config, 'en')
+            for language in configured_languages(config):
+                model_settings(config, language)
         except (ValueError, TypeError) as exc:
             parser.error(str(exc))
         args.config = args.config.resolve()

@@ -17,12 +17,7 @@
     },
     {
       "start": 357,
-      "end": 359,
-      "lines": []
-    },
-    {
-      "start": 359,
-      "end": 360,
+      "end": 361,
       "lines": [
         {
           "line": 359,
@@ -30,11 +25,6 @@
           "tail": ""
         }
       ]
-    },
-    {
-      "start": 360,
-      "end": 361,
-      "lines": []
     },
     {
       "start": 502,
@@ -55,17 +45,9 @@
       "start": 728,
       "end": 728,
       "lines": [
-        {
-          "line": 10,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "private var m_w3SearchParentLocked : bool;",
-        {
-          "line": 10,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "function W3TTSUnlockSearchParent()",
         {
           "line": 6,
@@ -87,11 +69,7 @@
       "start": 729,
       "end": 729,
       "lines": [
-        {
-          "line": 10,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "event OnW3TTSAudioCommand(command : string)",
         {
           "line": 6,

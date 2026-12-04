@@ -1,0 +1,324 @@
+[
+  {
+    "name": "20-zlib",
+    "revision": "e3dc0a85b7032e98380dec011bc8f2c2ee0d8fca",
+    "url": "https://codeload.github.com/madler/zlib/tar.gz/e3dc0a85b7032e98380dec011bc8f2c2ee0d8fca",
+    "path": "sources/20-zlib-e3dc0a85b7032e98380dec011bc8f2c2ee0d8fca.tar.gz",
+    "bytes": 1571579,
+    "sha256": "33356dac6140d584347fe46bcf7083bd949dec49ac4b52417ae334ec70e3dbc3",
+    "notices": [
+      "licenses/20-zlib-e3dc0a85b7032e98380dec011bc8f2c2ee0d8fca/zlib-e3dc0a85b7032e98380dec011bc8f2c2ee0d8fca/LICENSE",
+      "licenses/20-zlib-e3dc0a85b7032e98380dec011bc8f2c2ee0d8fca/zlib-e3dc0a85b7032e98380dec011bc8f2c2ee0d8fca/contrib/dotzlib/LICENSE_1_0.txt",
+      "licenses/20-zlib-e3dc0a85b7032e98380dec011bc8f2c2ee0d8fca/zlib-e3dc0a85b7032e98380dec011bc8f2c2ee0d8fca/contrib/minizip/LICENSE.Info-Zip"
+    ]
+  },
+  {
+    "name": "25-gmp",
+    "revision": "9994908f090c694f8a152d660dc6852e0c48557a",
+    "url": "https://codeload.github.com/BtbN/gmplib/tar.gz/9994908f090c694f8a152d660dc6852e0c48557a",
+    "path": "sources/25-gmp-9994908f090c694f8a152d660dc6852e0c48557a.tar.gz",
+    "bytes": 2538821,
+    "sha256": "b98eeeee30c8e05708de02808351d96feaa8da84c48f7824096f3df6eb46d658",
+    "notices": [
+      "licenses/25-gmp-9994908f090c694f8a152d660dc6852e0c48557a/gmplib-9994908f090c694f8a152d660dc6852e0c48557a/AUTHORS",
+      "licenses/25-gmp-9994908f090c694f8a152d660dc6852e0c48557a/gmplib-9994908f090c694f8a152d660dc6852e0c48557a/COPYING.LESSERv3",
+      "licenses/25-gmp-9994908f090c694f8a152d660dc6852e0c48557a/gmplib-9994908f090c694f8a152d660dc6852e0c48557a/COPYINGv2",
+      "licenses/25-gmp-9994908f090c694f8a152d660dc6852e0c48557a/gmplib-9994908f090c694f8a152d660dc6852e0c48557a/COPYINGv3"
+    ]
+  },
+  {
+    "name": "25-libogg",
+    "revision": "06a5e0262cdc28aa4ae6797627a783b5010440f0",
+    "url": "https://codeload.github.com/xiph/ogg/tar.gz/06a5e0262cdc28aa4ae6797627a783b5010440f0",
+    "path": "sources/25-libogg-06a5e0262cdc28aa4ae6797627a783b5010440f0.tar.gz",
+    "bytes": 254527,
+    "sha256": "fd7ab06f9fe9ace6b75d4223cf9034c9648cbe9f16120a344ec82f27c605ca11",
+    "notices": [
+      "licenses/25-libogg-06a5e0262cdc28aa4ae6797627a783b5010440f0/ogg-06a5e0262cdc28aa4ae6797627a783b5010440f0/AUTHORS",
+      "licenses/25-libogg-06a5e0262cdc28aa4ae6797627a783b5010440f0/ogg-06a5e0262cdc28aa4ae6797627a783b5010440f0/COPYING"
+    ]
+  },
+  {
+    "name": "25-xz",
+    "revision": "c8b8ab2ef1eb0a0217ad2027d7f5d242ceb944d3",
+    "url": "https://codeload.github.com/tukaani-project/xz/tar.gz/c8b8ab2ef1eb0a0217ad2027d7f5d242ceb944d3",
+    "path": "sources/25-xz-c8b8ab2ef1eb0a0217ad2027d7f5d242ceb944d3.tar.gz",
+    "bytes": 1667228,
+    "sha256": "411ce8dc4397c4e980e35b5c0184ca50db4e0ecc22441404fb9c0142611337d6",
+    "notices": [
+      "licenses/25-xz-c8b8ab2ef1eb0a0217ad2027d7f5d242ceb944d3/xz-c8b8ab2ef1eb0a0217ad2027d7f5d242ceb944d3/AUTHORS",
+      "licenses/25-xz-c8b8ab2ef1eb0a0217ad2027d7f5d242ceb944d3/xz-c8b8ab2ef1eb0a0217ad2027d7f5d242ceb944d3/COPYING",
+      "licenses/25-xz-c8b8ab2ef1eb0a0217ad2027d7f5d242ceb944d3/xz-c8b8ab2ef1eb0a0217ad2027d7f5d242ceb944d3/COPYING.0BSD",
+      "licenses/25-xz-c8b8ab2ef1eb0a0217ad2027d7f5d242ceb944d3/xz-c8b8ab2ef1eb0a0217ad2027d7f5d242ceb944d3/COPYING.GPLv2",
+      "licenses/25-xz-c8b8ab2ef1eb0a0217ad2027d7f5d242ceb944d3/xz-c8b8ab2ef1eb0a0217ad2027d7f5d242ceb944d3/COPYING.GPLv3",
+      "licenses/25-xz-c8b8ab2ef1eb0a0217ad2027d7f5d242ceb944d3/xz-c8b8ab2ef1eb0a0217ad2027d7f5d242ceb944d3/COPYING.LGPLv2.1",
+      "licenses/25-xz-c8b8ab2ef1eb0a0217ad2027d7f5d242ceb944d3/xz-c8b8ab2ef1eb0a0217ad2027d7f5d242ceb944d3/build-aux/license-check.sh"
+    ]
+  },
+  {
+    "name": "45-libvorbis",
+    "revision": "1b75110b5a2754ba1931d82dd83cb822b266a21d",
+    "url": "https://codeload.github.com/xiph/vorbis/tar.gz/1b75110b5a2754ba1931d82dd83cb822b266a21d",
+    "path": "sources/45-libvorbis-1b75110b5a2754ba1931d82dd83cb822b266a21d.tar.gz",
+    "bytes": 1243488,
+    "sha256": "bd0f08c8a63debdce27dd71de7d953f9c92e410d1cfe263220bcb49fff2ab749",
+    "notices": [
+      "licenses/45-libvorbis-1b75110b5a2754ba1931d82dd83cb822b266a21d/vorbis-1b75110b5a2754ba1931d82dd83cb822b266a21d/AUTHORS",
+      "licenses/45-libvorbis-1b75110b5a2754ba1931d82dd83cb822b266a21d/vorbis-1b75110b5a2754ba1931d82dd83cb822b266a21d/COPYING",
+      "licenses/45-libvorbis-1b75110b5a2754ba1931d82dd83cb822b266a21d/vorbis-1b75110b5a2754ba1931d82dd83cb822b266a21d/debian/copyright"
+    ]
+  },
+  {
+    "name": "50-chromaprint",
+    "revision": "aed8eba2202dd9d7b3b0a56c77904cc805490d72",
+    "url": "https://codeload.github.com/acoustid/chromaprint/tar.gz/aed8eba2202dd9d7b3b0a56c77904cc805490d72",
+    "path": "sources/50-chromaprint-aed8eba2202dd9d7b3b0a56c77904cc805490d72.tar.gz",
+    "bytes": 1582333,
+    "sha256": "eba1536d49daa17ae3c56904ea004342c42135dfdaabd7e9c5decbdb473d95ca",
+    "notices": [
+      "licenses/50-chromaprint-aed8eba2202dd9d7b3b0a56c77904cc805490d72/chromaprint-aed8eba2202dd9d7b3b0a56c77904cc805490d72/LICENSE.md",
+      "licenses/50-chromaprint-aed8eba2202dd9d7b3b0a56c77904cc805490d72/chromaprint-aed8eba2202dd9d7b3b0a56c77904cc805490d72/src/3rdparty/googletest/LICENSE",
+      "licenses/50-chromaprint-aed8eba2202dd9d7b3b0a56c77904cc805490d72/chromaprint-aed8eba2202dd9d7b3b0a56c77904cc805490d72/src/3rdparty/kissfft/COPYING"
+    ]
+  },
+  {
+    "name": "50-gme",
+    "revision": "fe8da4b6d3876d7542c2fb69d94487e19836d678",
+    "url": "https://codeload.github.com/libgme/game-music-emu/tar.gz/fe8da4b6d3876d7542c2fb69d94487e19836d678",
+    "path": "sources/50-gme-fe8da4b6d3876d7542c2fb69d94487e19836d678.tar.gz",
+    "bytes": 350155,
+    "sha256": "4968af007ea7c71a1aeaeca3acb3fcb4d8e4e3e370f717af673b8b4fb4c0e965",
+    "notices": [
+      "licenses/50-gme-fe8da4b6d3876d7542c2fb69d94487e19836d678/game-music-emu-fe8da4b6d3876d7542c2fb69d94487e19836d678/gme/ext/LICENSE",
+      "licenses/50-gme-fe8da4b6d3876d7542c2fb69d94487e19836d678/game-music-emu-fe8da4b6d3876d7542c2fb69d94487e19836d678/license.gpl2.txt",
+      "licenses/50-gme-fe8da4b6d3876d7542c2fb69d94487e19836d678/game-music-emu-fe8da4b6d3876d7542c2fb69d94487e19836d678/license.txt"
+    ]
+  },
+  {
+    "name": "50-libopus",
+    "revision": "3da9f7a6db1c05c3996cb363a9d1931a978bf1be",
+    "url": "https://codeload.github.com/xiph/opus/tar.gz/3da9f7a6db1c05c3996cb363a9d1931a978bf1be",
+    "path": "sources/50-libopus-3da9f7a6db1c05c3996cb363a9d1931a978bf1be.tar.gz",
+    "bytes": 4890566,
+    "sha256": "abf7897b2ee053f450a9f0da8f6f2d642c61a6896c68b57952178d551c7ddeb1",
+    "notices": [
+      "licenses/50-libopus-3da9f7a6db1c05c3996cb363a9d1931a978bf1be/opus-3da9f7a6db1c05c3996cb363a9d1931a978bf1be/AUTHORS",
+      "licenses/50-libopus-3da9f7a6db1c05c3996cb363a9d1931a978bf1be/opus-3da9f7a6db1c05c3996cb363a9d1931a978bf1be/COPYING",
+      "licenses/50-libopus-3da9f7a6db1c05c3996cb363a9d1931a978bf1be/opus-3da9f7a6db1c05c3996cb363a9d1931a978bf1be/LICENSE_PLEASE_READ.txt"
+    ]
+  },
+  {
+    "name": "50-openal",
+    "revision": "c157b87cb9eb58d747748e49f82ee4a64d1dcf8b",
+    "url": "https://codeload.github.com/kcat/openal-soft/tar.gz/c157b87cb9eb58d747748e49f82ee4a64d1dcf8b",
+    "path": "sources/50-openal-c157b87cb9eb58d747748e49f82ee4a64d1dcf8b.tar.gz",
+    "bytes": 1611072,
+    "sha256": "3f0ed61cfd56d1e5d50a8ccac00af4970fdec07a80f311c3e24eac8c2f40e612",
+    "notices": [
+      "licenses/50-openal-c157b87cb9eb58d747748e49f82ee4a64d1dcf8b/openal-soft-c157b87cb9eb58d747748e49f82ee4a64d1dcf8b/COPYING",
+      "licenses/50-openal-c157b87cb9eb58d747748e49f82ee4a64d1dcf8b/openal-soft-c157b87cb9eb58d747748e49f82ee4a64d1dcf8b/LICENSE-pffft",
+      "licenses/50-openal-c157b87cb9eb58d747748e49f82ee4a64d1dcf8b/openal-soft-c157b87cb9eb58d747748e49f82ee4a64d1dcf8b/LICENSE.Apache-2.0.txt",
+      "licenses/50-openal-c157b87cb9eb58d747748e49f82ee4a64d1dcf8b/openal-soft-c157b87cb9eb58d747748e49f82ee4a64d1dcf8b/LICENSE.BSD-3-Clause.txt",
+      "licenses/50-openal-c157b87cb9eb58d747748e49f82ee4a64d1dcf8b/openal-soft-c157b87cb9eb58d747748e49f82ee4a64d1dcf8b/fmt-11.2.0/LICENSE",
+      "licenses/50-openal-c157b87cb9eb58d747748e49f82ee4a64d1dcf8b/openal-soft-c157b87cb9eb58d747748e49f82ee4a64d1dcf8b/gsl/LICENSE"
+    ]
+  },
+  {
+    "name": "50-openmpt",
+    "revision": "1b000d4bca071364157b5d35940efe4feecd2e0a",
+    "url": "https://codeload.github.com/OpenMPT/openmpt/tar.gz/1b000d4bca071364157b5d35940efe4feecd2e0a",
+    "path": "sources/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a.tar.gz",
+    "bytes": 31415920,
+    "sha256": "b500e5ae8138aae5993e496ad4f645e27cffe789fd9bf60abcdb8231d1c9ce46",
+    "notices": [
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/LICENSE",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/contrib/libmodplug-0.8.8.5/LICENSE",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/contrib/libmodplug-0.8.9.0/LICENSE",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/SignalsmithStretch/SignalsmithStretch/LICENSE.txt",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/SignalsmithStretch/signalsmith-linear/LICENSE.txt",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/ancient/LICENSE",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/ancient/LICENSE.bzip2",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/cryptopp/License.txt",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/flac/AUTHORS",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/flac/COPYING.Xiph",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/lame/COPYING",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/lame/mpglib/AUTHORS",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/lhasa/AUTHORS",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/lhasa/COPYING.md",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/minimp3/LICENSE",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/miniz/LICENSE",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/mpg123/AUTHORS",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/mpg123/COPYING",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/nlohmann-json/LICENSE.MIT",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/ogg/AUTHORS",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/ogg/COPYING",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/opus/AUTHORS",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/opus/COPYING",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/opusenc/AUTHORS",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/opusenc/COPYING",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/opusfile/AUTHORS",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/opusfile/COPYING",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/portaudio/LICENSE.txt",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/portaudio/bindings/cpp/AUTHORS",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/portaudio/bindings/cpp/COPYING",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/premake/LICENSE.txt",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/premake/binmodules/luasocket/LICENSE",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/premake/contrib/mbedtls/LICENSE",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/premake/contrib/zlib/LICENSE",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/premake/modules/xcode/LICENSE.TXT",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/premake/packages/debian/copyright",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/premake/website/blog/authors.yml",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/pthread-win32/docs/COPYING.FSF.md",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/pthread-win32/docs/COPYING.md",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/pugixml/LICENSE.md",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/r8brain/LICENSE",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/rtaudio/LICENSE",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/rtmidi/LICENSE",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/unrar/license.txt",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/vorbis/AUTHORS",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/vorbis/COPYING",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/zlib/LICENSE",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/include/zlib/contrib/minizip/LICENSE.Info-Zip",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/src/mpt/LICENSE.BSD-3-Clause.txt",
+      "licenses/50-openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/openmpt-1b000d4bca071364157b5d35940efe4feecd2e0a/src/mpt/LICENSE.BSL-1.0.txt"
+    ]
+  },
+  {
+    "name": "50-soxr",
+    "revision": "945b592b70470e29f917f4de89b4281fbbd540c0",
+    "url": "https://codeload.github.com/chirlu/soxr/tar.gz/945b592b70470e29f917f4de89b4281fbbd540c0",
+    "path": "sources/50-soxr-945b592b70470e29f917f4de89b4281fbbd540c0.tar.gz",
+    "bytes": 144522,
+    "sha256": "ae970b44833c7dd2b088d5928b27c7f1796198ff5bc5386b90393aaf33e53d51",
+    "notices": [
+      "licenses/50-soxr-945b592b70470e29f917f4de89b4281fbbd540c0/soxr-945b592b70470e29f917f4de89b4281fbbd540c0/AUTHORS",
+      "licenses/50-soxr-945b592b70470e29f917f4de89b4281fbbd540c0/soxr-945b592b70470e29f917f4de89b4281fbbd540c0/COPYING.LGPL",
+      "licenses/50-soxr-945b592b70470e29f917f4de89b4281fbbd540c0/soxr-945b592b70470e29f917f4de89b4281fbbd540c0/LICENCE",
+      "licenses/50-soxr-945b592b70470e29f917f4de89b4281fbbd540c0/soxr-945b592b70470e29f917f4de89b4281fbbd540c0/lsr-tests/COPYING"
+    ]
+  },
+  {
+    "name": "50-twolame",
+    "revision": "6fced852d4d5cfad58cf9dbe3ea619b08e87d398",
+    "url": "https://codeload.github.com/njh/twolame/tar.gz/6fced852d4d5cfad58cf9dbe3ea619b08e87d398",
+    "path": "sources/50-twolame-6fced852d4d5cfad58cf9dbe3ea619b08e87d398.tar.gz",
+    "bytes": 432902,
+    "sha256": "6fd32a3d16a57ceacd5a64c4b6c54d6118b213fe8c63bc2900045200e2012000",
+    "notices": [
+      "licenses/50-twolame-6fced852d4d5cfad58cf9dbe3ea619b08e87d398/twolame-6fced852d4d5cfad58cf9dbe3ea619b08e87d398/AUTHORS",
+      "licenses/50-twolame-6fced852d4d5cfad58cf9dbe3ea619b08e87d398/twolame-6fced852d4d5cfad58cf9dbe3ea619b08e87d398/COPYING"
+    ]
+  },
+  {
+    "name": "build-only-fftw3-93ed4c786934aec9946f8dda4b4e3eb08f8be41c.tar.gz",
+    "revision": "93ed4c786934aec9946f8dda4b4e3eb08f8be41c",
+    "url": "https://github.com/FFTW/fftw3",
+    "path": "sources/build-only-fftw3-93ed4c786934aec9946f8dda4b4e3eb08f8be41c.tar.gz",
+    "bytes": 543487,
+    "sha256": "b4789c0f864f1237629c752075e6bf98c05d723873f59f9f50f604c1c0978369",
+    "notices": [
+      "licenses/build-only-fftw3-93ed4c786934aec9946f8dda4b4e3eb08f8be41c/fftw3-93ed4c786934aec9946f8dda4b4e3eb08f8be41c/AUTHORS",
+      "licenses/build-only-fftw3-93ed4c786934aec9946f8dda4b4e3eb08f8be41c/fftw3-93ed4c786934aec9946f8dda4b4e3eb08f8be41c/COPYING",
+      "licenses/build-only-fftw3-93ed4c786934aec9946f8dda4b4e3eb08f8be41c/fftw3-93ed4c786934aec9946f8dda4b4e3eb08f8be41c/COPYRIGHT",
+      "licenses/build-only-fftw3-93ed4c786934aec9946f8dda4b4e3eb08f8be41c/fftw3-93ed4c786934aec9946f8dda4b4e3eb08f8be41c/doc/license.texi"
+    ]
+  },
+  {
+    "name": "FFmpeg",
+    "revision": "83572f1315b97a6b1f1a77dfb224a54bc80ccf1b",
+    "url": "https://codeload.github.com/FFmpeg/FFmpeg/tar.gz/83572f1315b97a6b1f1a77dfb224a54bc80ccf1b",
+    "path": "sources/FFmpeg-83572f1315b97a6b1f1a77dfb224a54bc80ccf1b.tar.gz",
+    "bytes": 18065982,
+    "sha256": "c4703a32d3e44ec3f2397b087d2a761baed7e123292d33f442bbd9d55d550964",
+    "notices": [
+      "licenses/FFmpeg-83572f1315b97a6b1f1a77dfb224a54bc80ccf1b/FFmpeg-83572f1315b97a6b1f1a77dfb224a54bc80ccf1b/COPYING.GPLv2",
+      "licenses/FFmpeg-83572f1315b97a6b1f1a77dfb224a54bc80ccf1b/FFmpeg-83572f1315b97a6b1f1a77dfb224a54bc80ccf1b/COPYING.GPLv3",
+      "licenses/FFmpeg-83572f1315b97a6b1f1a77dfb224a54bc80ccf1b/FFmpeg-83572f1315b97a6b1f1a77dfb224a54bc80ccf1b/COPYING.LGPLv2.1",
+      "licenses/FFmpeg-83572f1315b97a6b1f1a77dfb224a54bc80ccf1b/FFmpeg-83572f1315b97a6b1f1a77dfb224a54bc80ccf1b/COPYING.LGPLv3",
+      "licenses/FFmpeg-83572f1315b97a6b1f1a77dfb224a54bc80ccf1b/FFmpeg-83572f1315b97a6b1f1a77dfb224a54bc80ccf1b/LICENSE.md",
+      "licenses/FFmpeg-83572f1315b97a6b1f1a77dfb224a54bc80ccf1b/FFmpeg-83572f1315b97a6b1f1a77dfb224a54bc80ccf1b/doc/authors.texi",
+      "licenses/FFmpeg-83572f1315b97a6b1f1a77dfb224a54bc80ccf1b/FFmpeg-83572f1315b97a6b1f1a77dfb224a54bc80ccf1b/tests/checkasm/ext/LICENSE",
+      "licenses/FFmpeg-83572f1315b97a6b1f1a77dfb224a54bc80ccf1b/FFmpeg-83572f1315b97a6b1f1a77dfb224a54bc80ccf1b/tests/checkasm/ext/src/html_data/LICENSE"
+    ]
+  },
+  {
+    "name": "gnulib",
+    "revision": "09b1597470c456aeac7e7d19b214821d4526934d",
+    "url": "https://codeload.github.com/coreutils/gnulib/tar.gz/09b1597470c456aeac7e7d19b214821d4526934d",
+    "path": "sources/gnulib-09b1597470c456aeac7e7d19b214821d4526934d.tar.gz",
+    "bytes": 9528236,
+    "sha256": "b7117129b7f46b54d6589e3e383ac1bbe0244ce84dbf76efd4ea9827588da6bd",
+    "notices": [
+      "licenses/gnulib-09b1597470c456aeac7e7d19b214821d4526934d/gnulib-09b1597470c456aeac7e7d19b214821d4526934d/COPYING",
+      "licenses/gnulib-09b1597470c456aeac7e7d19b214821d4526934d/gnulib-09b1597470c456aeac7e7d19b214821d4526934d/doc/COPYING.LESSERv2",
+      "licenses/gnulib-09b1597470c456aeac7e7d19b214821d4526934d/gnulib-09b1597470c456aeac7e7d19b214821d4526934d/doc/COPYING.LESSERv3",
+      "licenses/gnulib-09b1597470c456aeac7e7d19b214821d4526934d/gnulib-09b1597470c456aeac7e7d19b214821d4526934d/doc/COPYINGv2",
+      "licenses/gnulib-09b1597470c456aeac7e7d19b214821d4526934d/gnulib-09b1597470c456aeac7e7d19b214821d4526934d/doc/COPYINGv3",
+      "licenses/gnulib-09b1597470c456aeac7e7d19b214821d4526934d/gnulib-09b1597470c456aeac7e7d19b214821d4526934d/doc/licenses-texi.texi",
+      "licenses/gnulib-09b1597470c456aeac7e7d19b214821d4526934d/gnulib-09b1597470c456aeac7e7d19b214821d4526934d/modules/COPYING"
+    ]
+  },
+  {
+    "name": "lame-r6761.tar.gz",
+    "revision": "6761",
+    "url": "https://svn.code.sf.net/p/lame/svn/!svn/bc/6761/trunk/lame/",
+    "path": "sources/lame-r6761.tar.gz",
+    "bytes": 1930363,
+    "sha256": "77bcca4fa2e868218b58ca195c4433ff2107268489dc1448e6b4ce8494b1cb61",
+    "notices": [
+      "licenses/lame-r6761/lame-r6761/COPYING",
+      "licenses/lame-r6761/lame-r6761/LICENSE",
+      "licenses/lame-r6761/lame-r6761/debian/copyright",
+      "licenses/lame-r6761/lame-r6761/mpglib/AUTHORS"
+    ]
+  },
+  {
+    "name": "libiconv",
+    "revision": "5e517e5bf0e1b4575ad431e81d7a4750fa2b284e",
+    "url": "https://skia.googlesource.com/third_party/libiconv/+archive/5e517e5bf0e1b4575ad431e81d7a4750fa2b284e.tar.gz",
+    "path": "sources/libiconv-5e517e5bf0e1b4575ad431e81d7a4750fa2b284e.tar.gz",
+    "bytes": 4703756,
+    "sha256": "028bedb53439f267483d9566e0346b9eea702b7ccdf4638c37bf9ae86efa284a",
+    "notices": [
+      "licenses/libiconv-5e517e5bf0e1b4575ad431e81d7a4750fa2b284e/AUTHORS",
+      "licenses/libiconv-5e517e5bf0e1b4575ad431e81d7a4750fa2b284e/COPYING",
+      "licenses/libiconv-5e517e5bf0e1b4575ad431e81d7a4750fa2b284e/COPYING.LIB",
+      "licenses/libiconv-5e517e5bf0e1b4575ad431e81d7a4750fa2b284e/libcharset/AUTHORS",
+      "licenses/libiconv-5e517e5bf0e1b4575ad431e81d7a4750fa2b284e/libcharset/COPYING.LIB"
+    ]
+  },
+  {
+    "name": "mingw-w64-5ea8e9facd013b815f5f29f20ef26a566319a3de.tar.gz",
+    "revision": "5ea8e9facd013b815f5f29f20ef26a566319a3de",
+    "url": "https://github.com/mingw-w64/mingw-w64",
+    "path": "sources/mingw-w64-5ea8e9facd013b815f5f29f20ef26a566319a3de.tar.gz",
+    "bytes": 15816087,
+    "sha256": "eb0475e680742867515ba09aa9b342ffd7d3241dd2f5038358803ff00ccfbcfc",
+    "notices": [
+      "licenses/mingw-w64-5ea8e9facd013b815f5f29f20ef26a566319a3de/mingw-w64-5ea8e9facd013b815f5f29f20ef26a566319a3de/AUTHORS",
+      "licenses/mingw-w64-5ea8e9facd013b815f5f29f20ef26a566319a3de/mingw-w64-5ea8e9facd013b815f5f29f20ef26a566319a3de/COPYING",
+      "licenses/mingw-w64-5ea8e9facd013b815f5f29f20ef26a566319a3de/mingw-w64-5ea8e9facd013b815f5f29f20ef26a566319a3de/COPYING.MinGW-w64-runtime/COPYING.MinGW-w64-runtime.txt",
+      "licenses/mingw-w64-5ea8e9facd013b815f5f29f20ef26a566319a3de/mingw-w64-5ea8e9facd013b815f5f29f20ef26a566319a3de/COPYING.MinGW-w64/COPYING.MinGW-w64.txt",
+      "licenses/mingw-w64-5ea8e9facd013b815f5f29f20ef26a566319a3de/mingw-w64-5ea8e9facd013b815f5f29f20ef26a566319a3de/mingw-w64-crt/profile/COPYING",
+      "licenses/mingw-w64-5ea8e9facd013b815f5f29f20ef26a566319a3de/mingw-w64-5ea8e9facd013b815f5f29f20ef26a566319a3de/mingw-w64-libraries/libmangle/COPYING",
+      "licenses/mingw-w64-5ea8e9facd013b815f5f29f20ef26a566319a3de/mingw-w64-5ea8e9facd013b815f5f29f20ef26a566319a3de/mingw-w64-libraries/pseh/COPYING",
+      "licenses/mingw-w64-5ea8e9facd013b815f5f29f20ef26a566319a3de/mingw-w64-5ea8e9facd013b815f5f29f20ef26a566319a3de/mingw-w64-libraries/winpthreads/COPYING",
+      "licenses/mingw-w64-5ea8e9facd013b815f5f29f20ef26a566319a3de/mingw-w64-5ea8e9facd013b815f5f29f20ef26a566319a3de/mingw-w64-libraries/winstorecompat/COPYING",
+      "licenses/mingw-w64-5ea8e9facd013b815f5f29f20ef26a566319a3de/mingw-w64-5ea8e9facd013b815f5f29f20ef26a566319a3de/mingw-w64-tools/gendef/COPYING",
+      "licenses/mingw-w64-5ea8e9facd013b815f5f29f20ef26a566319a3de/mingw-w64-5ea8e9facd013b815f5f29f20ef26a566319a3de/mingw-w64-tools/genidl/COPYING",
+      "licenses/mingw-w64-5ea8e9facd013b815f5f29f20ef26a566319a3de/mingw-w64-5ea8e9facd013b815f5f29f20ef26a566319a3de/mingw-w64-tools/genpeimg/COPYING"
+    ]
+  },
+  {
+    "name": "opencore-amr-7dba8c32238418ce0b316a852b2224df586ca896.tar.gz",
+    "revision": "7dba8c32238418ce0b316a852b2224df586ca896",
+    "url": "https://git.code.sf.net/p/opencore-amr/code",
+    "path": "sources/opencore-amr-7dba8c32238418ce0b316a852b2224df586ca896.tar.gz",
+    "bytes": 536783,
+    "sha256": "a81ce11c41542443152f3b68ca12f2338b8f542298797b572826d2abdf0343eb",
+    "notices": [
+      "licenses/opencore-amr-7dba8c32238418ce0b316a852b2224df586ca896/opencore-amr/LICENSE",
+      "licenses/opencore-amr-7dba8c32238418ce0b316a852b2224df586ca896/opencore-amr/opencore/NOTICE"
+    ]
+  }
+]

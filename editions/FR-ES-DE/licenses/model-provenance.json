@@ -1,0 +1,40 @@
+{
+  "fr": {
+    "sha256": "02ed062cfff1c7097324929ca05c455a25d4f610fd14d51b89483126e50f15cb",
+    "file": "models/v3_fr.pt",
+    "default_voice": "fr_0",
+    "voices": [
+      "fr_0",
+      "fr_1",
+      "fr_2",
+      "fr_3",
+      "fr_4",
+      "fr_5"
+    ],
+    "source": "https://models.silero.ai/models/tts/fr/v3_fr.pt"
+  },
+  "es": {
+    "sha256": "36206add75fb89d0be16d5ce306ba7a896c6fa88bab7e3247403f4f4a520eced",
+    "file": "models/v3_es.pt",
+    "default_voice": "es_0",
+    "voices": [
+      "es_0",
+      "es_1",
+      "es_2"
+    ],
+    "source": "https://models.silero.ai/models/tts/es/v3_es.pt"
+  },
+  "de": {
+    "sha256": "2e22f38619e1d1da96d963bda5fab6d53843e8837438cb5a45dc376882b0354b",
+    "file": "models/v3_de.pt",
+    "default_voice": "bernd_ungerer",
+    "voices": [
+      "bernd_ungerer",
+      "eva_k",
+      "friedrich",
+      "hokuspokus",
+      "karlsson"
+    ],
+    "source": "https://models.silero.ai/models/tts/de/v3_de.pt"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "engine": "silero",
+  "language": "auto",
+  "speed": 1,
+  "models": {
+    "fr": {
+      "model_path": "models/v3_fr.pt",
+      "model_sha256": "02ed062cfff1c7097324929ca05c455a25d4f610fd14d51b89483126e50f15cb",
+      "voice": "fr_0",
+      "voices": [
+        "fr_0",
+        "fr_1",
+        "fr_2",
+        "fr_3",
+        "fr_4",
+        "fr_5"
+      ]
+    },
+    "es": {
+      "model_path": "models/v3_es.pt",
+      "model_sha256": "36206add75fb89d0be16d5ce306ba7a896c6fa88bab7e3247403f4f4a520eced",
+      "voice": "es_0",
+      "voices": [
+        "es_0",
+        "es_1",
+        "es_2"
+      ]
+    },
+    "de": {
+      "model_path": "models/v3_de.pt",
+      "model_sha256": "2e22f38619e1d1da96d963bda5fab6d53843e8837438cb5a45dc376882b0354b",
+      "voice": "bernd_ungerer",
+      "voices": [
+        "bernd_ungerer",
+        "eva_k",
+        "friedrich",
+        "hokuspokus",
+        "karlsson"
+      ]
+    }
+  },
+  "ui_language_protocol": 4
+}

@@ -17,15 +17,9 @@
     },
     {
       "start": 172,
-      "end": 172,
-      "lines": [
-        "\t\t\t\tl_DataFlashObject.SetMemberFlashString(\"w3SearchText\", ReplaceTagsToIcons(GetLocStringById(l_entry.GetDescriptionStringId())));"
-      ]
-    },
-    {
-      "start": 172,
       "end": 173,
       "lines": [
+        "\t\t\t\tl_DataFlashObject.SetMemberFlashString(\"w3SearchText\", ReplaceTagsToIcons(GetLocStringById(l_entry.GetDescriptionStringId())));",
         {
           "line": 172,
           "indent": "\t\t\t",
@@ -44,17 +38,9 @@
       "start": 233,
       "end": 233,
       "lines": [
-        {
-          "line": 10,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "private var m_w3SearchParentLocked : bool;",
-        {
-          "line": 10,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "function W3TTSUnlockSearchParent()",
         {
           "line": 6,
@@ -76,11 +62,7 @@
       "start": 234,
       "end": 234,
       "lines": [
-        {
-          "line": 10,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "event OnW3TTSAudioCommand(command : string)",
         {
           "line": 6,

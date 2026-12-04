@@ -1,15 +1,7 @@
 {
   "engine": "silero",
-  "model_path": "models/v5_ru.pt",
-  "voice": "kseniya",
-  "speed": 1,
-  "model_sha256": "7ba04d42340fe0398042eed2e0d12d62e23096d626b1b9feff4dcb1309197ab4",
   "language": "auto",
-  "voices": [
-    "kseniya",
-    "eugene",
-    "xenia"
-  ],
+  "speed": 1,
   "models": {
     "en": {
       "model_path": "models/v3_en.pt",
@@ -22,5 +14,13 @@
       ]
     }
   },
-  "ui_language_protocol": 4
+  "ui_language_protocol": 4,
+  "model_path": "models/v5_ru.pt",
+  "model_sha256": "7ba04d42340fe0398042eed2e0d12d62e23096d626b1b9feff4dcb1309197ab4",
+  "voice": "kseniya",
+  "voices": [
+    "kseniya",
+    "eugene",
+    "xenia"
+  ]
 }

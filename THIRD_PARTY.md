@@ -1,16 +1,13 @@
-# Third-party dependencies and permissions
+# Third-party notices and credits
 
-The Git snapshot supplies patches and the mod's own sources. It links to third-party components; it does not redistribute their executables, packages, models, SDKs or original game resources. The links and below license names document those components' own terms. They grant no additional license to this mod.
+S+TTS Reader is an unofficial noncommercial mod. CD PROJEKT RED and its licensors own The Witcher 3 and the game material in its UI. Building from this source uses the game's original files from a legally obtained local installation. See the [REDkit EULA](https://www.thewitcher.com/us/en/redkit/user-agreement) and the [Fan Content Guidelines](https://www.cdprojektred.com/en/fan-content).
 
-| Component | Release version or role | Upstream terms and source |
-| --- | --- | --- |
-| The Witcher 3 and REDkit | Game 5.01 DX12; game scripts and UI resources are local build inputs | CD PROJEKT RED. The REDkit terms retain the creator's rights in original mod work and limit REDkit mods to noncommercial use as part of the game. [REDkit EULA](https://store.steampowered.com/eula/2684660_eula_1) · [Fan Content Guidelines](https://www.cdprojektred.com/en/fan-content) |
-| The Witcher 3 Script Extender | 1.3.1 used for beta 4.1 autostart | MaximDeWinter. Obtain separately. The author's Nexus permissions prohibit re-uploading the files to other sites. [TW3SE permissions](https://www.nexusmods.com/witcher3/mods/13837?tab=description) |
-| CPython | 3.12.2, Windows x64 | Python Software Foundation, PSF license. Use the accompanying component notices for its bundled libraries. [CPython 3.12.2](https://www.python.org/downloads/release/python-3122/) |
-| PyTorch CPU and Python dependencies | PyTorch 2.14.1+cpu; exact wheel pins, sources and licenses in [runtime.json](dependencies/runtime.json) | PyTorch and each package use their upstream licenses. Refer to the binary release's notices for bundled native libraries. [PyTorch source](https://github.com/pytorch/pytorch) · [CPU wheels](https://download.pytorch.org/whl/cpu) |
-| Silero TTS | `v5_ru.pt` and `v3_en.pt` | Silero Team, CC BY-NC-SA 4.0 per the upstream license file. Attribution and noncommercial conditions apply, and sharing adaptations requires the applicable share-alike terms. The model SHA-256 values are in [reader/manifest.json](payload/reader/manifest.json). [Upstream models](https://github.com/snakers4/silero-models) · [License](https://github.com/snakers4/silero-models/blob/master/LICENSE) · [Russian model](https://models.silero.ai/models/tts/ru/v5_ru.pt) · [English model](https://models.silero.ai/models/tts/en/v3_en.pt) |
-| FFmpeg | Xiragi shared audio-only build N-128274-g83572f1315-20261101 | LGPL-3.0-or-later for this build; the reader invokes it as a separate program. [runtime.json](dependencies/runtime.json) pins the recipe, FFmpeg revision, corresponding-source archives, and eight executable/library digests. The upstream latest download moves over time. Obtain the exact historical bytes from the verified release. Retain the accompanying notices and corresponding source/materials when redistributing that binary build. [Audio build project](https://github.com/Xiragi/FFmpeg-Audio-Builds) · [FFmpeg licensing](https://ffmpeg.org/legal.html) |
-| JPEXS Free Flash Decompiler | 26.4.0, build tool only | GPL-3.0-or-later. [FFDec release](https://github.com/jindrapetrik/jpexs-decompiler/releases/tag/version26.4.0) |
-| Eclipse Temurin | Java 17, build tool only | GPL-2.0 with the Classpath Exception. [Temurin 17](https://adoptium.net/temurin/releases/?version=17) |
+[TW3SE](https://www.nexusmods.com/witcher3/mods/13837) by MaximDeWinter is required separately. [FFDec](https://github.com/jindrapetrik/jpexs-decompiler/releases/tag/version26.4.0) and [Java 17](https://adoptium.net/temurin/releases/?version=17) are build tools.
 
-The Windows audio, process and pipe APIs are provided by the operating system. The locally recovered search icon remains part of the original release and is referenced by hash. Third-party notices and corresponding FFmpeg source materials remain with the binary distribution.
+| Edition | Component notices |
+| --- | --- |
+| EN/RU | [Silero and common components](editions/EN-RU/THIRD_PARTY_LICENSES.md) · [model provenance](editions/EN-RU/licenses/model-provenance.json) |
+| FR/ES/DE | [Silero and common components](editions/FR-ES-DE/THIRD_PARTY_LICENSES.md) · [model provenance](editions/FR-ES-DE/licenses/model-provenance.json) |
+| CN | [Kokoro, Sherpa-ONNX and common components](editions/CN/THIRD_PARTY_LICENSES.md) · [model provenance](editions/CN/licenses/model-provenance.json) |
+
+The distribution ZIPs contain original license texts, notices, and corresponding source materials where required. The [FFmpeg source index](dependencies/ffmpeg-sources.json) identifies the inputs for the bundled build. Component licenses apply to their respective components.

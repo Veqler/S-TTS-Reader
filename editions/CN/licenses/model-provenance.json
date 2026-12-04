@@ -1,0 +1,13 @@
+{
+  "zh": {
+    "sha256": "99db0bc8fd0c5033d249fe922db16768b71b4a6b26cfd93d206fbf66c76efb5f",
+    "file": "models/kokoro-int8-multi-lang-v1_1/model.fp32.onnx",
+    "default_voice": "zf_001",
+    "voices": [
+      "zf_001",
+      "zf_002",
+      "zm_010"
+    ],
+    "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_1.tar.bz2"
+  }
+}

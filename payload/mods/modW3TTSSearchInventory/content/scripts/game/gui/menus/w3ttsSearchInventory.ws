@@ -4,7 +4,7 @@ class W3TTSSearchInventory extends W3GuiPlayerInventoryComponent
     public function SetInventoryFlashObjectForItem(itemId : SItemUniqueId, out flashObject : CScriptedFlashObject) : void
     {
         super.SetInventoryFlashObjectForItem(itemId, flashObject);
-        flashObject.SetMemberFlashString("w3SearchText", W3TTSGetSearchDescription(itemId));
+        flashObject.SetMemberFlashString("description", W3TTSGetSearchDescription(itemId));
         flashObject.SetMemberFlashString("itemName", GetLocStringByKeyExt(_inv.GetItemLocalizedNameByUniqueID(itemId)));
     }
     private var w3DescriptionEnabled : bool;
@@ -37,10 +37,12 @@ class W3TTSSearchInventory extends W3GuiPlayerInventoryComponent
     {
         var data : CScriptedFlashObject;
         var text : string;
-        if (!w3DescriptionEnabled || !w3DescriptionProvider) return "";
+        // The native item description accompanies the row even before the checkbox is toggled.
+        text = GetLocStringByKeyExt(_inv.GetItemLocalizedDescriptionByUniqueID(itemId));
+        if (!w3DescriptionEnabled || !w3DescriptionProvider) return text;
         data = w3DescriptionProvider.GetBaseItemData(itemId, _inv);
-        if (!data) return "";
-        text = data.GetMemberFlashString("Description") + "<br>" + data.GetMemberFlashString("ItemRarity") + "<br>" + data.GetMemberFlashString("PrimaryStatLabel") + "<br>" + data.GetMemberFlashString("appliedEnchantmentInfo") + "<br>" + data.GetMemberFlashString("TransmogText");
+        if (!data) return text;
+        text += "<br>" + data.GetMemberFlashString("Description") + "<br>" + data.GetMemberFlashString("ItemRarity") + "<br>" + data.GetMemberFlashString("PrimaryStatLabel") + "<br>" + data.GetMemberFlashString("appliedEnchantmentInfo") + "<br>" + data.GetMemberFlashString("TransmogText");
         text += W3TTSTooltipArrayText(data, "StatsList");
         text += W3TTSTooltipArrayText(data, "PropertiesList");
         text += W3TTSTooltipArrayText(data, "SocketsList");

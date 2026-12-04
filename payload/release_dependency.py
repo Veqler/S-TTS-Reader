@@ -13,6 +13,9 @@ except ModuleNotFoundError as exc:
 
 TW3SE_URL = 'https://www.nexusmods.com/witcher3/mods/13837'
 GAME_VERSION = (5, 0, 16, 41566)
+GAME_502_VERSION = (5, 0, 17, 31492)
+GAME_502_SHA256 = '6d0d60127b4fdd9b06d7f4027350bcb2386c1d4b3369424bb41b5510ed5fa534'
+MIN_TW3SE_502 = (1, 4, 3)
 GAME_SHA256 = '05948d7238e1c9620a1cb9b3125520f1c143ce04a8e5718a3735120c37d7bae0'
 TW3SE_FILES = ('bin/x64_dx12/dinput8.dll', 'bin/x64_dx12/tw3se/tw3se.dll')
 
@@ -36,9 +39,15 @@ def inspect_dependency(game, *, verify_executable=True):
     except (OSError,ValueError) as exc:
         raise ValueError(str(exc)+' Install TW3SE separately from '+TW3SE_URL+
                          '. No TW3SE files were changed.') from exc
-    if verify_executable and digest(game/'bin/x64_dx12/witcher3.exe') != GAME_SHA256:
-        raise ValueError('Game binary has not been verified with this beta. Verified DX12 file version: '
-                         '5.0.16.41566 (tested executable only). No files changed.')
+    if verify_executable:
+        fingerprint = digest(game / 'bin/x64_dx12/witcher3.exe')
+        if fingerprint not in (GAME_SHA256, GAME_502_SHA256):
+            raise ValueError('Game binary is outside this release. DX12 binaries accepted: '
+                             '5.0.16.41566 and 5.0.17.31492. No files changed.')
+        if fingerprint == GAME_502_SHA256:
+            if adapter.parse_version(dependency['version']) < MIN_TW3SE_502:
+                raise ValueError('Game patch 5.02 requires TW3SE 1.4.3 or newer; installed: '
+                                 + dependency['version'] + '. ' + TW3SE_URL)
     config = game/'bin/x64_dx12/tw3se/tw3se.config'
     settings = {}
     if config.exists():

@@ -31,6 +31,8 @@ def chunks(text: str, limit: int = 400) -> list[str]:
     result = []
     while len(remaining) > limit:
         boundary = list(re.finditer(r'[.!?…][»”\"]?\s+', remaining[:limit + 1]))
+        boundary.extend(re.finditer(r'[。！？][」』”]?', remaining[:limit + 1]))
+        boundary.sort(key=lambda match: match.end())
         cut = boundary[-1].end() if boundary else remaining.rfind(' ', 0, limit + 1)
         if cut <= 0:
             cut = limit

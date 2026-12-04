@@ -3,7 +3,7 @@
   "output": "payload/mods/modW3TTSTW3SEPanel/content/scripts/game/gui/menus/popupMenu.ws",
   "release_member": "mods/modW3TTSTW3SEPanel/content/scripts/game/gui/menus/popupMenu.ws",
   "baseline_lines_sha256": "e59cb81129aa4fd88e1e33a875a45b99d55f9ca77d8afebf5d4ba23c1c17f746",
-  "result_sha256": "e899491c9c52cec452df73ccc50b929a9ac55abb2861b3492186e7295512ae5d",
+  "result_sha256": "9e1e308cbbb8eebafdd62deb3277b63a64cdbc9ad07d1c8f82cbb9a67f32036c",
   "encoding": "utf-8",
   "newline": "CRLF",
   "trailing_newline": true,
@@ -14,57 +14,30 @@
       "lines": [
         "\tprivate var m_w3ttsBookActive : bool;",
         "\tprivate var m_w3ttsPlayerToken : string;",
+        "private var m_w3ttsLogEpoch : string;",
         "\tprivate var m_w3ttsSelectedItem : SItemUniqueId;"
       ]
     },
     {
       "start": 105,
-      "end": 106,
+      "end": 105,
       "lines": [
         {
           "line": 6,
           "indent": "    ",
           "tail": ""
-        }
-      ]
-    },
-    {
-      "start": 106,
-      "end": 107,
-      "lines": [
+        },
         {
           "line": 106,
           "indent": "        ",
           "tail": ""
-        }
-      ]
-    },
-    {
-      "start": 107,
-      "end": 108,
-      "lines": [
+        },
         {
           "line": 36,
           "indent": "    ",
           "tail": ""
-        }
-      ]
-    },
-    {
-      "start": 108,
-      "end": 109,
-      "lines": [
-        {
-          "line": 8,
-          "indent": "",
-          "tail": ""
-        }
-      ]
-    },
-    {
-      "start": 109,
-      "end": 109,
-      "lines": [
+        },
+        "",
         "    event OnW3TTSPlayerPoll(token : string)",
         {
           "line": 6,
@@ -73,10 +46,26 @@
         },
         "        var callback : CScriptedFlashFunction;",
         "        var payload : string;",
+        "    var logEpoch : string;",
         "        if (m_w3ttsBookActive)",
         {
           "line": 6,
           "indent": "        ",
+          "tail": ""
+        },
+        "            logEpoch = W3TTSBridgeReadLogEpoch();",
+        "            if (logEpoch != \"\" && logEpoch != \"0\" && logEpoch != m_w3ttsLogEpoch)",
+        {
+          "line": 6,
+          "indent": "            ",
+          "tail": ""
+        },
+        "                m_w3ttsLogEpoch = logEpoch;",
+        "                m_w3ttsPlayerToken = \"\";",
+        "                W3TTSProbeBook((BookPopupFeedback)GetMenuInitData(), m_w3ttsSelectedItem);",
+        {
+          "line": 36,
+          "indent": "            ",
           "tail": ""
         },
         "            if (token != m_w3ttsPlayerToken)",
@@ -86,6 +75,7 @@
           "tail": ""
         },
         "                m_w3ttsPlayerToken = token;",
+        "                Log(\"W3TTS_PARAGRAPH_UI|\" + token);",
         "                Log(\"W3TTS_SHORTCUT_UI|\" + token);",
         "                Log(\"W3TTS_P5_UI|\" + token);",
         {
@@ -95,7 +85,7 @@
         },
         "            payload = W3TTSBridgeReadState();",
         "            callback = m_flashModule.GetMemberFlashFunction(\"w3ttsProbeState\");",
-        "            callback.InvokeSelfOneArg(FlashArgString(payload));",
+        "            callback.InvokeSelfOneArg(FlashArgString(theGame.GetCurrentLocale() + \"~\" + W3TTSBridgeReadLogStatus() + \"~\" + payload));",
         {
           "line": 36,
           "indent": "        ",
@@ -106,11 +96,7 @@
           "indent": "    ",
           "tail": ""
         },
-        {
-          "line": 8,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "    event OnW3TTSSeek(payload : string)",
         {
           "line": 6,
@@ -134,11 +120,7 @@
           "indent": "    ",
           "tail": ""
         },
-        {
-          "line": 8,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "    event OnW3TTSPlayerDisplayed(payload : string)",
         {
           "line": 6,
@@ -162,18 +144,15 @@
           "indent": "    ",
           "tail": ""
         },
-        {
-          "line": 8,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "\t// P5 own callback; Flash dispatches OnW3TTSAudioCommand(command).",
-        "\tevent OnW3TTSAudioCommand(command : string)",
-        {
-          "line": 6,
-          "indent": "\t",
-          "tail": ""
-        },
+        "\tevent OnW3TTSAudioCommand(command : string)"
+      ]
+    },
+    {
+      "start": 106,
+      "end": 107,
+      "lines": [
         "\t\tW3TTSBridgeDiagnostic(\"W3TTS_PANEL_COMMAND|\" + command);",
         "\t\tif (command == \"stop\")",
         {
@@ -258,17 +237,14 @@
           "line": 36,
           "indent": "        ",
           "tail": ""
-        },
-        {
-          "line": 36,
-          "indent": "\t",
-          "tail": ""
-        },
-        {
-          "line": 8,
-          "indent": "",
-          "tail": ""
         }
+      ]
+    },
+    {
+      "start": 108,
+      "end": 109,
+      "lines": [
+        ""
       ]
     },
     {
@@ -301,11 +277,7 @@
       "start": 175,
       "end": 175,
       "lines": [
-        {
-          "line": 8,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "\t// W3TTS M0 V5: verified V3 text transport with early close notification.",
         "\tprivate function W3TTSProbeClose()",
         {
@@ -331,11 +303,7 @@
           "indent": "\t",
           "tail": ""
         },
-        {
-          "line": 8,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "\tprivate function W3TTSProbeBook(data : BookPopupFeedback, item : SItemUniqueId)",
         {
           "line": 6,
@@ -351,6 +319,7 @@
         "\t\t\tm_w3ttsBookActive = true;",
         "\t\t\tm_w3ttsSelectedItem = item;",
         "\t\t\tLog(\"W3TTS_M0_BEGIN\");",
+        "\t\t\tW3TTSLogPopupItem(item);",
         "\t\t\tLog(\"W3TTS_M0_TITLE_BEGIN\");",
         "\t\t\tLog(GetLocStringByKeyExt(data.curInventory.GetItemLocalizedNameByUniqueID(item)));",
         "\t\t\tLog(\"W3TTS_M0_TITLE_END\");",
@@ -368,11 +337,7 @@
           "indent": "\t",
           "tail": ""
         },
-        {
-          "line": 8,
-          "indent": "",
-          "tail": ""
-        }
+        ""
       ]
     },
     {
@@ -386,25 +351,8 @@
       "start": 187,
       "end": 187,
       "lines": [
-        {
-          "line": 8,
-          "indent": "",
-          "tail": ""
-        },
-        "\t\t// Visible M0 diagnostic: distinguish script loading from log delivery.",
-        "\t\tw3ttsBook = (BookPopupFeedback)m_DataObject;",
-        "\t\tif (w3ttsBook && w3ttsBook.curInventory && w3ttsBook.curInventory.IsIdValid(w3ttsBook.bookItemId))",
-        {
-          "line": 6,
-          "indent": "\t\t",
-          "tail": ""
-        },
-        "\t\t\tGFxDataObject.SetMemberFlashString(\"TextTitle\", \"[W3TTS M0: \" + StrLen(w3ttsBook.curInventory.GetBookText(w3ttsBook.bookItemId)) + \"] \" + GetLocStringByKeyExt(w3ttsBook.curInventory.GetItemLocalizedNameByUniqueID(w3ttsBook.bookItemId)));",
-        {
-          "line": 36,
-          "indent": "\t\t",
-          "tail": ""
-        }
+        "",
+        "\t\tGFxDataObject.SetMemberFlashString(\"w3ttsLocale\", theGame.GetCurrentLocale());"
       ]
     },
     {

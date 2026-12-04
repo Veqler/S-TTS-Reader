@@ -3,7 +3,7 @@
   "output": "payload/mods/modW3TTSTW3SEGlossaryBooks/content/scripts/game/gui/menus/glossary/glossaryBooksMenu.ws",
   "release_member": "mods/modW3TTSTW3SEGlossaryBooks/content/scripts/game/gui/menus/glossary/glossaryBooksMenu.ws",
   "baseline_lines_sha256": "7ef662f902ac6de12c3ea2341735c6b4928df1b1b66b523b96704113e24934ad",
-  "result_sha256": "09dc14a3ae679493290df71a1e56ef6eab3fbe8c70ad99b0add8f32363a8ecff",
+  "result_sha256": "9c75c53d098c1a9d2cfbe1c44695c553b4457a60966ab2f3b5bc815d3fa9f20c",
   "encoding": "utf-8",
   "newline": "CRLF",
   "trailing_newline": false,
@@ -43,6 +43,7 @@
         "    var inventory : CInventoryComponent;",
         "    var title : string;",
         "    var body : string;",
+        "    m_w3ttsLogEntry = itemName;",
         "    inventory = thePlayer.inv;",
         "    title = GetLocStringByKeyExt(inventory.GetItemLocalizedNameByName(itemName));",
         "    body = inventory.GetBookTextByName(itemName);",
@@ -61,18 +62,12 @@
       "start": 236,
       "end": 236,
       "lines": [
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "// Bestiary screen adapter for the existing P5 reader and TW3SE state channel.",
         "private var m_w3ttsPlayerToken : string;",
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "private var m_w3ttsLogEntry : name;",
+        "private var m_w3ttsLogEpoch : string;",
+        "",
         "event OnW3TTSPlayerPoll(token : string)",
         {
           "line": 6,
@@ -81,6 +76,22 @@
         },
         "\tvar callback : CScriptedFlashFunction;",
         "\tvar payload : string;",
+        "    var logEpoch : string;",
+        "\tlogEpoch = W3TTSBridgeReadLogEpoch();",
+        "\tif (logEpoch != \"\" && logEpoch != \"0\" && logEpoch != m_w3ttsLogEpoch)",
+        {
+          "line": 6,
+          "indent": "\t",
+          "tail": ""
+        },
+        "\t    m_w3ttsLogEpoch = logEpoch;",
+        "\t    m_w3ttsPlayerToken = \"\";",
+        "\t    if (m_w3ttsLogEntry != '') W3TTSCaptureSelectedGlossaryBook(m_w3ttsLogEntry);",
+        {
+          "line": 28,
+          "indent": "\t",
+          "tail": ""
+        },
         "\tif (token != m_w3ttsPlayerToken)",
         {
           "line": 6,
@@ -88,6 +99,7 @@
           "tail": ""
         },
         "\t\tm_w3ttsPlayerToken = token;",
+        "\t\tLog(\"W3TTS_PARAGRAPH_UI|\" + token);",
         "\t\tLog(\"W3TTS_SHORTCUT_UI|\" + token);",
         "        Log(\"W3TTS_P5_UI|\" + token);",
         {
@@ -97,17 +109,13 @@
         },
         "\tpayload = W3TTSBridgeReadState();",
         "\tcallback = m_flashModule.GetMemberFlashFunction(\"acceptW3TTSProbeState\");",
-        "\tcallback.InvokeSelfOneArg(FlashArgString(payload));",
+        "\tcallback.InvokeSelfOneArg(FlashArgString(theGame.GetCurrentLocale() + \"~\" + W3TTSBridgeReadLogStatus() + \"~\" + payload));",
         {
           "line": 28,
           "indent": "",
           "tail": ""
         },
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "event OnW3TTSSeek(payload : string)",
         {
           "line": 6,
@@ -120,11 +128,7 @@
           "indent": "",
           "tail": ""
         },
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "event OnW3TTSPlayerDisplayed(payload : string)",
         {
           "line": 6,
@@ -137,11 +141,7 @@
           "indent": "",
           "tail": ""
         },
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "event OnW3TTSAudioCommand(command : string)",
         {
           "line": 6,
@@ -198,11 +198,7 @@
           "indent": "    ",
           "tail": ""
         },
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "\tLog(\"W3TTS_BESTIARY_CB_IN|\" + command);",
         "\tW3TTSBridgeDiagnostic(\"W3TTS_PANEL_COMMAND|\" + command);",
         "\tLog(\"W3TTS_BESTIARY_CB_OUT|\" + command);",
@@ -214,11 +210,7 @@
         "\telse if (command == \"volume_down\") Log(\"W3TTS_P5_VOLUME_DOWN\");",
         "\telse if (command == \"voice_up\") Log(\"W3TTS_P5_VOICE_UP\");",
         "\telse if (command == \"voice_down\") Log(\"W3TTS_P5_VOICE_DOWN\");",
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         {
           "line": 28,
           "indent": "    ",
@@ -229,17 +221,9 @@
           "indent": "",
           "tail": ""
         },
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "private var m_w3SearchParentLocked : bool;",
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "function W3TTSUnlockSearchParent()",
         {
           "line": 6,
@@ -260,11 +244,7 @@
           "indent": "",
           "tail": ""
         },
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         {
           "line": 28,
           "indent": "",

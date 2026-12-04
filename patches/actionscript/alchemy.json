@@ -4,14 +4,22 @@
   "resource": "gameplay/gui_new/swf/alchemy/panel_alchemy.redswf",
   "output": "ui-source/alchemy/DropdownListModuleBase.as",
   "release_bundle": "mods/modW3TTSSearchAlchemy/content/blob0.bundle",
-  "release_bundle_sha256": "7663102100341d2c780d92bb1f404667adb9aa74f8a7793349e1975fa2699353",
-  "release_swf_sha256": "3fcd5834b45b6401b6a20731e430054bba1b6eecb5c1b6027b178fe9c66d373a",
+  "release_bundle_sha256": "dd62f148c88a7cdf3ccba4ca2c15673409bc0de22c2919b2bfa4e54ae145f71e",
+  "release_swf_sha256": "db9d8e0b3d41f06bacbf56ef5b6176882f114b3786713d6c3deda57223350af3",
   "baseline_lines_sha256": "1322665d46f37573c34de4830cd50bfea27ca818f5dd27ad0e963894180ad199",
-  "result_sha256": "76e45517a8a9b3c9142ae93495aa8c312459d6c2823ad5443d8a3df4840032e8",
+  "result_sha256": "c257cdd7695df9bb7a4c25223a3d7adc8a51ff80fbc7ae24e3df0418ef5d9ba0",
   "encoding": "utf-8",
   "newline": "CRLF",
   "trailing_newline": true,
   "edits": [
+    {
+      "start": 2,
+      "end": 2,
+      "lines": [
+        "   import red.game.witcher3.menus.alchemy.AlchemyMenu;",
+        "   import flash.utils.getTimer;"
+      ]
+    },
     {
       "start": 3,
       "end": 3,
@@ -39,19 +47,9 @@
       ]
     },
     {
-      "start": 95,
-      "end": 95,
+      "start": 97,
+      "end": 97,
       "lines": [
-        {
-          "line": 71,
-          "indent": "      ",
-          "tail": ""
-        },
-        {
-          "line": 21,
-          "indent": "      ",
-          "tail": ""
-        },
         "      private var w3Search:TextField;",
         "      private var w3SearchRaw:Array;",
         "      private var w3SearchEnabled:Boolean = false;",
@@ -63,11 +61,7 @@
         "      private var w3SearchRefresh:Boolean = false;",
         "      private var w3SearchLocale:String = \"ru\";",
         "      private var w3SearchSawKey:Boolean = false;",
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "      public function setW3SearchLocale(locale:String):void",
         {
           "line": 1,
@@ -81,11 +75,7 @@
           "indent": "      ",
           "tail": ""
         },
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "      private function buildW3Search():void",
         {
           "line": 1,
@@ -110,64 +100,28 @@
         "         parent.addChild(w3Search);",
         "         w3SearchIcon = new Sprite();",
         "         var iconBytes:ByteArray = new ByteArray();",
+        "",
         {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
-        {
-          "png_sha256": "2c08ee1fa51511bcbb14e7f103442545e912c454a412795586e81b400b378d52",
           "before": "         var iconHex:String = \"",
-          "after": "\";"
+          "after": "\";",
+          "png_sha256": "2c08ee1fa51511bcbb14e7f103442545e912c454a412795586e81b400b378d52"
         },
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "         for(var iconIndex:int = 0;iconIndex < iconHex.length;iconIndex += 2)",
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "            iconBytes.writeByte(parseInt(iconHex.substr(iconIndex,2),16));",
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "         iconBytes.position = 0;",
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "         var iconLoader:Loader = new Loader();",
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "         iconLoader.mouseEnabled = false;",
         "         iconLoader.scaleX = iconLoader.scaleY = 0.84;",
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "         w3SearchIcon.addChild(iconLoader);",
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "         iconLoader.loadBytes(iconBytes);",
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "         w3SearchIcon.x = w3Search.x - 34;",
         "         w3SearchIcon.y = w3Search.y + 2;",
         "         w3SearchIcon.mouseEnabled = false;",
@@ -216,11 +170,7 @@
           "indent": "      ",
           "tail": ""
         },
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "      private function filterW3Search(items:Array):Array",
         {
           "line": 1,
@@ -280,17 +230,14 @@
           "indent": "      ",
           "tail": ""
         },
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "      private function onW3SearchChange():void",
         {
           "line": 1,
           "indent": "      ",
           "tail": ""
         },
+        "         w3UpdateHighlightSearch();",
         "         if(!w3SearchRaw) return;",
         "         w3SearchRefresh = true;",
         "         try { this.handleListData(w3SearchRaw.concat(),-1); }",
@@ -300,11 +247,7 @@
           "indent": "      ",
           "tail": ""
         },
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "      private function updateW3SearchCaret():void",
         {
           "line": 1,
@@ -334,11 +277,7 @@
           "indent": "      ",
           "tail": ""
         },
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "      private function onW3SearchClear(event:MouseEvent):void",
         {
           "line": 1,
@@ -354,11 +293,7 @@
           "indent": "      ",
           "tail": ""
         },
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "      private function onW3SearchInput(event:InputEvent):void",
         {
           "line": 1,
@@ -430,11 +365,7 @@
           "indent": "      ",
           "tail": ""
         },
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "      private function w3SearchCharacter(code:int,shift:Boolean):String",
         {
           "line": 1,
@@ -491,11 +422,7 @@
           "indent": "      ",
           "tail": ""
         },
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "      private function onW3SearchFocus(event:FocusEvent):void",
         {
           "line": 1,
@@ -511,11 +438,7 @@
           "indent": "      ",
           "tail": ""
         },
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "      private function onW3SearchBlur(event:FocusEvent):void",
         {
           "line": 1,
@@ -530,11 +453,7 @@
           "indent": "      ",
           "tail": ""
         },
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "      private function onW3SearchRemoved(event:Event):void",
         {
           "line": 1,
@@ -544,18 +463,13 @@
         "         InputDelegate.getInstance().removeEventListener(InputEvent.INPUT,onW3SearchInput);",
         "         for each(var view:DisplayObject in [w3Search,w3SearchDisplay,w3SearchCaret,w3SearchIcon,w3SearchClear])",
         "            if(view && view.parent) view.parent.removeChild(view);",
-        "         dispatchEvent(new GameEvent(GameEvent.CALL,\"OnW3TTSAudioCommand\",[\"search_blur\"]));"
-      ]
-    },
-    {
-      "start": 96,
-      "end": 97,
-      "lines": [
+        "         dispatchEvent(new GameEvent(GameEvent.CALL,\"OnW3TTSAudioCommand\",[\"search_blur\"]));",
         {
-          "line": 21,
-          "indent": "",
+          "line": 71,
+          "indent": "      ",
           "tail": ""
-        }
+        },
+        ""
       ]
     },
     {
@@ -598,18 +512,14 @@
     },
     {
       "start": 393,
-      "end": 393,
+      "end": 394,
       "lines": [
         "         private var w3DescriptionEnabled:Boolean = false;",
         "      private var w3DescriptionToggle:Sprite;",
         "      private var w3DescriptionLabel:TextField;",
         "      private var w3DescriptionCache:Dictionary = new Dictionary(true);",
         "      private var w3DescriptionNormalizer:TextField;",
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "      private function buildW3DescriptionToggle():void",
         {
           "line": 1,
@@ -639,11 +549,7 @@
           "indent": "      ",
           "tail": ""
         },
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "      private function drawW3DescriptionToggle():void",
         {
           "line": 1,
@@ -680,11 +586,7 @@
           "indent": "      ",
           "tail": ""
         },
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "      private function onW3DescriptionToggle(event:MouseEvent):void",
         {
           "line": 1,
@@ -700,11 +602,7 @@
           "indent": "      ",
           "tail": ""
         },
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "      private function w3DescriptionMatch(item:Object, query:String):Boolean",
         {
           "line": 1,
@@ -747,13 +645,322 @@
           "line": 71,
           "indent": "      ",
           "tail": ""
-        }
-      ]
-    },
-    {
-      "start": 393,
-      "end": 394,
-      "lines": [
+        },
+        "",
+        "      private function w3HighlightTarget():TextField",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         var item:DisplayObject = parent;",
+        "         while(item && !(item is AlchemyMenu)) item = item.parent;",
+        "         var menu:AlchemyMenu = item as AlchemyMenu;",
+        "         if(!menu) return null;",
+        "         return menu.mcCraftedItemTooltipModule && menu.mcCraftedItemTooltipModule.visible ? menu.mcCraftedItemTooltipModule.txtItemDescription : null;",
+        {
+          "line": 71,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      private var w3HighlightQuery:String = \"\";",
+        "      private var w3HighlightField:TextField;",
+        "      private var w3OriginalColors:Array = [];",
+        "      private var w3AppliedHTML:String;",
+        "      private var w3HighlightCheckedAt:int;",
+        "",
+        "      private function w3UpdateHighlightSearch():void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         var query:String = w3DescriptionEnabled && w3Search && w3Search.visible ?",
+        "            w3Search.text.replace(/[\\s\\u00a0]+/g,\" \").toLocaleLowerCase() : \"\";",
+        "         if(query == \" \") query = \"\";",
+        "         if(query == w3HighlightQuery) return;",
+        "         if(w3HighlightQuery == \"\" && query != \"\")",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            addEventListener(Event.ENTER_FRAME,w3RefreshHighlight,false,0,true);",
+        "            addEventListener(Event.REMOVED_FROM_STAGE,w3StopHighlight,false,0,true);",
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         w3RestoreHighlight();",
+        "         w3HighlightQuery = query;",
+        "         if(query == \"\") w3StopHighlight();",
+        "         else w3RefreshHighlight();",
+        {
+          "line": 71,
+          "indent": "      ",
+          "tail": ""
+        },
+        "",
+        "      private function w3StopHighlight(event:Event = null):void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         removeEventListener(Event.ENTER_FRAME,w3RefreshHighlight);",
+        "         removeEventListener(Event.REMOVED_FROM_STAGE,w3StopHighlight);",
+        "         w3HighlightQuery = \"\";",
+        "         w3RestoreHighlight();",
+        {
+          "line": 71,
+          "indent": "      ",
+          "tail": ""
+        },
+        "",
+        "      private function w3RestoreHighlight():void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         // A native assignment may replace the text or its styles while the search is open.",
+        "         if(w3HighlightField && w3OriginalColors.length && w3HighlightField.htmlText == w3AppliedHTML)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            var format:TextFormat = new TextFormat();",
+        "            for each(var run:Array in w3OriginalColors)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               format.color = run[2];",
+        "               w3HighlightField.setTextFormat(format,run[0],run[1]);",
+        {
+          "line": 71,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         w3HighlightField = null;",
+        "         w3AppliedHTML = null;",
+        "         w3OriginalColors = [];",
+        {
+          "line": 71,
+          "indent": "      ",
+          "tail": ""
+        },
+        "",
+        "      private function w3RefreshHighlight(event:Event = null):void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         if(!stage || !w3Search || !w3Search.visible)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3StopHighlight();",
+        {
+          "line": 191,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         var now:int = getTimer();",
+        "         if(event && now - w3HighlightCheckedAt < 100) return;",
+        "         w3HighlightCheckedAt = now;",
+        "         var field:TextField = w3HighlightTarget();",
+        "         for(var view:DisplayObject = field; view; view = view.parent)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            if(!view.visible)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               field = null;",
+        "               break;",
+        {
+          "line": 71,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(field && field.stage != stage) field = null;",
+        "         if(field == w3HighlightField && (!field || field.htmlText == w3AppliedHTML)) return;",
+        "         w3RestoreHighlight();",
+        "         if(!field) return;",
+        "",
+        "         w3HighlightField = field;",
+        "         var format:TextFormat = new TextFormat();",
+        "         format.color = 0xFFD272;",
+        "         var ranges:Array = w3FindHighlightRanges(field.text,w3HighlightQuery);",
+        "         for each(var range:Array in ranges)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            var color:Object = field.getTextFormat(range[0],range[1]).color;",
+        "            if(color != null)",
+        "               w3OriginalColors.push([range[0],range[1],color]);",
+        {
+          "line": 104,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               w3RememberMixedColors(field,range[0],range[1]);",
+        "            field.setTextFormat(format,range[0],range[1]);",
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         w3AppliedHTML = field.htmlText;",
+        {
+          "line": 71,
+          "indent": "      ",
+          "tail": ""
+        },
+        "",
+        "      private function w3RememberMixedColors(field:TextField, start:int, end:int):void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         var runStart:int = start;",
+        "         var color:Object = field.getTextFormat(start,start+1).color;",
+        "         for(var index:int = start + 1; index < end; index++)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            var nextColor:Object = field.getTextFormat(index,index+1).color;",
+        "            if(nextColor != color)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               w3OriginalColors.push([runStart,index,color]);",
+        "               runStart = index;",
+        "               color = nextColor;",
+        {
+          "line": 71,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         w3OriginalColors.push([runStart,end,color]);",
+        {
+          "line": 71,
+          "indent": "      ",
+          "tail": ""
+        },
+        "",
+        "      private function w3FindHighlightRanges(raw:String, query:String):Array",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         var folded:String = \"\";",
+        "         var starts:Array = [];",
+        "         var ends:Array = [];",
+        "         var inSpace:Boolean = false;",
+        "         for(var index:int = 0; index < raw.length; index++)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            var character:String = raw.charAt(index);",
+        "            var space:Boolean = /[\\s\\u00a0]/.test(character);",
+        "            if(space && inSpace)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               ends[ends.length - 1] = index + 1;",
+        "               continue;",
+        {
+          "line": 71,
+          "indent": "            ",
+          "tail": ""
+        },
+        "            inSpace = space;",
+        "            var piece:String = space ? \" \" : character.toLocaleLowerCase();",
+        "            folded += piece;",
+        "            for(var unit:int = 0; unit < piece.length; unit++)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               starts.push(index);",
+        "               ends.push(index + 1);",
+        {
+          "line": 71,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         var result:Array = [];",
+        "         if(!query.length) return result;",
+        "         for(var match:int = folded.indexOf(query); match >= 0; match = folded.indexOf(query,match + query.length))",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            result.push([starts[match],ends[match + query.length - 1]]);",
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         return result;",
+        {
+          "line": 71,
+          "indent": "      ",
+          "tail": ""
+        },
+        "",
         {
           "line": 71,
           "indent": "",
@@ -761,5 +968,8 @@
         }
       ]
     }
-  ]
+  ],
+  "screen": "alchemy",
+  "compile_order": 1,
+  "release_metadata_sha256": "5526e445a72e4ff5c7cd45fd7223a195d969e816aa59b4dd2f1b76fac9f79b36"
 }

@@ -19,6 +19,8 @@ MAX_INT = 2**31 - 1
 STATES = frozenset(('idle', 'preparing', 'playing', 'paused', 'finished', 'unknown'))
 ACTIONS = frozenset(('none', 'play', 'pause', 'resume', 'preparing'))
 TOKEN = re.compile(r'[0-9]{1,10}-[0-9]{1,10}\Z')
+PARAGRAPH_OFFSET_LIMIT = 800_000  # twice the document limit, in UTF-16 units
+LOG_STATUSES = frozenset(('missing', 'inaccessible', 'waiting', 'ready', 'model_starting', 'model_error'))
 
 
 def _integer(value, minimum, maximum, label):
@@ -75,8 +77,8 @@ def encode_snapshot(snapshot, token, sequence):
         fields.extend((buffered, generation, int(can_seek)))
     language = snapshot.get('language')
     if language is not None:
-        if not snapshot.get('seek_protocol') or language not in ('ru', 'en'):
-            raise ValueError('language requires seek protocol and ru/en value')
+        if not snapshot.get('seek_protocol') or language not in ('ru', 'en', 'fr', 'de', 'es', 'zh'):
+            raise ValueError('language requires seek protocol and supported language')
         voice = snapshot.get('voice')
         if not isinstance(voice, str) or not re.fullmatch(r'[A-Za-z0-9_]{1,32}', voice):
             raise ValueError('invalid voice')
@@ -90,6 +92,29 @@ def encode_snapshot(snapshot, token, sequence):
             raise ValueError('invalid shortcuts')
         fields[0] = 5
         fields.extend(_integer(v, 1, 255, 'shortcut scan') for v in scans)
+    if 'paragraph' in snapshot:
+        if fields[0] not in (4, 5) or state not in ('playing', 'paused') or action not in ('pause', 'resume'):
+            raise ValueError('paragraph requires localized active audio')
+        item = snapshot['paragraph']
+        if not isinstance(item, (tuple, list)) or len(item) != 7:
+            raise ValueError('invalid paragraph')
+        fingerprint, start, end, next_start, next_end, next_ms, wav_end = item
+        _integer(fingerprint, 0, 0xFFFFFFFF, 'paragraph fingerprint')
+        _integer(start, 0, PARAGRAPH_OFFSET_LIMIT, 'paragraph start')
+        _integer(end, start + 1, PARAGRAPH_OFFSET_LIMIT, 'paragraph end')
+        _integer(wav_end, values[0] + 1, MAX_INT, 'paragraph WAV end')
+        if values[0] < 0 or wav_end != buffered:
+            raise ValueError('paragraph requires observed position and WAV length')
+        if (next_start, next_end, next_ms) != (-1, -1, -1):
+            _integer(next_start, end, PARAGRAPH_OFFSET_LIMIT, 'next paragraph start')
+            _integer(next_end, next_start + 1, PARAGRAPH_OFFSET_LIMIT, 'next paragraph end')
+            _integer(next_ms, values[0] + 1, wav_end - 1, 'next paragraph time')
+        elif any(type(value) is not int for value in (next_start, next_end, next_ms)):
+            raise ValueError('invalid absent paragraph')
+        if fields[0] == 4:
+            fields.extend((0, 0))  # optional shortcut layout
+        fields[0] = 6
+        fields.extend(item)
     return '|'.join(map(str, fields))
 
 
@@ -98,12 +123,13 @@ def encode_command(wire):
     if not isinstance(wire, str) or not wire.isascii() or len(wire) > 220:
         raise ValueError('invalid wire snapshot')
     fields = wire.split('|')
-    is_localized = fields[0] in ('4', '5')
-    is_seek = fields[0] in ('3', '4', '5')
+    is_localized = fields[0] in ('4', '5', '6')
+    is_seek = fields[0] in ('3', '4', '5', '6')
     if not ((len(fields) == 10 and fields[0] == '2') or
             (len(fields) == 13 and fields[0] == '3') or
             (len(fields) == 15 and fields[0] == '4') or
-            (len(fields) == 17 and fields[0] == '5')):
+            (len(fields) == 17 and fields[0] == '5') or
+            (len(fields) == 24 and fields[0] == '6')):
         raise ValueError('invalid wire format')
     for index in ((2, 5, 6, 7, 8, 9, 10, 11, 12) if is_seek else (2, 5, 6, 7, 8, 9)):
         if not re.fullmatch(r'(?:0|[1-9][0-9]*|-1)', fields[index]):
@@ -135,10 +161,14 @@ def encode_command(wire):
     if is_localized:
         snapshot['language'] = fields[13]
         snapshot['voice'] = fields[14]
-    if fields[0] == '5':
+    if fields[0] == '5' or (fields[0] == '6' and fields[15:17] != ['0', '0']):
         if not all(re.fullmatch(r'[1-9][0-9]{0,2}', v) for v in fields[15:17]):
             raise ValueError('invalid shortcut scan')
         snapshot['shortcut_scans'] = [int(v) for v in fields[15:17]]
+    if fields[0] == '6':
+        if not all(re.fullmatch(r'(?:0|[1-9][0-9]{0,9}|-1)', value) for value in fields[17:24]):
+            raise ValueError('invalid wire paragraph')
+        snapshot['paragraph'] = tuple(map(int, fields[17:24]))
     canonical = encode_snapshot(snapshot, fields[1], sequence)
     if wire != canonical:
         raise ValueError('noncanonical wire snapshot')
@@ -165,6 +195,8 @@ class LatestStatePublisher:
         self._pipe = pipe
         self._condition = threading.Condition()
         self._pending = None
+        self._pending_book = None
+        self._pending_log = None
         self._sequence = 0
         self._closed = False
         self._disabled = False
@@ -203,10 +235,32 @@ class LatestStatePublisher:
         with self._condition:
             self._closed = True
             self._pending = None
+            self._pending_book = None
+            self._pending_log = None
             self._condition.notify_all()
         if threading.current_thread() is not self._thread:
             self._thread.join(timeout=3)
         return not self._thread.is_alive()
+
+    def open_book(self, world, item):
+        if (type(world) is not int or type(item) is not int
+                or not 0 < world <= MAX_INT or not -MAX_INT - 1 <= item <= MAX_INT):
+            raise ValueError('invalid book shortcut identifiers')
+        with self._condition:
+            if self._closed or self._disabled:
+                raise RuntimeError('publisher unavailable')
+            self._pending_book = f'exec w3tts_book_open({world},{item})'
+            self._condition.notify_all()
+
+    def publish_game_log(self, status, epoch):
+        if (not isinstance(status, str) or status not in LOG_STATUSES or
+                not isinstance(epoch, str) or not re.fullmatch(r'0|[0-9a-f]{16}', epoch)):
+            raise ValueError('invalid game log diagnostic')
+        with self._condition:
+            if self._closed:
+                raise RuntimeError('publisher closed')
+            self._pending_log = f'exec w3tts_game_log("{status}","{epoch}")'
+            self._condition.notify_all()
 
     def _work(self):
         next_start = 0.0
@@ -215,19 +269,31 @@ class LatestStatePublisher:
                 while True:
                     if self._closed or self._disabled:
                         return
+                    if self._pending_book is not None:
+                        sequence, command = None, self._pending_book
+                        self._pending_book = None
+                        error_event = 'book_reopen_error'
+                        break
                     remaining = next_start - time.monotonic()
+                    if self._pending_log is not None and remaining <= 0:
+                        sequence, command = None, self._pending_log
+                        self._pending_log = None
+                        error_event = 'game_log_publish_error'
+                        break
                     if self._pending is not None and remaining <= 0:
                         sequence, command = self._pending
                         self._pending = None
+                        error_event = 'state_publish_error'
                         break
-                    self._condition.wait(timeout=max(0, remaining) if self._pending else None)
+                    pending = self._pending is not None or self._pending_log is not None
+                    self._condition.wait(timeout=max(0, remaining) if pending else None)
                 next_start = time.monotonic() + .5
             try:
                 reply = self._send(command, pipe=self._pipe, timeout=2)
                 if reply != 'ok 1':
                     raise RuntimeError('unexpected state reply: '+str(reply))
             except Exception as exc:
-                error = {'event': 'state_publish_error', 'sequence': sequence, 'error': str(exc)}
+                error = {'event': error_event, 'sequence': sequence, 'error': str(exc)}
                 with self._condition:
                     self._last_error = error
                 if self._on_error:

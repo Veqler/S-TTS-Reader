@@ -1,10 +1,12 @@
 """Opt-in live snapshots; accepted command-only reader stays unchanged."""
 from command_bridge import PanelFrames
+from reopen_book import BookBookmark, bookmark_numbers
 import bridge
 from player_controls import PlayerControls
 from tw3se_player_state import LatestStatePublisher, TOKEN
 from live_speed import LiveTempo
 from single_instance import ReaderLock
+from voice_preferences import player_preferences, save_player_preferences
 from queue import SimpleQueue, Empty
 import subprocess
 import time
@@ -24,12 +26,31 @@ class StateFrames(PanelFrames):
                 'W3TTS_P5_VOICE_UP': 'voice_up', 'W3TTS_P5_VOICE_DOWN': 'voice_down',
                 'W3TTS_SEARCH_FOCUS': 'search_focus', 'W3TTS_SEARCH_BLUR': 'search_blur'}
 
+    def reset(self):
+        super().reset()
+        self.inventory_item = None
+
     def line(self, line):
         marker = line.removeprefix('[Script] ')
+        if marker.startswith('W3TTS_REOPEN_ITEM|') and self.step == 0:
+            self.inventory_item = bookmark_numbers(marker, 2)
+            return
+        if marker.startswith('W3TTS_REOPEN_REQUEST|') and self.step is None:
+            world = bookmark_numbers(marker, 1)
+            if world:
+                self.emit('reopen_book', world[0])
+            return
+        if marker == 'W3TTS_M0_END' and self.step == 4:
+            self.emit('inventory_book_item', self.inventory_item)
         if marker.startswith('W3TTS_SHORTCUT_UI|'):
             token = marker.split('|', 1)[1]
             if TOKEN.fullmatch(token):
                 self.emit('shortcut_ui', token)
+            return
+        if marker.startswith('W3TTS_PARAGRAPH_UI|'):
+            token = marker.split('|', 1)[1]
+            if TOKEN.fullmatch(token):
+                self.emit('paragraph_ui', token)
             return
         marker = line.removeprefix('[Script] ')
         if marker.startswith('W3TTS_P5_SEEK|'):
@@ -72,9 +93,23 @@ def attach_state(session, publisher_factory=LatestStatePublisher):
     original_start_player = getattr(session, '_start_player', None)
     errors = SimpleQueue()
     publisher = publisher_factory(on_error=errors.put)
+    bookmark = BookBookmark(session, publisher) if hasattr(session, 'play_selected') else None
     token = None
     last_publish = 0.0
-    volume_percent = 100
+    last_game_log = None
+    next_game_log_publish = 0.0
+    work_dir = getattr(session.args, 'work_dir', None)
+    preferences = player_preferences(work_dir) if work_dir is not None else {}
+    volume_percent = preferences.get('volume_percent', 100)
+
+    def remember_setting(name, value):
+        if work_dir is not None:
+            preferences[name] = value
+            try:
+                save_player_preferences(work_dir, preferences)
+            except OSError as exc:
+                session.emit({'event': 'player_preferences_write_failed', 'error': str(exc)})
+
     speed_cache = {}
     live_tempo = LiveTempo(session, speed_cache)
     session.live_tempo = live_tempo
@@ -103,8 +138,12 @@ def attach_state(session, publisher_factory=LatestStatePublisher):
 
     def event(name, value):
         nonlocal token, volume_percent
+        if bookmark is not None and bookmark.observe(name, value):
+            return
         if name == 'shortcut_ui':
             session.shortcut_token = value
+        elif name == 'paragraph_ui':
+            session.paragraph_token = value
         elif name == 'search_focus':
             session.search_focused = True
         elif name == 'search_blur':
@@ -138,6 +177,7 @@ def attach_state(session, publisher_factory=LatestStatePublisher):
                         session.player.set_volume(next_volume / 100)
                     volume_percent = next_volume
                     session.ui_volume_percent = volume_percent
+                    remember_setting('volume_percent', volume_percent)
                     session.emit({'event': 'volume_changed', 'percent': volume_percent})
                 except OSError as exc:
                     session.emit({'event': 'volume_change_failed', 'error': str(exc)})
@@ -155,6 +195,7 @@ def attach_state(session, publisher_factory=LatestStatePublisher):
                     for key, path in session.cache.items():
                         speed_cache[(key, old_speed)] = path
                     session.args.speed = new_speed
+                    remember_setting('speed', new_speed)
                     session.cache = {key: path for (key, speed), path in speed_cache.items() if speed == new_speed}
                     session.emit({'event': 'speed_changed', 'configured_speed': new_speed,
                                   'active_speed': getattr(session, 'ui_playback_speed', None)
@@ -178,7 +219,7 @@ def attach_state(session, publisher_factory=LatestStatePublisher):
             original_event(name, value)
 
     def tick():
-        nonlocal last_publish
+        nonlocal last_publish, last_game_log, next_game_log_publish
         original_tick()
         try:
             live_tempo.tick()
@@ -190,19 +231,35 @@ def attach_state(session, publisher_factory=LatestStatePublisher):
             except Empty:
                 break
         now = time.monotonic()
+        log_status = getattr(session, 'game_log_status', None)
+        if log_status is not None:
+            if log_status == 'waiting' and token is not None:
+                worker = getattr(session, 'service_state', None)
+                log_status = {'Starting': 'model_starting', 'Error': 'model_error'}.get(worker, 'ready')
+            diagnostic = (log_status, session.game_log_epoch)
+            if diagnostic != last_game_log or now >= next_game_log_publish:
+                publisher.publish_game_log(*diagnostic)
+                last_game_log = diagnostic
+                next_game_log_publish = now + 5.0
         if token is not None and now - last_publish >= .5:
             last_publish = now
             try:
                 snapshot = controls.snapshot()
                 if getattr(session.args, 'ui_language_protocol', False):
                     selected = getattr(session, 'selected', None)
-                    language = (session._language_for(selected) if selected is not None
-                                else 'ru')
-                    snapshot['language'] = language
-                    snapshot['voice'] = session.selected_voice(language)
+                    missing_language = session.missing_voice_language()
+                    if missing_language:
+                        snapshot.update(language=missing_language, voice='missing_pack')
+                    else:
+                        language = session._language_for(selected or ('', ''))
+                        snapshot.update(language=language, voice=session.selected_voice(language))
                     config = getattr(session, 'hotkey_config', None)
                     if config is not None and getattr(session, 'shortcut_token', None) == token:
                         snapshot['shortcut_scans'] = effective_shortcut_scans(snapshot, config)
+                    if getattr(session, 'paragraph_token', None) == token and hasattr(session, 'visible_paragraph'):
+                        paragraph = session.visible_paragraph(snapshot)
+                        if paragraph is not None:
+                            snapshot['paragraph'] = paragraph
                 publisher.publish(snapshot, token)
             except (ValueError, RuntimeError, OverflowError) as exc:
                 session.emit({'event':'state_snapshot_error', 'error':str(exc)})

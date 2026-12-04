@@ -23,9 +23,36 @@ def documents():
     return Path(target.value)
 
 
-def child_arguments(app,log,ready_timeout=30):
+def game_log_paths(work):
+    settings_path = work/'reader-settings.json'
+    try:
+        settings = json.loads(settings_path.read_text(encoding='utf-8-sig'))
+    except FileNotFoundError:
+        settings = {}
+    if not isinstance(settings, dict):
+        raise ValueError(f'{settings_path} must contain a JSON object')
+    override = settings.get('script_log_path', '')
+    if not isinstance(override, str):
+        raise ValueError('script_log_path must be a path string')
+    override = override.strip()
+    if override:
+        path = Path(os.path.expandvars(override)).expanduser()
+        if not path.is_absolute():
+            raise ValueError('script_log_path must be an absolute file path')
+    try:
+        game_dir = documents()/'The Witcher 3'
+    except OSError:
+        if not override:
+            raise
+        game_dir = None
+    return (path if override else game_dir/'scriptslog.txt'), game_dir
+
+
+def child_arguments(app,log,ready_timeout=30,game_settings_dir=None):
     return [str(app/'runtime/python.exe'),str(app/'release_service.py'),'--reader','--app',str(app),
-            '--ready-timeout',str(ready_timeout),'--log',str(log)]
+            '--ready-timeout',str(ready_timeout),
+            '--game-settings-dir',str(game_settings_dir) if game_settings_dir else '',
+            '--log',str(log)]
 
 
 def request_stop(work,before):
@@ -45,7 +72,7 @@ def monitor(child,is_game_running,stop,sleep=time.sleep):
         sleep(1)
 
 
-def reader(app,log,ready_timeout=30):
+def reader(app,log,ready_timeout=30,game_settings_dir=''):
     work=app/'work'
     sys.path.insert(0,str(app/'app/experiments/book_panel'))
     import run_reader_state
@@ -63,7 +90,8 @@ def reader(app,log,ready_timeout=30):
     sys.argv=[str(app/'app/experiments/book_panel/run_reader_state.py'),
         '--log',str(log),'--config',str(app/'config.json'),'--hotkeys',str(app/'hotkeys.json'),
         '--ffmpeg',str(app/'bin/ffmpeg.exe'),'--work-dir',str(work),
-        '--trace',str(work/'reader.log'),'--manual-play','--warm-stream','--buffered-seek']
+        '--trace',str(work/'reader.log'),'--game-settings-dir',game_settings_dir,
+        '--manual-play','--warm-stream','--buffered-seek']
     return run_reader_state.main()
 
 
@@ -87,14 +115,23 @@ def service(app,game_process=None):
             from release_autostart import contain_reader_tree
             contain_reader_tree()
             print(f'S+TTS Reader autostart: host_pid={os.getpid()} game_pid={game_process.pid}',flush=True)
+        log, game_settings_dir = game_log_paths(work)
+        log_message = f'{time.strftime("%Y-%m-%d %H:%M:%S")} S+TTS Reader game log: {log}'
+        print(log_message, flush=True)
+        if game_process is None:
+            with (work/'startup.log').open('a', encoding='utf-8') as startup:
+                startup.write(log_message+'\n')
         before={p.name for p in work.glob('session-*')}
         environment=os.environ.copy()
         for key in ('PYTHONPATH','PYTHONHOME','VIRTUAL_ENV','CONDA_PREFIX'):environment.pop(key,None)
         environment['PYTHONDONTWRITEBYTECODE']='1'
+        # The reader logs localized titles to inherited Windows output streams.
+        environment['PYTHONIOENCODING']='utf-8'
         extra=({'creationflags':getattr(subprocess,'CREATE_NO_WINDOW',0),'stdout':sys.stdout,'stderr':sys.stderr}
                if game_process is not None else {})
-        child=subprocess.Popen(child_arguments(app,documents()/'The Witcher 3/scriptslog.txt',
-                                              ready_timeout=120 if game_process is not None else 30),
+        child=subprocess.Popen(child_arguments(app, log,
+                                              ready_timeout=120 if game_process is not None else 30,
+                                              game_settings_dir=game_settings_dir),
                                cwd=app,env=environment,**extra)
         print(f'S+TTS Reader: reader_pid={child.pid}',flush=True)
         stop=lambda:request_stop(work,before)
@@ -139,12 +176,13 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--app',type=Path,default=Path(__file__).resolve().parent)
     parser.add_argument('--reader',action='store_true');parser.add_argument('--log',type=Path)
+    parser.add_argument('--game-settings-dir',default='')
     parser.add_argument('--autostart',action='store_true')
     parser.add_argument('--ready-timeout',type=int,default=30,choices=(30,120))
     args=parser.parse_args();app=args.app.resolve();os.chdir(app)
     if args.reader:
         if not args.log:parser.error('--reader requires --log')
-        return reader(app,args.log,args.ready_timeout)
+        return reader(app,args.log,args.ready_timeout,args.game_settings_dir)
     if args.autostart:return autostart(app)
     return service(app)
 

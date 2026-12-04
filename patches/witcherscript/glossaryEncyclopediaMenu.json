@@ -3,7 +3,7 @@
   "output": "payload/mods/modW3TTSTW3SEGlossaryCharacters/content/scripts/game/gui/menus/glossary/glossaryEncyclopediaMenu.ws",
   "release_member": "mods/modW3TTSTW3SEGlossaryCharacters/content/scripts/game/gui/menus/glossary/glossaryEncyclopediaMenu.ws",
   "baseline_lines_sha256": "87b10d2517680e33091e898bf24e8e273f52e232d7aefdf06c5e2f19ec06c003",
-  "result_sha256": "cee9f046a54679bba879a00dd1acfd7351dc193a515085a8f78965fd4832e24f",
+  "result_sha256": "71bc3d9f480cd81d14b3abdcb7558872ac7e79bbfafe7721a5f9031186eeb477",
   "encoding": "utf-8",
   "newline": "CRLF",
   "trailing_newline": false,
@@ -16,19 +16,9 @@
       ]
     },
     {
-      "start": 43,
-      "end": 43,
+      "start": 45,
+      "end": 45,
       "lines": [
-        {
-          "line": 27,
-          "indent": "\t",
-          "tail": ""
-        },
-        {
-          "line": 10,
-          "indent": "\t",
-          "tail": ""
-        },
         "\tevent OnEntrySelected(tag : name)",
         {
           "line": 6,
@@ -36,18 +26,13 @@
           "tail": ""
         },
         "\t\tsuper.OnEntrySelected(tag);",
-        "\t\tW3TTSCaptureSelectedCharacter(tag);"
-      ]
-    },
-    {
-      "start": 44,
-      "end": 45,
-      "lines": [
+        "\t\tW3TTSCaptureSelectedCharacter(tag);",
         {
-          "line": 10,
-          "indent": "",
+          "line": 27,
+          "indent": "\t",
           "tail": ""
-        }
+        },
+        ""
       ]
     },
     {
@@ -59,15 +44,9 @@
     },
     {
       "start": 124,
-      "end": 124,
-      "lines": [
-        "\t\tl_DataFlashObject.SetMemberFlashString(\"w3SearchText\", GetCharacterDescription(journalCharacter));"
-      ]
-    },
-    {
-      "start": 124,
       "end": 125,
       "lines": [
+        "\t\tl_DataFlashObject.SetMemberFlashString(\"w3SearchText\", GetCharacterDescription(journalCharacter));",
         {
           "line": 124,
           "indent": "\t\t\t",
@@ -117,6 +96,7 @@
         "    var character : CJournalCharacter;",
         "    var title : string;",
         "    var body : string;",
+        "    m_w3ttsLogEntry = entryName;",
         "    character = (CJournalCharacter)m_journalManager.GetEntryByTag(entryName);",
         "    if (!character) return;",
         "    title = GetLocStringById(character.GetNameStringId());",
@@ -136,18 +116,12 @@
           "indent": "",
           "tail": ""
         },
-        {
-          "line": 10,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "// Bestiary screen adapter for the existing P5 reader and TW3SE state channel.",
         "private var m_w3ttsPlayerToken : string;",
-        {
-          "line": 10,
-          "indent": "",
-          "tail": ""
-        },
+        "private var m_w3ttsLogEntry : name;",
+        "private var m_w3ttsLogEpoch : string;",
+        "",
         "event OnW3TTSPlayerPoll(token : string)",
         {
           "line": 6,
@@ -156,6 +130,22 @@
         },
         "\tvar callback : CScriptedFlashFunction;",
         "\tvar payload : string;",
+        "    var logEpoch : string;",
+        "\tlogEpoch = W3TTSBridgeReadLogEpoch();",
+        "\tif (logEpoch != \"\" && logEpoch != \"0\" && logEpoch != m_w3ttsLogEpoch)",
+        {
+          "line": 6,
+          "indent": "\t",
+          "tail": ""
+        },
+        "\t    m_w3ttsLogEpoch = logEpoch;",
+        "\t    m_w3ttsPlayerToken = \"\";",
+        "\t    if (m_w3ttsLogEntry != '') W3TTSCaptureSelectedCharacter(m_w3ttsLogEntry);",
+        {
+          "line": 27,
+          "indent": "\t",
+          "tail": ""
+        },
         "\tif (token != m_w3ttsPlayerToken)",
         {
           "line": 6,
@@ -163,6 +153,7 @@
           "tail": ""
         },
         "\t\tm_w3ttsPlayerToken = token;",
+        "\t\tLog(\"W3TTS_PARAGRAPH_UI|\" + token);",
         "\t\tLog(\"W3TTS_SHORTCUT_UI|\" + token);",
         "        Log(\"W3TTS_P5_UI|\" + token);",
         {
@@ -172,17 +163,13 @@
         },
         "\tpayload = W3TTSBridgeReadState();",
         "\tcallback = m_flashModule.GetMemberFlashFunction(\"acceptW3TTSProbeState\");",
-        "\tcallback.InvokeSelfOneArg(FlashArgString(payload));",
+        "\tcallback.InvokeSelfOneArg(FlashArgString(theGame.GetCurrentLocale() + \"~\" + W3TTSBridgeReadLogStatus() + \"~\" + payload));",
         {
           "line": 27,
           "indent": "",
           "tail": ""
         },
-        {
-          "line": 10,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "event OnW3TTSSeek(payload : string)",
         {
           "line": 6,
@@ -195,11 +182,7 @@
           "indent": "",
           "tail": ""
         },
-        {
-          "line": 10,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "event OnW3TTSPlayerDisplayed(payload : string)",
         {
           "line": 6,
@@ -212,11 +195,7 @@
           "indent": "",
           "tail": ""
         },
-        {
-          "line": 10,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "event OnW3TTSAudioCommand(command : string)",
         {
           "line": 6,
@@ -269,11 +248,7 @@
           "indent": "    ",
           "tail": ""
         },
-        {
-          "line": 10,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "\tLog(\"W3TTS_CHARACTER_CB_IN|\" + command);",
         "\tW3TTSBridgeDiagnostic(\"W3TTS_PANEL_COMMAND|\" + command);",
         "\tLog(\"W3TTS_CHARACTER_CB_OUT|\" + command);",
@@ -285,11 +260,7 @@
         "\telse if (command == \"volume_down\") Log(\"W3TTS_P5_VOLUME_DOWN\");",
         "\telse if (command == \"voice_up\") Log(\"W3TTS_P5_VOICE_UP\");",
         "\telse if (command == \"voice_down\") Log(\"W3TTS_P5_VOICE_DOWN\");",
-        {
-          "line": 10,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         {
           "line": 27,
           "indent": "    ",
@@ -300,17 +271,9 @@
           "indent": "",
           "tail": ""
         },
-        {
-          "line": 10,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "private var m_w3SearchParentLocked : bool;",
-        {
-          "line": 10,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "function W3TTSUnlockSearchParent()",
         {
           "line": 6,
@@ -327,11 +290,7 @@
           "indent": "",
           "tail": ""
         },
-        {
-          "line": 10,
-          "indent": "",
-          "tail": ""
-        }
+        ""
       ]
     }
   ]

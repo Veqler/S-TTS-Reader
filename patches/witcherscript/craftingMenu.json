@@ -27,17 +27,9 @@
       "start": 815,
       "end": 815,
       "lines": [
-        {
-          "line": 11,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "private var m_w3SearchParentLocked : bool;",
-        {
-          "line": 11,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "function W3TTSUnlockSearchParent()",
         {
           "line": 6,
@@ -59,11 +51,7 @@
       "start": 816,
       "end": 816,
       "lines": [
-        {
-          "line": 11,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "event OnW3TTSAudioCommand(command : string)",
         {
           "line": 6,

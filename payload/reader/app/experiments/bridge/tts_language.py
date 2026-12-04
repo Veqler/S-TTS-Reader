@@ -6,6 +6,19 @@ from pathlib import Path
 import unicodedata
 
 
+LANGUAGES = ('ru', 'en', 'fr', 'de', 'es', 'zh')
+
+
+def configured_languages(config):
+    models = config.get('models', {})
+    if not isinstance(models, dict):
+        raise ValueError('models must be an object')
+    if any(code not in LANGUAGES for code in models):
+        raise ValueError('unsupported model language')
+    legacy_ru = 'model_path' in config or set(models).issubset({'en'})
+    return tuple(dict.fromkeys((('ru',) if legacy_ru else ()) + tuple(models)))
+
+
 def game_text_language(settings_path: Path) -> str | None:
     """Read the game's saved [Localization] TextLanguage, never SpeechLanguage."""
     try:
@@ -20,8 +33,10 @@ def game_text_language(settings_path: Path) -> str | None:
         elif section == 'localization' and '=' in line:
             key, value = line.split('=', 1)
             if key.strip().lower() == 'textlanguage':
-                code = value.strip().upper()
-                return code.lower() if code in ('RU', 'EN') else None
+                code = value.strip().lower().replace('_', '-')
+                if code in ('cn', 'zh-cn', 'zh-tw', 'zh-hans', 'zh-hant', 'zhcn', 'zhtw'):
+                    return 'zh'
+                return code if code in LANGUAGES else None
     return None
 
 
@@ -32,7 +47,7 @@ def current_game_text_settings(directory: Path) -> Path:
     available = []
     for path in candidates:
         try:
-            if game_text_language(path) in ('ru', 'en'):
+            if game_text_language(path) in LANGUAGES:
                 available.append((path.stat().st_mtime_ns, path))
         except OSError:
             pass
@@ -40,10 +55,12 @@ def current_game_text_settings(directory: Path) -> Path:
 
 
 def document_language(text: str, mode: str = 'auto', fallback: str = 'ru') -> str:
-    if mode in ('ru', 'en'):
+    if mode in LANGUAGES:
         return mode
-    if mode != 'auto' or fallback not in ('ru', 'en'):
-        raise ValueError('language must be auto, ru or en')
+    if mode != 'auto' or fallback not in LANGUAGES:
+        raise ValueError('unsupported language mode or fallback')
+    if fallback in ('fr', 'de', 'es', 'zh'):
+        return fallback
     # No confirmed WitcherScript text-locale API is used by the four adapters.
     # Require overwhelming evidence from the entire description; a name, a
     # Latin abbreviation, or a short mixed passage must not change the voice.
@@ -65,7 +82,7 @@ def document_language(text: str, mode: str = 'auto', fallback: str = 'ru') -> st
 
 
 def model_settings(config: dict, language: str) -> dict:
-    if language not in ('ru', 'en'):
+    if language not in LANGUAGES:
         raise ValueError('unsupported text language')
     models = config.get('models', {})
     if not isinstance(models, dict):
@@ -73,9 +90,9 @@ def model_settings(config: dict, language: str) -> dict:
     if language == 'ru':
         item = models.get('ru', config)
     else:
-        item = models.get('en')
+        item = models.get(language)
         if item is None:
-            raise ValueError('English model is not configured')
+            raise ValueError(f'{language} model is not configured')
     if not isinstance(item, dict):
         raise ValueError('model settings must be an object')
     for field in ('model_path', 'model_sha256', 'voice'):

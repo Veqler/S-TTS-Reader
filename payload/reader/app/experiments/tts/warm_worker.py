@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import argparse
 from array import array
+from collections import deque
+from contextlib import nullcontext
 import hashlib
 import io
 import json
@@ -22,7 +24,8 @@ import wave
 
 from reader import chunks, validate_speed
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from bridge.tts_language import model_settings, resolve_model_path
+from bridge.paragraph_alignment import SAMPLE_RATE, SENTENCE_PAUSE_SAMPLES
+from bridge.tts_language import LANGUAGES, configured_languages, model_settings, resolve_model_path
 
 
 def atomic_json(path: Path, value: dict):
@@ -77,6 +80,25 @@ def tempo(source: Path, target: Path, speed: float, ffmpeg: str,
         temporary.unlink(missing_ok=True)
 
 
+def document_parts(text: str, paragraph_path: Path):
+    """Keep the original chunking unless verified text boundaries are supplied."""
+    try:
+        payload = json.loads(paragraph_path.read_text(encoding='utf-8'))
+        by_sentence = 'sentences' in payload
+        units = payload['sentences' if by_sentence else 'paragraphs']
+        if isinstance(units, list) and units and all(isinstance(unit, str) and unit.strip() for unit in units):
+            valid = (''.join(unit.replace(' ', '') for unit in units) == text.replace(' ', '')
+                     if by_sentence else ' '.join(units) == text)
+            if valid:
+                split = [chunks(unit, limit=180) for unit in units]
+                if all(split):
+                    return by_sentence, [(ordinal, fragment) for ordinal, group in enumerate(split)
+                                         for fragment in group]
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    return False, [(None, part) for part in chunks(text, limit=180)]
+
+
 def generate(model, torch, command: dict, root: Path, cancelled: threading.Event,
              ffmpeg: str, emit=print):
     job_id = command['id']
@@ -88,44 +110,61 @@ def generate(model, torch, command: dict, root: Path, cancelled: threading.Event
     if not text_path.is_file() or not text_path.is_relative_to(root.resolve()):
         raise ValueError('job text missing')
     speed = validate_speed(command['speed'])
-    pieces = chunks(text_path.read_text(encoding='utf-8'), limit=180)
+    paragraph_path = (root / f'job-{job_id}.paragraph-input.json').resolve()
+    if not paragraph_path.is_relative_to(root.resolve()):
+        raise ValueError('paragraph input path escaped session')
+    by_sentence, pieces = document_parts(text_path.read_text(encoding='utf-8'), paragraph_path)
     if not pieces:
         raise ValueError('empty text')
     all_pcm = bytearray()
     characters = 0
     alignment = []
+    unit_starts = []
+    silence = bytes(SENTENCE_PAUSE_SAMPLES * 2) if by_sentence else b''
     started = time.perf_counter()
     first_done = False
     middle_done = False
     resume_done = False
+    published_samples = 0
+    rolling = deque()
     resume_character = command.get('resume_character')
     if type(resume_character) is not int or resume_character <= 0:
         resume_character = None
+    cancellable_synthesis = getattr(model, 'apply_tts_cancellable', None)
     try:
-        with torch.inference_mode():
-            for index, part in enumerate(pieces):
+        with torch.inference_mode() if torch is not None else nullcontext():
+            for index, (unit, part) in enumerate(pieces):
                 if cancelled.is_set():
                     return
-                audio = model.apply_tts(text=part, speaker=command['voice'], sample_rate=24000)
+                arguments = {'text': part, 'speaker': command['voice'], 'sample_rate': 24000}
+                if cancellable_synthesis is None:
+                    audio = model.apply_tts(**arguments)
+                else:
+                    audio = cancellable_synthesis(**arguments, cancelled=cancelled)
                 if cancelled.is_set():
                     return
-                pcm = array('h', (int(max(-1, min(1, x)) * 32767)
-                                  for x in audio.detach().cpu().tolist()))
+                samples_out = audio.detach().cpu().tolist() if torch is not None else audio
+                pcm = array('h', (int(max(-1, min(1, x)) * 32767) for x in samples_out))
                 if sys.byteorder != 'little':
                     pcm.byteswap()
+                if unit is not None and (not unit_starts or unit_starts[-1][0] != unit):
+                    if unit_starts:
+                        all_pcm.extend(silence)
+                    unit_starts.append([unit, len(all_pcm) // 2])
                 all_pcm.extend(pcm.tobytes())
                 characters += len(part)
                 alignment.append({'characters': characters,
                                   'samples': len(all_pcm) // 2})
                 checkpoint = None
-                if not first_done and index + 1 == len(pieces):
+                samples = len(all_pcm) // 2
+                if index + 1 == len(pieces):
                     checkpoint = 'full'
-                    first_done = True
                 elif not first_done:
-                    checkpoint = 'first'
-                    first_done = True
-                elif (not middle_done and characters >= 700 and
-                      index + 1 < len(pieces)):
+                    if not by_sentence or samples >= 4 * speed * SAMPLE_RATE:
+                        checkpoint = 'first'
+                        first_done = True
+                elif not middle_done and (characters >= 700 or
+                                          (by_sentence and samples >= 14 * speed * SAMPLE_RATE)):
                     checkpoint = 'middle'
                     middle_done = True
                 elif (resume_character is not None and not resume_done and
@@ -133,8 +172,8 @@ def generate(model, torch, command: dict, root: Path, cancelled: threading.Event
                       index + 1 < len(pieces)):
                     checkpoint = 'resume'
                     resume_done = True
-                elif index + 1 == len(pieces):
-                    checkpoint = 'full'
+                elif samples - published_samples >= SAMPLE_RATE * speed:
+                    checkpoint = f'progress-{index + 1}'
                 if checkpoint is None:
                     continue
                 raw = folder / f'{checkpoint}.base.wav'
@@ -146,12 +185,40 @@ def generate(model, torch, command: dict, root: Path, cancelled: threading.Event
                     atomic_json(folder / f'{checkpoint}.alignment.json', alignment)
                 if checkpoint == 'full':
                     atomic_json(folder / 'alignment.json', alignment)
+                if unit_starts:
+                    sidecar = 'paragraphs.json' if checkpoint == 'full' else f'{checkpoint}.paragraphs.json'
+                    atomic_json(folder / sidecar, {'sample_rate': 24000,
+                                                  'total_samples': len(all_pcm) // 2,
+                                                  'starts': unit_starts})
                 tempo(raw, output, speed, ffmpeg, cancelled,
                       preserve_source=(checkpoint == 'full'))
                 if checkpoint != 'full':
                     raw.unlink(missing_ok=True)
                 if cancelled.is_set():
                     return
+                published_samples = samples
+                if checkpoint != 'full':
+                    for _ in range(3):
+                        try:
+                            atomic_json(folder / 'progress.json', {'checkpoint': checkpoint})
+                            break
+                        except PermissionError:
+                            if cancelled.wait(.015):
+                                return
+                expired = []
+                if checkpoint == 'full':
+                    expired = list(rolling)
+                    rolling.clear()
+                elif checkpoint.startswith('progress-'):
+                    rolling.append(checkpoint)
+                    if len(rolling) > 2:
+                        expired.append(rolling.popleft())
+                for obsolete in expired:
+                    for suffix in ('.wav', '.alignment.json', '.paragraphs.json'):
+                        try:
+                            (folder / f'{obsolete}{suffix}').unlink(missing_ok=True)
+                        except OSError:
+                            pass  # The reader may still be opening the previous checkpoint.
                 emit(json.dumps({'event': 'checkpoint', 'id': job_id,
                                  'name': checkpoint, 'characters': characters,
                                  'ready_seconds': round(time.perf_counter()-started, 3)},
@@ -165,21 +232,76 @@ def generate(model, torch, command: dict, root: Path, cancelled: threading.Event
         atomic_json(folder / 'error.json', {'id': job_id, 'error': str(exc)[:500]})
 
 
+def load_kokoro(model_path, torch, settings):
+    # Sherpa's native callback creates NumPy arrays. Load NumPy before
+    # starting ONNX inference so BLAS loads outside the callback.
+    import numpy
+    import sherpa_onnx
+
+    directory = model_path.parent
+    def asset(name):
+        return str(directory / name)
+
+    model = sherpa_onnx.OfflineTtsKokoroModelConfig(
+        model=str(model_path), voices=asset('voices.bin'), tokens=asset('tokens.txt'),
+        lexicon=','.join(asset(name) for name in ('lexicon-us-en.txt', 'lexicon-zh.txt')),
+        data_dir=asset('espeak-ng-data'),
+    )
+    config = sherpa_onnx.OfflineTtsConfig(
+        model=sherpa_onnx.OfflineTtsModelConfig(kokoro=model, num_threads=4),
+        rule_fsts=','.join(asset(name) for name in
+                           ('phone-zh.fst', 'date-zh.fst', 'number-zh.fst')),
+    )
+    if not config.validate():
+        raise ValueError('invalid Kokoro model files')
+    engine = sherpa_onnx.OfflineTts(config)
+    speakers = settings['speaker_ids']
+
+    class Kokoro:
+        def apply_tts(self, text, speaker, sample_rate):
+            audio = engine.generate(text, sid=speakers[speaker])
+            return self._samples(audio, sample_rate)
+
+        def apply_tts_cancellable(self, text, speaker, sample_rate, cancelled):
+            # Sherpa calls back between native batches. The current ONNX
+            # call can finish, but later batches of a cancelled job can stop.
+            audio = engine.generate(text, sid=speakers[speaker],
+                                    callback=lambda _samples, _progress: int(not cancelled.is_set()))
+            if cancelled.is_set():
+                raise InterruptedError('Kokoro synthesis cancelled')
+            return self._samples(audio, sample_rate)
+
+        def _samples(self, audio, sample_rate):
+            if audio.sample_rate != sample_rate or len(audio.samples) == 0:
+                raise ValueError('Kokoro returned missing or incompatible audio')
+            return torch.tensor(audio.samples) if torch is not None else array('f', audio.samples)
+
+    return Kokoro()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path, required=True)
     parser.add_argument('--root', type=Path, required=True)
     parser.add_argument('--device', choices=('cpu', 'cuda'), default='cpu')
     parser.add_argument('--ffmpeg', default='ffmpeg')
-    parser.add_argument('--preload-language', choices=('ru', 'en'))
+    parser.add_argument('--preload-language', choices=LANGUAGES)
     args = parser.parse_args()
     root = args.root.resolve()
     root.mkdir(parents=True, exist_ok=True)
     started = time.perf_counter()
     config = json.loads(args.config.read_text(encoding='utf-8-sig'))
-    import torch
-    torch.set_num_threads(4)
-    if args.device == 'cuda' and not torch.cuda.is_available():
+    available = configured_languages(config)
+    torch = None
+    if any(model_settings(config, code).get('backend', 'silero') == 'silero' for code in available):
+        import torch
+
+        torch.set_num_threads(4)
+        if 'ru' in available:
+            # The Russian model imports SciPy. Initialize it before the first
+            # Torch inference so its native BLAS loader cannot stall a switch.
+            import scipy.signal
+    if args.device == 'cuda' and (torch is None or not torch.cuda.is_available()):
         raise RuntimeError('CUDA unavailable in this PyTorch build')
 
     def load_model(language):
@@ -191,6 +313,8 @@ def main():
                 digest.update(block)
         if digest.hexdigest() != settings['model_sha256'].lower():
             raise ValueError(f'{language} Silero model hash mismatch')
+        if settings.get('backend') == 'kokoro':
+            return load_kokoro(model_path, torch, settings)
         # Windows PyTorch's narrow fopen rejects non-ASCII installation paths.
         # Its documented file-like input avoids that path conversion and retains
         # the buffer for any lazy package reads. Keep the existing ASCII path.
@@ -202,57 +326,89 @@ def main():
 
     configured_preload = args.preload_language or config.get('preload_language',
                                                              config.get('language', 'ru'))
-    loaded_language = configured_preload if configured_preload in ('ru', 'en') else 'ru'
+    loaded_language = configured_preload if configured_preload in available else available[0]
     model = load_model(loaded_language)
     atomic_json(root / 'ready.json', {'device': args.device,
                                      'startup_seconds': round(time.perf_counter()-started, 3)})
     print(json.dumps({'event': 'worker_ready', 'seconds': round(time.perf_counter()-started, 3)}),
           flush=True)
-    active_thread = None
-    cancelled = None
-    for line in sys.stdin:
-        try:
-            command = json.loads(line)
-            action = command.get('cmd')
-            if action not in ('play', 'cancel', 'shutdown'):
+    def run(command, cancelled):
+        nonlocal loaded_language, model
+        language = command.get('language', 'ru')
+        if language != loaded_language:
+            previous_language = loaded_language
+            switch_started = time.perf_counter()
+            model = load_model(language)
+            loaded_language = language
+            print(json.dumps({'event': 'model_switched',
+                              'from': previous_language, 'to': language,
+                              'seconds': round(time.perf_counter() - switch_started, 3)}),
+                  flush=True)
+        if not cancelled.is_set():
+            generate(model, torch, command, root, cancelled, args.ffmpeg)
+
+    def report_error(command, exc):
+        job = str(command.get('id', ''))
+        if len(job) == 16 and all(c in '0123456789abcdef' for c in job):
+            folder = root / f'job-{job}'
+            folder.mkdir(exist_ok=True)
+            atomic_json(folder / 'error.json', {'id': job, 'error': str(exc)[:500]})
+        print(json.dumps({'event': 'worker_command_error', 'error': str(exc)[:500]}),
+              flush=True)
+
+    run_commands(sys.stdin, run, report_error)
+
+
+def run_commands(lines, run, report_error):
+    """Keep reading commands while a native synthesis call finishes."""
+    ready = threading.Condition()
+    pending = active = None
+    shutdown = False
+
+    def consume():
+        nonlocal pending, active
+        while True:
+            with ready:
+                ready.wait_for(lambda: pending is not None or shutdown)
+                if shutdown:
+                    return
+                command, pending = pending, None
+                active = cancelled = threading.Event()
+            try:
+                run(command, cancelled)
+            except (OSError, ValueError, KeyError, TypeError, RuntimeError) as exc:
+                if not cancelled.is_set():
+                    report_error(command, exc)
+            finally:
+                with ready:
+                    active = None
+
+    worker = threading.Thread(target=consume, daemon=True)
+    worker.start()
+    try:
+        for line in lines:
+            try:
+                command = json.loads(line)
+            except ValueError as exc:
+                report_error({}, exc)
                 continue
-            if cancelled is not None:
-                cancelled.set()
-            if active_thread is not None:
-                active_thread.join(timeout=3)
-                if active_thread.is_alive():
-                    raise RuntimeError('previous generation did not stop')
-            active_thread = None
+            action = command.get('cmd') if isinstance(command, dict) else None
             if action == 'shutdown':
                 break
-            if action == 'play':
-                language = command.get('language', 'ru')
-                if language != loaded_language:
-                    previous_language = loaded_language
-                    switch_started = time.perf_counter()
-                    model = load_model(language)
-                    loaded_language = language
-                    print(json.dumps({'event': 'model_switched',
-                                      'from': previous_language, 'to': language,
-                                      'seconds': round(time.perf_counter() - switch_started, 3)}),
-                          flush=True)
-                cancelled = threading.Event()
-                active_thread = threading.Thread(target=generate,
-                    args=(model, torch, command, root, cancelled, args.ffmpeg), daemon=True)
-                active_thread.start()
-        except (ValueError, KeyError, TypeError, RuntimeError) as exc:
-            if isinstance(command, dict) and command.get('cmd') == 'play':
-                job = str(command.get('id', ''))
-                if len(job) == 16 and all(c in '0123456789abcdef' for c in job):
-                    folder = root / f'job-{job}'
-                    folder.mkdir(exist_ok=True)
-                    atomic_json(folder / 'error.json', {'id': job, 'error': str(exc)[:500]})
-            print(json.dumps({'event': 'worker_command_error', 'error': str(exc)[:500]}),
-                  flush=True)
-    if cancelled is not None:
-        cancelled.set()
-    if active_thread is not None:
-        active_thread.join(timeout=3)
+            if action in ('play', 'cancel'):
+                with ready:
+                    if active is not None:
+                        active.set()
+                    pending = command if action == 'play' else None
+                    ready.notify()
+    finally:
+        with ready:
+            shutdown = True
+            pending = None
+            if active is not None:
+                active.set()
+            ready.notify()
+        worker.join(timeout=3)
 
 
 if __name__ == '__main__':

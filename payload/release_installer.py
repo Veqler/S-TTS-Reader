@@ -6,9 +6,13 @@ Optional, explicitly manifested runtime files may accompany local candidates.
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
 import ctypes
 import hashlib
 import json
+import math
+import re
+import tempfile
 import os
 from pathlib import Path
 import shutil
@@ -16,11 +20,11 @@ import subprocess
 import uuid
 import sys
 import time
-from release_dependency import inspect_dependency, external_path
+from release_dependency import GAME_VERSION, GAME_502_VERSION, inspect_dependency, external_path
 from release_autostart import INIT, CONFIG, OWN_RUNTIME, launch_config
 
-# Numeric VS_FIXEDFILEINFO, verified against the currently tested 5.01 executable.
-VERIFIED_GAME_VERSIONS = {(5, 0, 16, 41566)}
+# DX12 file versions admitted to preflight. Runtime verification is separate.
+CANDIDATE_GAME_VERSIONS = {GAME_VERSION, GAME_502_VERSION}
 
 MODS = (
     'modW3TTSTW3SEPanel', 'modW3TTSTW3SEBestiary',
@@ -32,6 +36,14 @@ MODS = (
 # Runtime state and user settings are not installed program code.
 USER_SETTINGS = {'config.json', 'hotkeys.json'}
 USER_DATA_MARKER = '.reader-user-data.json'
+PACK_LANGUAGES = {
+    'ru-en': {'ru', 'en'},
+    'fr-de-es': {'fr', 'de', 'es'},
+    'cn': {'zh'},
+}
+VOICE_PREFERENCES = Path('work/voice-preferences.json')
+PYTHON_SITE = 'runtime/Lib/site-packages/'
+SHERPA_LIB = PYTHON_SITE + 'sherpa_onnx/lib/'
 
 
 def safe_relative(name: str) -> str:
@@ -67,7 +79,7 @@ def preserved_reader_files(app: Path, receipt: dict) -> set[str]:
                                or name in receipt.get('preserved_settings', [])):
             preserved.add(name)
     for name in set(actual) | set(expected):
-        if name in preserved:
+        if name in preserved or (name in USER_SETTINGS and name not in actual):
             continue
         if actual.get(name) != expected.get(name):
             raise ValueError(f'reader changed after installation; preserved: {name}')
@@ -95,11 +107,166 @@ def files(root: Path) -> dict[str, str]:
     return result
 
 
+def read_user_object(path: Path) -> dict:
+    try:
+        value = json.loads(path.read_text(encoding='utf-8-sig'))
+    except (FileNotFoundError, ValueError):
+        return {}
+    return value if isinstance(value, dict) else {}
+
+
+def config_models(config: dict) -> dict:
+    models = config.get('models', {})
+    return ({'ru': config} if 'model_path' in config else {}) | (
+        models if isinstance(models, dict) else {})
+
+
+def voice_id(value) -> bool:
+    return isinstance(value, str) and re.fullmatch(r'[A-Za-z0-9_]{1,32}', value) is not None
+
+
+def validate_pack_config(config: dict, files_by_name: dict, pack: str) -> None:
+    models = config_models(config)
+    language = config.get('language', 'auto')
+    if (config.get('engine') != 'silero' or not isinstance(config.get('models', {}), dict)
+            or set(models) != PACK_LANGUAGES[pack] or language not in ('auto', *models)
+            or config.get('preload_language') not in (None, *models)):
+        raise ValueError(f'invalid reader configuration for {pack}')
+    runtime = {'bin/ffmpeg.exe', 'runtime/python.exe'}
+    if pack != 'cn':
+        runtime.update(PYTHON_SITE + name for name in (
+            'torch/_C.cp312-win_amd64.pyd', 'torch/lib/torch_cpu.dll', 'torch/lib/torch_python.dll'))
+    if not runtime <= files_by_name.keys():
+        raise ValueError('language pack is missing the reader runtime, PyTorch or FFmpeg')
+    speed = config.get('speed', 1)
+    if type(speed) not in (int, float) or not .7 <= speed <= 1.7:
+        raise ValueError('invalid packaged playback speed')
+    for code, entry in models.items():
+        if not isinstance(entry, dict):
+            raise ValueError(f'invalid model configuration for {code}')
+        name = safe_relative(entry.get('model_path'))
+        checksum = entry.get('model_sha256')
+        if (not name.startswith('models/') or not isinstance(checksum, str)
+                or not re.fullmatch(r'[0-9a-fA-F]{64}', checksum)
+                or files_by_name.get(name) != checksum.lower()):
+            raise ValueError(f'invalid or missing model for {code}')
+        default = entry.get('voice')
+        choices = entry.get('voices', [default])
+        if (not isinstance(choices, list) or not 1 <= len(choices) <= 16
+                or not all(voice_id(choice) for choice in choices)
+                or len(set(choices)) != len(choices) or default not in choices):
+            raise ValueError(f'invalid voice list for {code}')
+        if entry.get('backend', 'silero') != ('kokoro' if code == 'zh' else 'silero'):
+            raise ValueError(f'invalid backend for {code}')
+        if code == 'zh':
+            speakers = entry.get('speaker_ids')
+            if (not isinstance(speakers, dict) or set(speakers) != set(choices)
+                    or not all(type(sid) is int and 0 <= sid < 103 for sid in speakers.values())):
+                raise ValueError('invalid Kokoro speaker mapping')
+            model_dir = Path(name).parent.as_posix()
+            assets = {'voices.bin', 'tokens.txt', 'lexicon-us-en.txt', 'lexicon-zh.txt',
+                      'phone-zh.fst', 'date-zh.fst', 'number-zh.fst', 'espeak-ng-data/phondata'}
+            native = {'_sherpa_onnx.cp312-win_amd64.pyd', 'onnxruntime.dll',
+                      'sherpa-onnx-c-api.dll', 'sherpa-onnx-cxx-api.dll'}
+            if (not {f'{model_dir}/{asset}' for asset in assets} <= files_by_name.keys()
+                    or not {SHERPA_LIB + component for component in native} <= files_by_name.keys()):
+                raise ValueError('incomplete Kokoro assets or Sherpa-ONNX runtime')
+
+
+def restore_settings(previous: Path, app: Path, payload_data: dict) -> tuple[list[str], dict | None]:
+    """Merge user settings over the installed payload defaults."""
+    settings = [name for name in USER_SETTINGS if (previous / name).is_file()]
+    pack = payload_data.get('language_pack')
+    if pack is None:
+        for name in settings:
+            shutil.copy2(previous / name, app / name)
+        return settings, None
+
+    config = read_user_object(app / 'config.json')
+    old = read_user_object(previous / 'config.json')
+    speed = old.get('speed')
+    if type(speed) is int or (type(speed) is float and math.isfinite(speed)):
+        config['speed'] = round(math.floor(max(.7, min(1.7, speed)) * 10 + .5) / 10, 1)
+    language = old.get('language')
+    if (config.get('language', 'auto') == 'auto' and isinstance(language, str)
+            and language in PACK_LANGUAGES[pack]):
+        config['language'] = language
+    validate_pack_config(config, payload_data['reader'], pack)
+    (app / 'config.json').write_text(json.dumps(config, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+    hotkeys = read_user_object(app / 'hotkeys.json')
+    old_hotkeys = read_user_object(previous / 'hotkeys.json')
+    scans = {}
+    for name, default in (('pause_scan', 0x2B), ('stop_scan', 0x1B), ('play_scan', 0x1A)):
+        value = old_hotkeys.get(name, hotkeys.get(name, default))
+        try:
+            value = int(value, 0) if isinstance(value, str) else value
+            if type(value) is not int or not 1 <= value <= 0x7f:
+                raise ValueError
+        except ValueError:
+            break
+        scans[name] = value
+    if len(set(scans.values())) == 3:
+        hotkeys.update(scans)
+    if type(old_hotkeys.get('require_no_modifiers')) is bool:
+        hotkeys['require_no_modifiers'] = old_hotkeys['require_no_modifiers']
+    (app / 'hotkeys.json').write_text(json.dumps(hotkeys, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+    # The reader already filters saved choices against the active voice list.
+    # Import legacy config-only choices once, retaining choices for inactive languages.
+    saved_voices = read_user_object(previous / VOICE_PREFERENCES)
+    merged = dict(saved_voices)
+    receipt = read_user_object(previous / 'install-receipt.json')
+    original_config = receipt.get('payload_reader', {}).get('config.json')
+    old_path = previous / 'config.json'
+    if original_config is not None and old_path.is_file() and digest(old_path) == original_config:
+        return sorted(settings), None
+    for language, entry in config_models(old).items():
+        if isinstance(entry, dict) and language in {'ru', 'en', 'fr', 'de', 'es', 'zh'}:
+            voice = entry.get('voice')
+            options = entry.get('voices', [voice])
+            if voice_id(voice) and isinstance(options, list) and voice in options:
+                merged.setdefault(language, voice)
+    return sorted(settings), merged if merged != saved_voices else None
+
+
+def current_pack_config(payload: Path, app: Path, data: dict) -> bool:
+    pack = data.get('language_pack')
+    if pack is None:
+        return True
+    installed = read_user_object(app / 'config.json')
+    try:
+        validate_pack_config(installed, data['reader'], pack)
+    except ValueError:
+        return False
+    packaged = read_user_object(payload / 'reader/config.json')
+    for field in ('speed', 'language'):
+        installed.pop(field, None)
+        packaged.pop(field, None)
+    return installed == packaged
+
+
+def commit_voice_preferences(app: Path, voices: dict | None) -> None:
+    """Commit the only edit to moved user data as the last transaction step."""
+    if voices is None:
+        return
+    path = app / VOICE_PREFERENCES
+    path.parent.mkdir(parents=True, exist_ok=True)
+    assert_regular_path(path)
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as staged:
+        temporary = Path(staged.name)
+    try:
+        temporary.write_text(json.dumps(voices, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        os.replace(temporary, path)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
 def verify_payload(payload: Path) -> dict:
     if payload.is_symlink():
         raise ValueError('linked payload folder refused')
     data = json.loads((payload / 'release-manifest.json').read_text(encoding='utf-8'))
-    if not {'mods', 'reader'} <= set(data) <= {'mods', 'reader', 'game_files', 'version'} or set(data['mods']) != set(MODS):
+    if not {'mods', 'reader'} <= set(data) <= {'mods', 'reader', 'game_files', 'version', 'language_pack'} or set(data['mods']) != set(MODS):
         raise ValueError('release manifest does not contain exactly eight expected UI mods')
     for mapping in [data['reader'], *data['mods'].values()]:
         for name in mapping: safe_relative(name)
@@ -120,6 +287,11 @@ def verify_payload(payload: Path) -> dict:
            {USER_DATA_MARKER, 'install-receipt.json', 'release_installer.py', 'UNINSTALL.cmd'}
            for name in data['reader']):
         raise ValueError('reader payload contains reserved installation or user data paths')
+    if 'language_pack' in data or data.get('version') == '1.1':
+        pack = data.get('language_pack')
+        if not isinstance(pack, str) or pack not in PACK_LANGUAGES:
+            raise ValueError('unknown or missing language pack')
+        validate_pack_config(read_user_object(payload / 'reader/config.json'), data['reader'], pack)
     return data
 
 
@@ -141,7 +313,8 @@ def reinstall_user_data(payload: Path, game: Path, app: Path, require_tw3se: boo
     The sibling backup survives an abrupt process termination for recovery.
     Ordinary exceptions restore the original data folder byte for byte.
     """
-    runtime, _ = runtime_payload(verify_payload(payload), app)
+    data = verify_payload(payload)
+    runtime, _ = runtime_payload(data, app)
     runtime_added = [name for name in runtime if not (game / name).exists()]
     marker = json.loads((app / USER_DATA_MARKER).read_text(encoding='utf-8'))
     actual = files(app)
@@ -153,9 +326,7 @@ def reinstall_user_data(payload: Path, game: Path, app: Path, require_tw3se: boo
     app.rename(backup)
     try:
         install(payload, game, app, require_tw3se=require_tw3se)
-        settings = [name for name in USER_SETTINGS if (backup / name).is_file()]
-        for name in settings:
-            shutil.copy2(backup / name, app / name)
+        settings, voice_preferences = restore_settings(backup, app, data)
         if (backup / 'work').exists():
             (backup / 'work').rename(app / 'work')
         receipt_path = app / 'install-receipt.json'
@@ -164,6 +335,7 @@ def reinstall_user_data(payload: Path, game: Path, app: Path, require_tw3se: boo
         receipt['reader'] = files(app)
         receipt['reader'].pop('install-receipt.json', None)
         receipt_path.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        commit_voice_preferences(app, voice_preferences)
     except BaseException:
         expected_mods = verify_payload(payload)['mods']
         present = [game / 'Mods' / name for name in MODS if (game / 'Mods' / name).exists()]
@@ -189,8 +361,8 @@ def check_game(game: Path, require_tw3se: bool = True) -> None:
     if game.is_symlink() or not (game / 'bin/x64_dx12/witcher3.exe').is_file():
         raise ValueError('select the Witcher 3 folder containing bin and content')
     if require_tw3se:
-        if game_version(game / 'bin/x64_dx12/witcher3.exe') not in VERIFIED_GAME_VERSIONS:
-            raise ValueError('game executable version has not been verified with this release')
+        if game_version(game / 'bin/x64_dx12/witcher3.exe') not in CANDIDATE_GAME_VERSIONS:
+            raise ValueError('game executable version is outside this release')
         dependency = inspect_dependency(game)
         for warning in dependency.get('warnings', []):
             print('S+TTS Reader compatibility: '+warning,flush=True)
@@ -251,7 +423,7 @@ def install(payload: Path, game: Path, app: Path, *, require_tw3se: bool = True)
     if (game / 'Mods').is_symlink():
         raise ValueError('linked Mods folder refused')
     app = safe_owned_target(app, app.parent)
-    if ((app.is_relative_to(game) and app.resolve()!=default_app(game).resolve())
+    if (((app.is_relative_to(game) or 'language_pack' in data) and app.resolve()!=default_app(game).resolve())
             or game.is_relative_to(app) or app.is_relative_to(payload) or payload.is_relative_to(app)):
         raise ValueError('application, game and payload folders must not overlap')
     runtime_targets = []
@@ -281,9 +453,12 @@ def install(payload: Path, game: Path, app: Path, *, require_tw3se: bool = True)
         if receipt_path.is_file():
             receipt = json.loads(receipt_path.read_text(encoding='utf-8'))
             if (receipt.get('game') == str(game) and receipt.get('status') == 'installed'
+                    and receipt.get('language_pack') == data.get('language_pack')
+                    and receipt.get('version', 'legacy') == data.get('version', 'legacy')
                     and receipt.get('mods') == data['mods']
                     and receipt.get('payload_reader') == data['reader']
                     and receipt.get('game_files', {}) == bundled
+                    and current_pack_config(payload, app, data)
                     and all(files(game / 'Mods' / name) == data['mods'][name]
                             for name in MODS)):
                 preserved_reader_files(app, receipt)
@@ -329,6 +504,8 @@ def install(payload: Path, game: Path, app: Path, *, require_tw3se: bool = True)
         receipt = {'game': str(game), 'mods': data['mods'], 'payload_reader': data['reader'],
                    'game_files': bundled, 'added_game_files': runtime_targets, 'version': data.get('version', 'legacy'),
                    'reader': files(app), 'status': 'installed'}
+        if 'language_pack' in data:
+            receipt['language_pack'] = data['language_pack']
         (app / 'install-receipt.json').write_text(
             json.dumps(receipt, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     except BaseException:
@@ -376,6 +553,7 @@ def upgrade(payload: Path, game: Path, app: Path, receipt: dict, require_tw3se: 
     moved_runtime = []
     work_moved = False
     app_moved = False
+    fresh_added = []
     try:
         app.rename(backup / 'reader')
         app_moved = True
@@ -387,12 +565,12 @@ def upgrade(payload: Path, game: Path, app: Path, receipt: dict, require_tw3se: 
             target = game_backup/name
             target.parent.mkdir(parents=True,exist_ok=True)
             (game/name).rename(target);moved_runtime.append(name)
+        fresh_added = [name for name in new['game_files'] if not (game / name).exists()]
         install(payload, game, app, require_tw3se=require_tw3se)
-        settings = [name for name in USER_SETTINGS if (backup / 'reader' / name).is_file()]
-        for name in settings: shutil.copy2(backup / 'reader' / name, app / name)
+        updated = json.loads((app / 'install-receipt.json').read_text(encoding='utf-8'))
+        settings, voice_preferences = restore_settings(backup / 'reader', app, new)
         if (backup / 'reader/work').exists():
             (backup / 'reader/work').rename(app / 'work'); work_moved = True
-        updated = json.loads((app / 'install-receipt.json').read_text(encoding='utf-8'))
         updated['added_game_files'] = sorted(set(updated.get('added_game_files', [])) |
                                             {n for n in receipt.get('added_game_files', []) if not external_path(n)})
         updated['preserved_settings'] = settings
@@ -401,17 +579,17 @@ def upgrade(payload: Path, game: Path, app: Path, receipt: dict, require_tw3se: 
         updated['reader'] = files(app);updated['reader'].pop('install-receipt.json', None)
         (app / 'install-receipt.json').write_text(json.dumps(updated,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         (backup / 'recovery.json').write_text(json.dumps({'game':str(game),'app':str(app),'game_backup':str(game_backup),'previous':receipt},ensure_ascii=False,indent=2),encoding='utf-8')
+        commit_voice_preferences(app, voice_preferences)
     except BaseException:
         if work_moved: (app / 'work').rename(backup / 'reader/work')
         # All newly created targets were preflighted as absent and remain ours.
         if app_moved and app.exists():
-            added = json.loads((app/'install-receipt.json').read_text(encoding='utf-8')).get('added_game_files', [])
             for name in MODS:
                 target = game / 'Mods' / name
                 if target.exists():
                     if files(target) != new['mods'][name]: raise RuntimeError('upgrade rollback requires review; backup retained')
                     shutil.rmtree(safe_owned_target(target, game / 'Mods'))
-            for name in (set(added) - set(receipt.get('added_game_files', []))) | set(moved_runtime):
+            for name in (set(fresh_added) - set(receipt.get('added_game_files', []))) | set(moved_runtime):
                 target=game/name
                 if target.exists() and digest(target)==new['game_files'][name]: target.unlink()
             shutil.rmtree(safe_owned_target(app, app.parent))
@@ -465,18 +643,18 @@ def migrate_location(payload: Path, game: Path, old_app: Path, app: Path, *, req
             target=game_backup/name;target.parent.mkdir(parents=True,exist_ok=True)
             (game/name).rename(target);moved_runtime.append(name)
         install(payload,game,app,require_tw3se=require_tw3se);installed=True
-        for name in USER_SETTINGS:
-            if (backup/name).is_file():shutil.copy2(backup/name,app/name)
+        settings, voice_preferences = restore_settings(backup, app, new)
         if (backup/'work').is_dir():shutil.copytree(backup/'work',app/'work')
         updated=json.loads((app/'install-receipt.json').read_text(encoding='utf-8'))
         updated['added_game_files']=sorted(set(updated.get('added_game_files',[]))|
                                            {n for n in receipt.get('added_game_files',[]) if not external_path(n)})
-        updated['preserved_settings']=[n for n in USER_SETTINGS if (backup/n).is_file()]
+        updated['preserved_settings'] = settings
         updated.update(migrated_from=str(old_app),upgrade_backup=str(backup),game_upgrade_backup=str(game_backup))
         updated['reader']=files(app);updated['reader'].pop('install-receipt.json',None)
         (app/'install-receipt.json').write_text(json.dumps(updated,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         (game_backup/'recovery.json').write_text(json.dumps({'game':str(game),'old_app':str(old_app),
             'app':str(app),'reader_backup':str(backup),'previous':receipt},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        commit_voice_preferences(app, voice_preferences)
     except BaseException:
         if installed:
             for name in MODS:
@@ -579,6 +757,33 @@ def uninstall(game: Path, app: Path) -> None:
     cleanup_removed_program(quarantine,app.parent)
 
 
+@contextmanager
+def installation_lock(game: Path):
+    """Serialize installer windows targeting the same game."""
+    if os.name != 'nt':
+        yield
+        return
+    kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+    kernel.CreateMutexW.argtypes = (ctypes.c_void_p, ctypes.c_int, ctypes.c_wchar_p)
+    kernel.CreateMutexW.restype = ctypes.c_void_p
+    kernel.CloseHandle.argtypes = (ctypes.c_void_p,)
+    kernel.ReleaseMutex.argtypes = (ctypes.c_void_p,)
+    key = hashlib.sha256(os.path.normcase(str(game.resolve())).encode('utf-8')).hexdigest()
+    handle = kernel.CreateMutexW(None, True, 'Local\\Witcher3TTSReader-Install-' + key)
+    error = ctypes.get_last_error()
+    if not handle:
+        raise ctypes.WinError(error)
+    try:
+        if error == 183:  # ERROR_ALREADY_EXISTS
+            raise RuntimeError('another S+TTS Reader installer is operating on this game')
+        try:
+            yield
+        finally:
+            kernel.ReleaseMutex(handle)
+    finally:
+        kernel.CloseHandle(handle)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('install', 'uninstall'))
@@ -597,17 +802,18 @@ def main() -> None:
         args.game=Path(entered) if entered else default
         if args.game is None: parser.error('game folder is required')
     if args.app is None:args.app=default_app(args.game)
-    if args.action == 'install':
-        local=os.environ.get('LOCALAPPDATA')
-        legacy=Path(local)/'Witcher3TTSReader' if local else None
-        if (args.app.resolve()==default_app(args.game).resolve() and not args.app.exists()
-                and legacy is not None and (legacy/'install-receipt.json').is_file()
-                and json.loads((legacy/'install-receipt.json').read_text(encoding='utf-8')).get('game')==str(args.game.resolve())):
-            migrate_location(args.payload,args.game,legacy,args.app)
-        else:install(args.payload, args.game, args.app)
-    else:
-        uninstall(args.game, args.app)
-    print(f'{args.action} completed')
+    with installation_lock(args.game):
+        if args.action == 'install':
+            local=os.environ.get('LOCALAPPDATA')
+            legacy=Path(local)/'Witcher3TTSReader' if local else None
+            if (args.app.resolve()==default_app(args.game).resolve() and not args.app.exists()
+                    and legacy is not None and (legacy/'install-receipt.json').is_file()
+                    and json.loads((legacy/'install-receipt.json').read_text(encoding='utf-8')).get('game')==str(args.game.resolve())):
+                migrate_location(args.payload,args.game,legacy,args.app)
+            else:install(args.payload, args.game, args.app)
+        else:
+            uninstall(args.game, args.app)
+        print(f'{args.action} completed')
 
 
 def discover_games() -> list[Path]:

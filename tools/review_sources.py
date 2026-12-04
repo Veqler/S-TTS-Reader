@@ -64,9 +64,15 @@ def get_swf(redswf):
 
 
 def load_reference(path):
-    if file_sha(path) != RELEASE["reference_zip_sha256"]:
-        raise ValueError("Reference ZIP SHA-256 mismatch")
-    return zipfile.ZipFile(path)
+    digest = file_sha(path)
+    for record in RELEASE["archives"].values():
+        if digest == record["sha256"] and path.stat().st_size == record["size"]:
+            return zipfile.ZipFile(path), record
+    raise ValueError("ZIP SHA-256 does not match any release edition")
+
+
+def edition_config(record):
+    return ROOT / "editions" / record["edition"] / "reader" / "config.json"
 
 
 def reference_icon(release):
@@ -83,10 +89,15 @@ def reference_icon(release):
 
 
 def verify(release_path):
-    with load_reference(release_path) as release:
+    archive, record = load_reference(release_path)
+    with archive as release:
         manifest = json.loads(release.read("release-manifest.json"))
-        if manifest["version"] != RELEASE["release_version"]:
-            raise ValueError("Release version mismatch")
+        if (manifest["version"], manifest["language_pack"]) != (
+            RELEASE["release_version"], record["language_pack"]
+        ):
+            raise ValueError("Release version or language pack mismatch")
+        require_sha(release.read("reader/config.json"), record["config_sha256"], "release edition config")
+        require_sha(edition_config(record).read_bytes(), record["config_sha256"], "source edition config")
         for member, digest in RELEASE["exact_sources"].items():
             require_sha(release.read(member), digest, member)
             require_sha((ROOT / "payload" / member).read_bytes(), digest, f"source {member}")
@@ -98,10 +109,13 @@ def verify(release_path):
                 member = patch["release_bundle"]
                 bundle = release.read(member)
                 require_sha(bundle, patch["release_bundle_sha256"], member)
+                metadata = Path(member).with_name("metadata.store").as_posix()
+                require_sha(release.read(metadata), patch["release_metadata_sha256"], metadata)
                 redswf, _ = unpack_bundle(bundle, patch["resource"])
                 require_sha(get_swf(redswf), patch["release_swf_sha256"], patch["resource"])
         reference_icon(release)
-    print(f"Verified the reference ZIP, {len(RELEASE['exact_sources'])} exact sources, and 16 game override references.")
+    print(f"Verified {record['edition']}, {len(RELEASE['exact_sources'])} shared source files "
+          "and all eight game packages.")
 
 
 def apply_patch(patch, base, icon):
@@ -124,7 +138,7 @@ def apply_patch(patch, base, icon):
                 lines.append(line["before"] + icon.hex() + line["after"])
         pos = end
     lines.extend(original[pos:])
-    newline = {"CRLF": "\r\n"}[patch["newline"]]
+    newline = {"CRLF": "\r\n", "LF": "\n"}[patch["newline"]]
     result = newline.join(lines)
     if patch["trailing_newline"]:
         result += newline
@@ -132,7 +146,8 @@ def apply_patch(patch, base, icon):
 
 
 def materialize(args):
-    with load_reference(args.release) as release:
+    archive, record = load_reference(args.release)
+    with archive as release:
         icon = reference_icon(release)
         results = []
         for patch in patches():
@@ -145,6 +160,9 @@ def materialize(args):
             results.append((patch["output"], result))
     args.output.mkdir()
     shutil.copytree(ROOT / "payload", args.output / "payload")
+    config = edition_config(record).read_bytes()
+    require_sha(config, record["config_sha256"], "source edition config")
+    (args.output / "payload/reader/config.json").write_bytes(config)
     for name, result in results:
         target = args.output / name
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -171,27 +189,34 @@ def check_bundle(args):
 def stage(args):
     # Keep every untouched original release file, including its dependency notices.
     # A rebuilt UI has new digests, so regenerate both inventories in the new tree.
-    with load_reference(args.release) as release:
+    archive, record = load_reference(args.release)
+    with archive as release:
         manifest = json.loads(release.read("release-manifest.json"))
         output = args.output
         output.mkdir()
         release.extractall(output)
     for member in RELEASE["exact_sources"]:
-        source = ROOT / "payload" / member
+        source = args.build / "payload" / member
         shutil.copyfile(source, output / member)
-    for patch in patches():
+    config = (args.build / "payload/reader/config.json").read_bytes()
+    require_sha(config, record["config_sha256"], "staged edition config")
+    (output / "reader/config.json").write_bytes(config)
+    game_patches = list(patches())
+    for patch in game_patches:
         if "release_member" in patch:
             member = patch["release_member"]
             script = args.build / patch["output"]
             require_sha(script.read_bytes(), patch["result_sha256"], member)
             shutil.copyfile(script, output / member)
-        else:
-            member = Path(patch["release_bundle"])
-            for name in (member, member.with_name("metadata.store")):
-                shutil.copyfile(args.build / "payload" / name, output / name)
+    for bundle in {Path(p["release_bundle"]) for p in game_patches if "release_bundle" in p}:
+        for name in (bundle, bundle.with_name("metadata.store")):
+            shutil.copyfile(args.build / "payload" / name, output / name)
     for name, mapping in manifest["mods"].items():
         for member in mapping:
             mapping[member] = file_sha(output / "mods" / name / member)
+    for directory, key in (("reader", "reader"), ("game", "game_files")):
+        for member in manifest[key]:
+            manifest[key][member] = file_sha(output / directory / member)
     index = output / "FILES_SHA256.json"
     (output / "release-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     files = {path.relative_to(output).as_posix(): file_sha(path)

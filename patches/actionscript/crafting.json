@@ -38,19 +38,9 @@
       ]
     },
     {
-      "start": 95,
-      "end": 95,
+      "start": 97,
+      "end": 97,
       "lines": [
-        {
-          "line": 71,
-          "indent": "      ",
-          "tail": ""
-        },
-        {
-          "line": 21,
-          "indent": "      ",
-          "tail": ""
-        },
         "      private var w3Search:TextField;",
         "      private var w3SearchRaw:Array;",
         "      private var w3SearchEnabled:Boolean = false;",
@@ -62,11 +52,7 @@
         "      private var w3SearchRefresh:Boolean = false;",
         "      private var w3SearchLocale:String = \"ru\";",
         "      private var w3SearchSawKey:Boolean = false;",
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "      public function setW3SearchLocale(locale:String):void",
         {
           "line": 1,
@@ -79,11 +65,7 @@
           "indent": "      ",
           "tail": ""
         },
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "      private function buildW3Search():void",
         {
           "line": 1,
@@ -108,64 +90,28 @@
         "         parent.addChild(w3Search);",
         "         w3SearchIcon = new Sprite();",
         "         var iconBytes:ByteArray = new ByteArray();",
+        "",
         {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
-        {
-          "png_sha256": "2c08ee1fa51511bcbb14e7f103442545e912c454a412795586e81b400b378d52",
           "before": "         var iconHex:String = \"",
-          "after": "\";"
+          "after": "\";",
+          "png_sha256": "2c08ee1fa51511bcbb14e7f103442545e912c454a412795586e81b400b378d52"
         },
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "         for(var iconIndex:int = 0;iconIndex < iconHex.length;iconIndex += 2)",
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "            iconBytes.writeByte(parseInt(iconHex.substr(iconIndex,2),16));",
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "         iconBytes.position = 0;",
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "         var iconLoader:Loader = new Loader();",
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "         iconLoader.mouseEnabled = false;",
         "         iconLoader.scaleX = iconLoader.scaleY = 0.84;",
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "         w3SearchIcon.addChild(iconLoader);",
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "         iconLoader.loadBytes(iconBytes);",
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "         w3SearchIcon.x = w3Search.x - 34;",
         "         w3SearchIcon.y = w3Search.y + 2;",
         "         w3SearchIcon.mouseEnabled = false;",
@@ -213,11 +159,7 @@
           "indent": "      ",
           "tail": ""
         },
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "      private function filterW3Search(items:Array):Array",
         {
           "line": 1,
@@ -277,11 +219,7 @@
           "indent": "      ",
           "tail": ""
         },
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "      private function onW3SearchChange():void",
         {
           "line": 1,
@@ -297,11 +235,7 @@
           "indent": "      ",
           "tail": ""
         },
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "      private function updateW3SearchCaret():void",
         {
           "line": 1,
@@ -331,11 +265,7 @@
           "indent": "      ",
           "tail": ""
         },
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "      private function onW3SearchClear(event:MouseEvent):void",
         {
           "line": 1,
@@ -351,11 +281,7 @@
           "indent": "      ",
           "tail": ""
         },
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "      private function onW3SearchInput(event:InputEvent):void",
         {
           "line": 1,
@@ -427,11 +353,7 @@
           "indent": "      ",
           "tail": ""
         },
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "      private function w3SearchCharacter(code:int,shift:Boolean):String",
         {
           "line": 1,
@@ -488,11 +410,7 @@
           "indent": "      ",
           "tail": ""
         },
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "      private function onW3SearchFocus(event:FocusEvent):void",
         {
           "line": 1,
@@ -508,11 +426,7 @@
           "indent": "      ",
           "tail": ""
         },
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "      private function onW3SearchBlur(event:FocusEvent):void",
         {
           "line": 1,
@@ -527,11 +441,7 @@
           "indent": "      ",
           "tail": ""
         },
-        {
-          "line": 21,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "      private function onW3SearchRemoved(event:Event):void",
         {
           "line": 1,
@@ -541,18 +451,13 @@
         "         InputDelegate.getInstance().removeEventListener(InputEvent.INPUT,onW3SearchInput);",
         "         for each(var view:DisplayObject in [w3Search,w3SearchDisplay,w3SearchCaret,w3SearchIcon,w3SearchClear])",
         "            if(view && view.parent) view.parent.removeChild(view);",
-        "         dispatchEvent(new GameEvent(GameEvent.CALL,\"OnW3TTSAudioCommand\",[\"search_blur\"]));"
-      ]
-    },
-    {
-      "start": 96,
-      "end": 97,
-      "lines": [
+        "         dispatchEvent(new GameEvent(GameEvent.CALL,\"OnW3TTSAudioCommand\",[\"search_blur\"]));",
         {
-          "line": 21,
-          "indent": "",
+          "line": 71,
+          "indent": "      ",
           "tail": ""
-        }
+        },
+        ""
       ]
     },
     {
@@ -593,5 +498,8 @@
         "         if(w3SearchEnabled) _loc3_ = filterW3Search(_loc3_);"
       ]
     }
-  ]
+  ],
+  "screen": "crafting",
+  "compile_order": 1,
+  "release_metadata_sha256": "3bf57470f072a6e80e33463da65a5ff3f2cb7d13582f32d57fb323dc0ce1a909"
 }

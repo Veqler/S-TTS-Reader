@@ -5,6 +5,30 @@ local guard = "__splus_tts_autostart_v1"
 if type(w3) ~= "table" then return end
 if rawget(w3, guard) then return end
 rawset(w3, guard, true) -- also bound failures: no retry loop in this game process
+-- Scope the shortcut to normal gameplay. The existing player owns audio.
+local function install_book_shortcut()
+    if type(w3.on_key) ~= "function" or type(w3.exec) ~= "function"
+        or type(w3.on_load) ~= "function" or type(w3.input) ~= "table"
+        or type(w3.input.down) ~= "function" then return end
+
+    local world = 1
+    local function mark_world()
+        world = world + 1
+        w3.exec("w3tts_book_world(" .. world .. ")")
+    end
+    w3.on_key("P", function()
+        -- A resumed game can notify this binding after Flash handled the key release.
+        if not w3.input.down(0x50) then return end
+        -- Republish the current save token in case Lua loaded before scripts.
+        if w3.exec("w3tts_book_world(" .. world .. ")") then
+            w3.exec("w3tts_book_request()")
+        end
+    end)
+    w3.on_load(mark_world)
+end
+local shortcut_ok, shortcut_error = pcall(install_book_shortcut)
+if not shortcut_ok then print("[S+TTS] Book shortcut unavailable: " .. tostring(shortcut_error)) end
+
 
 local function log(message) print("[S+TTS autostart] " .. message) end
 if type(w3.proc) ~= "table" or type(w3.proc.run) ~= "function"

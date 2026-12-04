@@ -1,0 +1,24 @@
+{
+  "en": {
+    "sha256": "02b71034d9f13bc4001195017bac9db1c6bb6115e03fea52983e8abcff13b665",
+    "file": "models/v3_en.pt",
+    "default_voice": "en_0",
+    "voices": [
+      "en_0",
+      "en_21",
+      "en_11"
+    ],
+    "source": "https://models.silero.ai/models/tts/en/v3_en.pt"
+  },
+  "ru": {
+    "sha256": "7ba04d42340fe0398042eed2e0d12d62e23096d626b1b9feff4dcb1309197ab4",
+    "file": "models/v5_ru.pt",
+    "default_voice": "kseniya",
+    "voices": [
+      "kseniya",
+      "eugene",
+      "xenia"
+    ],
+    "source": "https://models.silero.ai/models/tts/ru/v5_ru.pt"
+  }
+}

@@ -3,7 +3,7 @@
   "output": "payload/mods/modW3TTSSearchInventory/content/scripts/game/gui/menus/inventoryMenu.ws",
   "release_member": "mods/modW3TTSSearchInventory/content/scripts/game/gui/menus/inventoryMenu.ws",
   "baseline_lines_sha256": "1d29c2c467ceb87c0178c86e30e262ba0d5dfe584786e6971cf2846d6dee3678",
-  "result_sha256": "48991468775f66176ec7116888446551e961869179e0df06e67dd2ef010f9375",
+  "result_sha256": "6b3fbc009f4a20911d480c7239151c494d68089da6f15b5def9eca77ed791a90",
   "encoding": "utf-8",
   "newline": "CRLF",
   "trailing_newline": false,
@@ -17,20 +17,10 @@
     },
     {
       "start": 369,
-      "end": 369,
-      "lines": [
-        {
-          "line": 13,
-          "indent": "\t",
-          "tail": ""
-        },
-        "        W3TTSInventorySearchLocale();"
-      ]
-    },
-    {
-      "start": 369,
       "end": 370,
       "lines": [
+        "\t",
+        "        W3TTSInventorySearchLocale();",
         {
           "line": 12,
           "indent": "",
@@ -50,17 +40,9 @@
       "start": 4580,
       "end": 4580,
       "lines": [
-        {
-          "line": 13,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "private var m_w3SearchParentLocked : bool;",
-        {
-          "line": 13,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "function W3TTSUnlockSearchParent()",
         {
           "line": 6,
@@ -71,17 +53,14 @@
         "    if (!m_w3SearchParentLocked) return;",
         "    commonMenu = (CR4CommonMenu)theGame.GetGuiManager().GetRootMenu();",
         "    if (commonMenu) commonMenu.SetLockedInHub(false);",
-        "    m_w3SearchParentLocked = false;",
-        {
-          "line": 12,
-          "indent": "",
-          "tail": ""
-        },
-        {
-          "line": 13,
-          "indent": "",
-          "tail": ""
-        },
+        "    m_w3SearchParentLocked = false;"
+      ]
+    },
+    {
+      "start": 4581,
+      "end": 4581,
+      "lines": [
+        "",
         "event OnW3TTSAudioCommand(command : string)",
         {
           "line": 6,
@@ -89,35 +68,6 @@
           "tail": ""
         },
         "    var commonMenu : CR4CommonMenu;",
-        "    if (command == \"search_descriptions_on\" || command == \"search_descriptions_off\")",
-        {
-          "line": 6,
-          "indent": "    ",
-          "tail": ""
-        },
-        "        if (_defaultInventoryState != IMS_Shop)",
-        {
-          "line": 6,
-          "indent": "        ",
-          "tail": ""
-        },
-        "            ((W3TTSSearchInventory)_playerInv).W3TTSSetDescriptionProvider(_tooltipDataProvider, command == \"search_descriptions_on\");",
-        "            if (command == \"search_descriptions_on\") updateCurrentTab();",
-        {
-          "line": 12,
-          "indent": "        ",
-          "tail": ""
-        },
-        {
-          "line": 12,
-          "indent": "    ",
-          "tail": ""
-        },
-        {
-          "line": 342,
-          "indent": "    ",
-          "tail": ""
-        },
         "    if (command == \"search_focus\")",
         {
           "line": 6,
@@ -150,11 +100,7 @@
           "indent": "",
           "tail": ""
         },
-        {
-          "line": 13,
-          "indent": "",
-          "tail": ""
-        },
+        "",
         "function W3TTSInventorySearchLocale()",
         {
           "line": 6,
@@ -184,12 +130,33 @@
           "indent": "",
           "tail": ""
         },
+        "",
+        "event OnW3InventorySearchReady() { W3TTSInventorySearchLocale(); }",
+        "event OnW3InventoryDescriptionMode(enabled : bool, tabIndex : int)",
         {
-          "line": 13,
+          "line": 6,
           "indent": "",
           "tail": ""
         },
-        "event OnW3InventorySearchReady() { W3TTSInventorySearchLocale(); }"
+        "    if (_defaultInventoryState != IMS_Shop && _playerInv)",
+        {
+          "line": 6,
+          "indent": "    ",
+          "tail": ""
+        },
+        "        ((W3TTSSearchInventory)_playerInv).W3TTSSetDescriptionProvider(_tooltipDataProvider, enabled);",
+        "        if (enabled && tabIndex >= InventoryMenuTab_Ingredients && tabIndex <= InventoryMenuTab_Books)",
+        {
+          "line": 614,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 12,
+          "indent": "    ",
+          "tail": ""
+        },
+        "}}"
       ]
     }
   ]
