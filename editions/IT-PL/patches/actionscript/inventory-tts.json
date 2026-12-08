@@ -1,0 +1,2820 @@
+{
+  "base_export": "baseline-ui/inventory-tts/scripts/red/game/witcher3/menus/overlay/BookPopup.as",
+  "class": "red.game.witcher3.menus.overlay.BookPopup",
+  "resource": "gameplay/gui_new/swf/overlay/panel_overlay.redswf",
+  "output": "ui-source/inventory-tts/BookPopup.as",
+  "release_bundle": "mods/modW3TTSTW3SEPanel/content/blob0.bundle",
+  "release_bundle_sha256": "4d067bb23384509e1bd786671f45f1135cc473b4235806738e92de2cb17abc46",
+  "release_swf_sha256": "dabba99c2796ee6b8571a7a6af5de9bfbc1339b685e4dc64bf90206bd39f8a1a",
+  "baseline_lines_sha256": "1b50ae8c2d3e264a1c42dc42fa095fcabd2774c1f5ddbca19813ce82d07f7743",
+  "result_sha256": "deab1c3e97ada184a97909bbfcd795ead2257dc5503cbc350d78927ce75608ce",
+  "encoding": "utf-8",
+  "newline": "CRLF",
+  "trailing_newline": true,
+  "edits": [
+    {
+      "start": 5,
+      "end": 5,
+      "lines": [
+        "   import flash.display.DisplayObjectContainer;"
+      ]
+    },
+    {
+      "start": 6,
+      "end": 6,
+      "lines": [
+        "   import flash.display.Shape;"
+      ]
+    },
+    {
+      "start": 9,
+      "end": 9,
+      "lines": [
+        "   import flash.events.TimerEvent;"
+      ]
+    },
+    {
+      "start": 11,
+      "end": 11,
+      "lines": [
+        "   import flash.text.TextFormat;",
+        "   import flash.text.TextLineMetrics;",
+        "   import flash.utils.Timer;",
+        "   import flash.utils.getDefinitionByName;",
+        "   import flash.utils.getTimer;"
+      ]
+    },
+    {
+      "start": 18,
+      "end": 18,
+      "lines": [
+        "   import red.game.witcher3.menus.common.URLButton;"
+      ]
+    },
+    {
+      "start": 31,
+      "end": 31,
+      "lines": [
+        "      ",
+        "      private static const W3_CAPTIONS:Object = {",
+        "         \"it\":{\"Read\": \"Leggi\", \"Read aloud\": \"Leggi\", \"Stop\": \"Ferma\", \"Pause\": \"Pausa\", \"Resume\": \"Riprendi\", \"Read / pause\": \"Leggi / pausa\", \"Speed: \": \"Velocità: \", \"Volume: \": \"Volume: \", \"Voice: \": \"Voce: \", \"Generating audio...\": \"Generazione audio…\", \"Player unavailable\": \"Lettore non disponibile\", \"Waiting for player...\": \"In attesa del lettore…\", \"Search descriptions\": \"Cerca nel testo\", \"Install the voice pack: \": \"Installa il pacchetto voci: \", \"Stopped\": \"Arrestato\", \"Preparing speech\": \"Preparazione audio\", \"Playing\": \"In riproduzione\", \"Finished\": \"Terminato\", \"Unknown state\": \"Stato sconosciuto\", \"next: \": \"successivo: \", \"Ready: \": \"Disponibile: \", \"; duration unknown\": \" · durata sconosciuta\", \"Click the timeline to seek\": \"Fai clic sulla barra per spostarti\", \"Another book is playing\": \"È in lettura un altro libro\", \"Waiting for audio\": \"In attesa dell’audio\", \"Audio player • --:-- / --:--\": \"Lettore audio • --:-- / --:--\"},",
+        "         \"pl\":{",
+        "            \"Read\":\"Czytaj\",",
+        "            \"Read aloud\":\"Czytaj\",",
+        "            \"Stop\":\"Stop\",",
+        "            \"Pause\":\"Pauza\",",
+        "            \"Resume\":\"Wznów\",",
+        "            \"Read / pause\":\"Czytaj / pauza\",",
+        "            \"Speed: \":\"Tempo: \",",
+        "            \"Volume: \":\"Głośność: \",",
+        "            \"Voice: \":\"Głos: \",",
+        "            \"Generating audio...\":\"Generowanie nagrania…\",",
+        "            \"Player unavailable\":\"Odtwarzacz niedostępny\",",
+        "            \"Waiting for player...\":\"Oczekiwanie na odtwarzacz…\",",
+        "            \"Search descriptions\":\"Szukaj w tekście\",",
+        "            \"Install the voice pack: \":\"Zainstaluj pakiet głosowy: \",",
+        "            \"Stopped\":\"Zatrzymano\",",
+        "            \"Preparing speech\":\"Przygotowywanie nagrania\",",
+        "            \"Playing\":\"Odtwarzanie\",",
+        "            \"Finished\":\"Zakończono\",",
+        "            \"Unknown state\":\"Nieznany stan\",",
+        "            \"next: \":\"następny: \",",
+        "            \"Ready: \":\"Gotowe: \",",
+        "            \"; duration unknown\":\" · nieznany czas trwania\",",
+        "            \"Click the timeline to seek\":\"Kliknij pasek, aby przewinąć\",",
+        "            \"Another book is playing\":\"Trwa czytanie innej książki\",",
+        "            \"Waiting for audio\":\"Oczekiwanie na nagranie\",",
+        "            \"Audio player • --:-- / --:--\":\"Odtwarzacz • --:-- / --:--\"",
+        "         },",
+        "         \"fr\":{",
+        "            \"Read\":\"Lire\",",
+        "            \"Read aloud\":\"Lire\",",
+        "            \"Stop\":\"Stop\",",
+        "            \"Pause\":\"Pause\",",
+        "            \"Resume\":\"Reprendre\",",
+        "            \"Read / pause\":\"Lire / pause\",",
+        "            \"Speed: \":\"Vitesse : \",",
+        "            \"Volume: \":\"Volume : \",",
+        "            \"Voice: \":\"Voix : \",",
+        "            \"Generating audio...\":\"Synthèse en cours…\",",
+        "            \"Player unavailable\":\"Lecteur indisponible\",",
+        "            \"Waiting for player...\":\"En attente du lecteur…\",",
+        "            \"Search descriptions\":\"Chercher dans le texte\",",
+        "            \"Install the voice pack: \":\"Installer le pack vocal : \",",
+        "            \"Stopped\":\"Arrêté\",",
+        "            \"Preparing speech\":\"Préparation de la voix\",",
+        "            \"Playing\":\"Lecture\",",
+        "            \"Finished\":\"Terminé\",",
+        "            \"Unknown state\":\"État inconnu\",",
+        "            \"next: \":\"suiv. : \",",
+        "            \"Ready: \":\"Prêt : \",",
+        "            \"; duration unknown\":\" · durée inconnue\",",
+        "            \"Click the timeline to seek\":\"Cliquer sur la barre pour avancer ou reculer\",",
+        "            \"Another book is playing\":\"Un autre livre est en cours de lecture\",",
+        "            \"Waiting for audio\":\"En attente de l’audio\",",
+        "            \"Audio player • --:-- / --:--\":\"Lecteur audio • --:-- / --:--\"",
+        "         },",
+        "         \"de\":{",
+        "            \"Read\":\"Lesen\",",
+        "            \"Read aloud\":\"Lesen\",",
+        "            \"Stop\":\"Stopp\",",
+        "            \"Pause\":\"Pause\",",
+        "            \"Resume\":\"Fortsetzen\",",
+        "            \"Read / pause\":\"Lesen / Pause\",",
+        "            \"Speed: \":\"Tempo: \",",
+        "            \"Volume: \":\"Lautstärke: \",",
+        "            \"Voice: \":\"Stimme: \",",
+        "            \"Generating audio...\":\"Audio wird erzeugt…\",",
+        "            \"Player unavailable\":\"Player nicht verfügbar\",",
+        "            \"Waiting for player...\":\"Warte auf den Player…\",",
+        "            \"Search descriptions\":\"Im Text suchen\",",
+        "            \"Install the voice pack: \":\"Sprachpaket installieren: \",",
+        "            \"Stopped\":\"Gestoppt\",",
+        "            \"Preparing speech\":\"Sprachausgabe wird vorbereitet\",",
+        "            \"Playing\":\"Wiedergabe\",",
+        "            \"Finished\":\"Beendet\",",
+        "            \"Unknown state\":\"Unbekannter Status\",",
+        "            \"next: \":\"danach: \",",
+        "            \"Ready: \":\"Bereit: \",",
+        "            \"; duration unknown\":\" · Dauer unbekannt\",",
+        "            \"Click the timeline to seek\":\"Zum Spulen auf die Zeitleiste klicken\",",
+        "            \"Another book is playing\":\"Ein anderes Buch wird vorgelesen\",",
+        "            \"Waiting for audio\":\"Warte auf Audio\",",
+        "            \"Audio player • --:-- / --:--\":\"Audioplayer • --:-- / --:--\"",
+        "         },",
+        "         \"es\":{",
+        "            \"Read\":\"Leer\",",
+        "            \"Read aloud\":\"Leer\",",
+        "            \"Stop\":\"Parar\",",
+        "            \"Pause\":\"Pausa\",",
+        "            \"Resume\":\"Continuar\",",
+        "            \"Read / pause\":\"Leer / pausa\",",
+        "            \"Speed: \":\"Velocidad: \",",
+        "            \"Volume: \":\"Volumen: \",",
+        "            \"Voice: \":\"Voz: \",",
+        "            \"Generating audio...\":\"Generando audio…\",",
+        "            \"Player unavailable\":\"Reproductor no disponible\",",
+        "            \"Waiting for player...\":\"Esperando al reproductor…\",",
+        "            \"Search descriptions\":\"Buscar en el texto\",",
+        "            \"Install the voice pack: \":\"Instala el paquete de voces: \",",
+        "            \"Stopped\":\"Detenido\",",
+        "            \"Preparing speech\":\"Preparando la voz\",",
+        "            \"Playing\":\"Reproduciendo\",",
+        "            \"Finished\":\"Finalizado\",",
+        "            \"Unknown state\":\"Estado desconocido\",",
+        "            \"next: \":\"sig.: \",",
+        "            \"Ready: \":\"Listo: \",",
+        "            \"; duration unknown\":\" · duración desconocida\",",
+        "            \"Click the timeline to seek\":\"Haz clic en la barra para avanzar o retroceder\",",
+        "            \"Another book is playing\":\"Se está leyendo otro libro\",",
+        "            \"Waiting for audio\":\"Esperando el audio\",",
+        "            \"Audio player • --:-- / --:--\":\"Reproductor • --:-- / --:--\"",
+        "         },",
+        "         \"zh\":{",
+        "            \"Read\":\"朗读\",",
+        "            \"Read aloud\":\"朗读\",",
+        "            \"Stop\":\"停止\",",
+        "            \"Pause\":\"暂停\",",
+        "            \"Resume\":\"继续\",",
+        "            \"Read / pause\":\"朗读 / 暂停\",",
+        "            \"Speed: \":\"语速：\",",
+        "            \"Volume: \":\"音量：\",",
+        "            \"Voice: \":\"音色：\",",
+        "            \"Generating audio...\":\"正在生成语音…\",",
+        "            \"Player unavailable\":\"播放器不可用\",",
+        "            \"Waiting for player...\":\"正在等待播放器…\",",
+        "            \"Search descriptions\":\"搜索正文\",",
+        "            \"Install the voice pack: \":\"请安装语音包：\",",
+        "            \"Stopped\":\"已停止\",",
+        "            \"Preparing speech\":\"正在准备语音\",",
+        "            \"Playing\":\"正在播放\",",
+        "            \"Finished\":\"播放完毕\",",
+        "            \"Unknown state\":\"状态未知\",",
+        "            \"next: \":\"下次：\",",
+        "            \"Ready: \":\"已生成：\",",
+        "            \"; duration unknown\":\" · 总时长未知\",",
+        "            \"Click the timeline to seek\":\"点击进度条跳转\",",
+        "            \"Another book is playing\":\"正在朗读另一本书\",",
+        "            \"Waiting for audio\":\"正在等待音频\",",
+        "            \"Audio player • --:-- / --:--\":\"播放器 • --:-- / --:--\"",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "      };",
+        "      ",
+        "      private static const W3_VOICE_PACKS:Object = {",
+        "         \"it\":\"IT/PL\",",
+        "         \"pl\":\"PL\",",
+        "         \"ru\":\"RU + EN\",",
+        "         \"en\":\"RU + EN\",",
+        "         \"fr\":\"FR + DE + ES\",",
+        "         \"de\":\"FR + DE + ES\",",
+        "         \"es\":\"FR + DE + ES\",",
+        "         \"zh\":\"CN\"",
+        "      };",
+        "      ",
+        "      private static const W3_LOG_LABELS:Object = {",
+        "         \"it\":{\"missing\": \"Registro del gioco mancante\", \"inaccessible\": \"Registro del gioco inaccessibile\", \"waiting\": \"Nessun evento dal gioco\", \"model_starting\": \"Caricamento della voce…\", \"model_error\": \"Impossibile caricare la voce\"},",
+        "         \"pl\":{",
+        "            \"missing\":\"Brak dziennika gry\",",
+        "            \"inaccessible\":\"Brak dostępu do dziennika gry\",",
+        "            \"waiting\":\"Brak zdarzeń z gry\",",
+        "            \"model_starting\":\"Wczytywanie głosu…\",",
+        "            \"model_error\":\"Nie udało się wczytać głosu\"",
+        "         },",
+        "         \"ru\":{",
+        "            \"missing\":\"Журнал игры не найден\",",
+        "            \"inaccessible\":\"Нет доступа к журналу игры\",",
+        "            \"waiting\":\"Нет событий от игры\",",
+        "            \"model_starting\":\"Загружается голос…\",",
+        "            \"model_error\":\"Ошибка загрузки голоса\"",
+        "         },",
+        "         \"en\":{",
+        "            \"missing\":\"Game log missing\",",
+        "            \"inaccessible\":\"Game log inaccessible\",",
+        "            \"waiting\":\"No game events\",",
+        "            \"model_starting\":\"Loading voice…\",",
+        "            \"model_error\":\"Voice failed to load\"",
+        "         },",
+        "         \"fr\":{",
+        "            \"missing\":\"Journal du jeu introuvable\",",
+        "            \"inaccessible\":\"Journal du jeu inaccessible\",",
+        "            \"waiting\":\"Aucun événement du jeu\",",
+        "            \"model_starting\":\"Chargement de la voix…\",",
+        "            \"model_error\":\"Échec du chargement de la voix\"",
+        "         },",
+        "         \"de\":{",
+        "            \"missing\":\"Spielprotokoll fehlt\",",
+        "            \"inaccessible\":\"Spielprotokoll nicht zugänglich\",",
+        "            \"waiting\":\"Keine Spielereignisse\",",
+        "            \"model_starting\":\"Stimme wird geladen…\",",
+        "            \"model_error\":\"Stimme konnte nicht geladen werden\"",
+        "         },",
+        "         \"es\":{",
+        "            \"missing\":\"Falta el registro del juego\",",
+        "            \"inaccessible\":\"Registro del juego inaccesible\",",
+        "            \"waiting\":\"Sin eventos del juego\",",
+        "            \"model_starting\":\"Cargando voz…\",",
+        "            \"model_error\":\"No se pudo cargar la voz\"",
+        "         },",
+        "         \"zh\":{",
+        "            \"missing\":\"未找到游戏日志\",",
+        "            \"inaccessible\":\"无法访问游戏日志\",",
+        "            \"waiting\":\"未收到游戏事件\",",
+        "            \"model_starting\":\"正在加载语音模型…\",",
+        "            \"model_error\":\"语音模型加载失败\"",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "      };"
+      ]
+    },
+    {
+      "start": 78,
+      "end": 78,
+      "lines": [
+        "      private var status:TextField;",
+        "      ",
+        "      private var w3Panel:Sprite;",
+        "      ",
+        "      private var w3BookCloseDown:Boolean = false;",
+        "      ",
+        "      private var w3LastCommand:String = \"\";",
+        "      ",
+        "      private var w3LastCommandAt:int = -1000;",
+        "      ",
+        "      private var w3ProbeTimer:Timer;",
+        "      ",
+        "      private var w3ProbeLast:String = \"\";",
+        "      ",
+        "      private var w3ProbeClosed:Boolean = false;",
+        "      ",
+        "      private var w3Settings:Sprite;",
+        "      ",
+        "      private var w3VoiceLabel:TextField;",
+        "      ",
+        "      private var w3VoiceButton:red.game.witcher3.menus.common.URLButton;",
+        "      ",
+        "      private var w3SpeedLabel:TextField;",
+        "      ",
+        "      private var w3VolumeLabel:TextField;",
+        "      ",
+        "      private var w3UiToken:String = \"\";",
+        "      ",
+        "      private var w3UiRevision:int = 0;",
+        "      ",
+        "      private var w3StateSequence:Number = -1;",
+        "      ",
+        "      private var w3StateReceivedAt:int = -1;",
+        "      ",
+        "      private var w3StateAck:String = \"\";",
+        "      ",
+        "      private var w3PlayButton:red.game.witcher3.menus.common.URLButton;",
+        "      ",
+        "      private var w3StopButton:red.game.witcher3.menus.common.URLButton;",
+        "      ",
+        "      private var w3Progress:Sprite;",
+        "      ",
+        "      private var w3SeekHint:TextField;",
+        "      ",
+        "      private var w3GenerationLabel:TextField;",
+        "      ",
+        "      private var w3GenerationPhase:int = 0;",
+        "      ",
+        "      private var w3SeekBuffer:Number = -1;",
+        "      ",
+        "      private var w3SeekGeneration:Number = -1;",
+        "      ",
+        "      private var w3SeekSpeed:Number = -1;",
+        "      ",
+        "      private var w3SeekWidth:Number = 0;",
+        "      ",
+        "      private var w3SeekEnabled:Boolean = false;",
+        "      ",
+        "      private var w3ClickCount:int = 0;",
+        "      ",
+        "      private var w3PrimaryScan:int = 0;",
+        "      ",
+        "      private var w3StopScan:int = 0;",
+        "      ",
+        "      private var w3UiLocale:String = \"en\";",
+        "      ",
+        "      private var w3ParagraphShape:Shape;",
+        "      ",
+        "      private var w3ParagraphField:TextField;",
+        "      ",
+        "      private var w3ParagraphText:String;",
+        "      ",
+        "      private var w3ParagraphOffsets:Array;",
+        "      ",
+        "      private var w3ParagraphFingerprint:uint;",
+        "      ",
+        "      private var w3Paragraph:Array;",
+        "      ",
+        "      private var w3ParagraphPosition:Number;",
+        "      ",
+        "      private var w3ParagraphObserved:int;",
+        "      ",
+        "      private var w3ParagraphCheckedAt:int;",
+        "      ",
+        "      private var w3ParagraphPlaying:Boolean;",
+        "      ",
+        "      private var w3ParagraphDrawKey:String;",
+        "      ",
+        "      private var w3LogOpenedAt:int = 0;",
+        "      "
+      ]
+    },
+    {
+      "start": 86,
+      "end": 86,
+      "lines": [
+        "         buildW3Panel();",
+        "         startW3TTSStateProbe();"
+      ]
+    },
+    {
+      "start": 110,
+      "end": 111,
+      "lines": [
+        "         var _loc5_:Number = Number(NaN);"
+      ]
+    },
+    {
+      "start": 115,
+      "end": 115,
+      "lines": [
+        "         w3SetUiLocale(String(_data.w3ttsLocale));"
+      ]
+    },
+    {
+      "start": 222,
+      "end": 222,
+      "lines": [
+        "         resetW3PlayerView();"
+      ]
+    },
+    {
+      "start": 250,
+      "end": 250,
+      "lines": [
+        "         var key:InputDetails = param1.details;",
+        "         if(visible && stage && _data && !param1.handled && key.code == KeyCode.P)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            if(key.value == InputValue.KEY_DOWN)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               w3BookCloseDown = true;",
+        {
+          "line": 81,
+          "indent": "            ",
+          "tail": ""
+        },
+        "            else if(key.value == InputValue.KEY_UP && w3BookCloseDown)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               w3BookCloseDown = false;",
+        {
+          "line": 260,
+          "indent": "               ",
+          "tail": ""
+        },
+        "               dispatchEvent(new GameEvent(GameEvent.CALL,\"OnInputHandled\",[\"escape-gamepad_B\",KeyCode.ESCAPE,-1]));",
+        {
+          "line": 254,
+          "indent": "               ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 260,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 254,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        }
+      ]
+    },
+    {
+      "start": 306,
+      "end": 306,
+      "lines": [
+        "      ",
+        "      private function buildW3Panel() : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         w3Panel = new Sprite();",
+        "         txtMessage.setSize(txtMessage.width,txtMessage.height - 200);",
+        "         w3Panel.x = txtMessage.x;",
+        "         w3Panel.y = txtMessage.y + txtMessage.height + 8;",
+        "         addChild(w3Panel);",
+        "         w3Panel.graphics.lineStyle(1,11244399,0.6);",
+        "         w3Panel.graphics.moveTo(0,0);",
+        "         w3Panel.graphics.lineTo(638,0);",
+        "         status = new TextField();",
+        "         status.defaultTextFormat = new TextFormat(\"$NormalFont\",16,11244399);",
+        "         status.width = 638;",
+        "         status.height = 25;",
+        "         status.y = 70;",
+        "         status.selectable = false;",
+        "         status.mouseEnabled = false;",
+        "         status.text = w3T(\"Аудиоплеер: проверка панели • --:-- / --:--\",\"Audio player • --:-- / --:--\");",
+        "         w3Panel.addChild(status);",
+        "         w3Progress = new Sprite();",
+        "         w3Progress.y = 99;",
+        "         w3Progress.mouseEnabled = false;",
+        "         w3Progress.addEventListener(MouseEvent.CLICK,onW3SeekClick);",
+        "         w3Panel.addChild(w3Progress);",
+        "         w3SeekHint = new TextField();",
+        "         w3SeekHint.defaultTextFormat = new TextFormat(\"$NormalFont\",12,11244392);",
+        "         w3SeekHint.x = 0;",
+        "         w3SeekHint.y = 112;",
+        "         w3SeekHint.width = 280;",
+        "         w3SeekHint.height = 22;",
+        "         w3SeekHint.selectable = false;",
+        "         w3SeekHint.mouseEnabled = false;",
+        "         w3Panel.addChild(w3SeekHint);",
+        "         w3GenerationLabel = new TextField();",
+        "         w3GenerationLabel.defaultTextFormat = new TextFormat(\"$NormalFont\",12,11244392);",
+        "         w3GenerationLabel.x = 300;",
+        "         w3GenerationLabel.y = 112;",
+        "         w3GenerationLabel.width = 140;",
+        "         w3GenerationLabel.height = 22;",
+        "         w3GenerationLabel.selectable = false;",
+        "         w3GenerationLabel.mouseEnabled = false;",
+        "         w3GenerationLabel.text = w3T(\"Озвучивается…\",\"Generating audio...\");",
+        "         w3GenerationLabel.visible = false;",
+        "         w3Panel.addChild(w3GenerationLabel);",
+        "         addButton(w3T(\"Читать вслух\",\"Read aloud\"),0,\"play\");",
+        "         addButton(w3T(\"Стоп\",\"Stop\"),230,\"stop\");",
+        "         w3Settings = new Sprite();",
+        "         w3Settings.x = 0;",
+        "         w3Settings.y = 130;",
+        "         w3Settings.visible = false;",
+        "         w3Settings.graphics.lineStyle(1,10848862,0.8);",
+        "         w3Settings.graphics.beginFill(1512979,0.96);",
+        "         w3Settings.graphics.drawRoundRect(0,-17,285,104,5,5);",
+        "         w3Settings.graphics.endFill();",
+        "         w3Panel.addChild(w3Settings);",
+        "         w3SpeedLabel = addSettingLabel(9,w3T(\"Скорость: \",\"Speed: \") + \"—\",6,w3Settings);",
+        "         addSettingButton(\"-\",220,\"speed_down\",3,w3Settings);",
+        "         addSettingButton(\"+\",252,\"speed_up\",3,w3Settings);",
+        "         w3VolumeLabel = addSettingLabel(9,w3T(\"Громкость: \",\"Volume: \") + \"—\",31,w3Settings);",
+        "         addSettingButton(\"-\",220,\"volume_down\",28,w3Settings);",
+        "         addSettingButton(\"+\",252,\"volume_up\",28,w3Settings);",
+        "         w3VoiceLabel = addSettingLabel(9,w3T(\"Голос: \",\"Voice: \") + \"—\",56,w3Settings);",
+        "         w3VoiceButton = addSettingButton(\"->\",252,\"voice_up\",53,w3Settings);",
+        "         w3VoiceButton.visible = false;",
+        "         drawW3Gear(addSettingButton(\"\",600,\"settings_toggle\",143,null));",
+        {
+          "line": 81,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function addSettingLabel(px:Number, value:String, py:Number, container:Sprite) : TextField",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         var label:TextField = new TextField();",
+        "         label.defaultTextFormat = new TextFormat(\"$NormalFont\",14,11244392);",
+        "         label.x = px;",
+        "         label.y = py;",
+        "         label.width = 140;",
+        "         label.height = 23;",
+        "         label.selectable = false;",
+        "         label.mouseEnabled = false;",
+        "         label.text = value;",
+        "         container.addChild(label);",
+        "         return label;",
+        {
+          "line": 81,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function addSettingButton(label:String, px:Number, command:String, py:Number, container:Sprite) : red.game.witcher3.menus.common.URLButton",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         var symbol:Class = getDefinitionByName(\"URLButton\") as Class;",
+        "         var button:red.game.witcher3.menus.common.URLButton = new symbol() as red.game.witcher3.menus.common.URLButton;",
+        "         if(!button)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            throw new Error(\"URLButton linkage unavailable\");",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         button.name = command;",
+        "         button.x = px;",
+        "         button.y = py;",
+        "         if(container)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            container.addChild(button);",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 166,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3Panel.addChild(button);",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         button.validateNow();",
+        "         button.removeEventListener(MouseEvent.CLICK,button.onClickOrTap);",
+        "         button.removeEventListener(GestureEventEx.GESTURE_TAP,button.onClickOrTap);",
+        "         button.label = label;",
+        "         button.tryResizeWidth(29);",
+        "         button.addEventListener(MouseEvent.CLICK,onW3SettingClick);",
+        "         button.addEventListener(GestureEventEx.GESTURE_TAP,onW3SettingClick);",
+        "         return button;",
+        {
+          "line": 81,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function drawW3Gear(button:red.game.witcher3.menus.common.URLButton) : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         var icon:Sprite = new Sprite();",
+        "         icon.mouseEnabled = false;",
+        "         icon.y = -14;",
+        "         var centerX:Number = 14.5;",
+        "         var centerY:Number = 12;",
+        "         icon.graphics.beginFill(13944225,1);",
+        "         var i:int = 0;",
+        "         while(i <= 32)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            var angle:Number = i * Math.PI / 16 - Math.PI / 2;",
+        "            var radius:Number = i % 4 == 1 || i % 4 == 2 ? 11 : 8;",
+        "            var px:Number = centerX + Math.cos(angle) * radius;",
+        "            var py:Number = centerY + Math.sin(angle) * radius;",
+        "            if(i == 0)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               icon.graphics.moveTo(px,py);",
+        {
+          "line": 81,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 166,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               icon.graphics.lineTo(px,py);",
+        {
+          "line": 81,
+          "indent": "            ",
+          "tail": ""
+        },
+        "            i++;",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         icon.graphics.endFill();",
+        "         icon.graphics.beginFill(1512979,1);",
+        "         icon.graphics.drawCircle(centerX,centerY,4);",
+        "         icon.graphics.endFill();",
+        "         button.addChild(icon);",
+        {
+          "line": 81,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function onW3SettingClick(event:Event) : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         if(event.currentTarget.name == \"settings_toggle\")",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            event.stopImmediatePropagation();",
+        "            w3Settings.visible = !w3Settings.visible;",
+        {
+          "line": 254,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         sendW3MouseCommand(event.currentTarget.name,event);",
+        {
+          "line": 81,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function addButton(label:String, px:Number, command:String) : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         var symbol:Class = getDefinitionByName(\"URLButton\") as Class;",
+        "         var button:red.game.witcher3.menus.common.URLButton = new symbol() as red.game.witcher3.menus.common.URLButton;",
+        "         if(!button)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            throw new Error(\"URLButton linkage unavailable\");",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         button.x = px;",
+        "         button.y = 27;",
+        "         w3Panel.addChild(button);",
+        "         button.validateNow();",
+        "         button.removeEventListener(MouseEvent.CLICK,button.onClickOrTap);",
+        "         button.removeEventListener(GestureEventEx.GESTURE_TAP,button.onClickOrTap);",
+        "         if(command == \"play\")",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3PlayButton = button;",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         else if(command == \"stop\")",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3StopButton = button;",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         button.label = label;",
+        "         button.tryResizeWidth(210);",
+        "         if(command == \"play\")",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            button.addEventListener(MouseEvent.CLICK,onW3PlayClick);",
+        "            button.addEventListener(GestureEventEx.GESTURE_TAP,onW3PlayClick);",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 166,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            button.addEventListener(MouseEvent.CLICK,onW3StopClick);",
+        "            button.addEventListener(GestureEventEx.GESTURE_TAP,onW3StopClick);",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function startW3TTSStateProbe() : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         status.text = w3T(\"Ожидание состояния плеера...\",\"Waiting for player...\");",
+        "         w3ProbeTimer = new Timer(500);",
+        "         w3ProbeTimer.addEventListener(TimerEvent.TIMER,pollW3TTSState);",
+        "         addEventListener(Event.REMOVED_FROM_STAGE,closeW3TTSState);",
+        "         w3ProbeTimer.start();",
+        {
+          "line": 81,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function pollW3TTSState(event:TimerEvent) : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         if(!w3ProbeClosed && stage && w3UiToken != \"\")",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            if(w3StateReceivedAt < 0 && getTimer() - w3LogOpenedAt > 8000 || w3StateReceivedAt >= 0 && getTimer() - w3StateReceivedAt > 3000)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               status.text = w3T(\"Нет свежих данных плеера\",\"Player unavailable\");",
+        "               w3PlayButton.label = w3T(\"Читать / пауза\",\"Read / pause\");",
+        "               w3Progress.graphics.clear();",
+        "               invalidateW3Seek();",
+        {
+          "line": 81,
+          "indent": "            ",
+          "tail": ""
+        },
+        "            dispatchEvent(new GameEvent(GameEvent.CALL,\"OnW3TTSPlayerPoll\",[w3UiToken]));",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function closeW3TTSState(event:Event) : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         w3ClearParagraph();",
+        "         w3ProbeClosed = true;",
+        "         invalidateW3Seek();",
+        "         w3Progress.removeEventListener(MouseEvent.CLICK,onW3SeekClick);",
+        "         w3ProbeTimer.stop();",
+        "         w3ProbeTimer.removeEventListener(TimerEvent.TIMER,pollW3TTSState);",
+        "         removeEventListener(Event.REMOVED_FROM_STAGE,closeW3TTSState);",
+        {
+          "line": 81,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function setW3GenerationActive(active:Boolean) : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         if(!w3GenerationLabel || w3GenerationLabel.visible == active)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 254,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         w3GenerationLabel.visible = active;",
+        "         removeEventListener(Event.ENTER_FRAME,onW3GenerationFrame);",
+        "         w3GenerationLabel.alpha = 0.85;",
+        "         if(active)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3GenerationPhase = getTimer();",
+        "            addEventListener(Event.ENTER_FRAME,onW3GenerationFrame);",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function onW3GenerationFrame(event:Event) : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         if(w3ProbeClosed || !stage)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            setW3GenerationActive(false);",
+        {
+          "line": 254,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         w3GenerationLabel.alpha = 0.85 + 0.11 * Math.sin((getTimer() - w3GenerationPhase) * 2 * Math.PI / 2040);",
+        {
+          "line": 81,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function invalidateW3Seek() : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         w3SeekEnabled = false;",
+        "         w3SeekBuffer = -1;",
+        "         w3SeekWidth = 0;",
+        "         if(w3Progress)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3Progress.mouseEnabled = false;",
+        "            w3Progress.buttonMode = false;",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(w3SeekHint)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3SeekHint.text = \"\";",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         setW3GenerationActive(false);",
+        {
+          "line": 81,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function onW3SeekClick(event:MouseEvent) : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         event.stopImmediatePropagation();",
+        "         var age:int = getTimer() - w3StateReceivedAt;",
+        "         if(!w3SeekEnabled || w3ProbeClosed || !stage || w3UiToken == \"\" || w3StateReceivedAt < 0 || age < 0 || age > 3000)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 254,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         var px:Number = w3Progress.mouseX;",
+        "         if(px < 0 || px > w3SeekWidth || w3SeekWidth <= 0 || w3SeekBuffer <= 0)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 254,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         var target:Number = Math.min(w3SeekBuffer - 1,Math.max(0,Math.round(px / w3SeekWidth * w3SeekBuffer)));",
+        "         var payload:String = w3UiToken + \"|\" + String(w3SeekGeneration) + \"|\" + String(w3SeekSpeed) + \"|\" + String(target);",
+        "         dispatchEvent(new GameEvent(GameEvent.CALL,\"OnW3TTSSeek\",[payload]));",
+        {
+          "line": 81,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function drawW3Seek(position:Number, duration:Number, buffered:Number) : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         w3SeekWidth = duration > 0 ? 638 * Math.max(0,Math.min(1,buffered / duration)) : (buffered > 0 ? 510.4 : 0);",
+        "         w3Progress.graphics.clear();",
+        "         w3Progress.graphics.beginFill(0,0.01);",
+        "         w3Progress.graphics.drawRect(0,-6,638,16);",
+        "         w3Progress.graphics.endFill();",
+        "         w3Progress.graphics.beginFill(3157030,1);",
+        "         w3Progress.graphics.drawRect(0,-1,638,6);",
+        "         w3Progress.graphics.endFill();",
+        "         if(w3SeekWidth > 0)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3Progress.graphics.beginFill(7693644,1);",
+        "            w3Progress.graphics.drawRect(0,-1,w3SeekWidth,6);",
+        "            w3Progress.graphics.endFill();",
+        "            if(position >= 0)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               w3Progress.graphics.beginFill(11244392,1);",
+        "               w3Progress.graphics.drawRect(0,-1,w3SeekWidth * Math.min(1,position / buffered),6);",
+        "               w3Progress.graphics.endFill();",
+        {
+          "line": 81,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(w3SeekWidth < 638)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3Progress.graphics.lineStyle(1,7693644,0.6);",
+        "            var px:Number = w3SeekWidth + 3;",
+        "            while(px < 638)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               w3Progress.graphics.moveTo(px,5);",
+        "               w3Progress.graphics.lineTo(Math.min(638,px + 6),-1);",
+        "               px += 10;",
+        {
+          "line": 81,
+          "indent": "            ",
+          "tail": ""
+        },
+        "            w3Progress.graphics.lineStyle();",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         w3Progress.mouseEnabled = w3SeekEnabled;",
+        "         w3Progress.buttonMode = w3SeekEnabled;",
+        {
+          "line": 81,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function resetW3PlayerView() : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         w3LogOpenedAt = getTimer();",
+        "         w3ClearParagraph();",
+        "         ++w3UiRevision;",
+        "         w3UiToken = String(uint(getTimer())) + \"-\" + w3UiRevision;",
+        "         w3StateSequence = -1;",
+        "         w3StateReceivedAt = -1;",
+        "         w3StateAck = \"\";",
+        "         invalidateW3Seek();",
+        "         if(status)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            status.text = w3T(\"Ожидание состояния плеера...\",\"Waiting for player...\");",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(w3PlayButton)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3PlayButton.label = w3T(\"Читать\",\"Read\");",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(w3StopButton)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3StopButton.label = w3T(\"Стоп\",\"Stop\");",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         w3PrimaryScan = w3StopScan = 0;",
+        "         if(w3PlayButton)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3PlayButton.alpha = 1;",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(w3Progress)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3Progress.graphics.clear();",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(w3SpeedLabel)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3SpeedLabel.text = w3T(\"Скорость: \",\"Speed: \") + \"—\";",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(w3VolumeLabel)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3VolumeLabel.text = w3T(\"Громкость: \",\"Volume: \") + \"—\";",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(w3VoiceLabel)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3VoiceLabel.text = w3T(\"Голос: \",\"Voice: \") + \"—\";",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(w3VoiceButton)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3VoiceButton.visible = false;",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function w3T(ru:String, en:String) : String",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         if(w3UiLocale == \"ru\")",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            return ru;",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         var translated:Object = W3_CAPTIONS[w3UiLocale];",
+        "         return translated && translated.hasOwnProperty(en) ? String(translated[en]) : en;",
+        {
+          "line": 81,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function w3Time(value:Number) : String",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         if(value < 0 || isNaN(value))",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            return \"--:--\";",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         var seconds:int = int(value / 1000);",
+        "         var remainder:int = seconds % 60;",
+        "         return String(int(seconds / 60)) + \":\" + (remainder < 10 ? \"0\" : \"\") + remainder;",
+        {
+          "line": 81,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      public function acceptW3TTSProbeState(payload:String) : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         if(w3ProbeClosed || !stage)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 254,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         var separator:int = payload.indexOf(\"~\");",
+        "         if(separator >= 0)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3SetUiLocale(payload.substring(0,separator));",
+        "            payload = payload.substr(separator + 1);",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         var logSeparator:int = payload.indexOf(\"~\");",
+        "         if(logSeparator >= 0)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            if(w3ShowGameLog(payload.substring(0,logSeparator)))",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 254,
+          "indent": "               ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "            ",
+          "tail": ""
+        },
+        "            payload = payload.substr(logSeparator + 1);",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         var fields:Array = payload.split(\"|\");",
+        "         if(!(fields.length == 13 && fields[0] == \"3\" || fields.length == 15 && fields[0] == \"4\" || fields.length == 17 && fields[0] == \"5\" || fields.length == 24 && fields[0] == \"6\") || fields[1] != w3UiToken)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 254,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         var localized:Boolean = fields[0] == \"4\" || fields[0] == \"5\" || fields[0] == \"6\";",
+        "         var voiceId:String = localized ? String(fields[14]) : \"\";",
+        "         if(localized && (!W3_VOICE_PACKS.hasOwnProperty(String(fields[13])) || !/^[A-Za-z0-9_]{1,32}$/.test(voiceId)))",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 254,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         var missingPack:Boolean = voiceId == \"missing_pack\";",
+        "         var sequence:Number = Number(fields[2]);",
+        "         if(isNaN(sequence) || sequence <= w3StateSequence)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 254,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         var state:String = fields[3];",
+        "         var action:String = fields[4];",
+        "         if(state != \"idle\" && state != \"preparing\" && state != \"playing\" && state != \"paused\" && state != \"finished\" && state != \"unknown\")",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 254,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(action != \"none\" && action != \"play\" && action != \"pause\" && action != \"resume\" && action != \"preparing\")",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 254,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         var position:Number = Number(fields[5]);",
+        "         var duration:Number = Number(fields[6]);",
+        "         var speed:Number = Number(fields[7]);",
+        "         var activeSpeed:Number = Number(fields[8]);",
+        "         var volume:Number = Number(fields[9]);",
+        "         var buffered:Number = Number(fields[10]);",
+        "         var generation:Number = Number(fields[11]);",
+        "         var seekFlag:Number = Number(fields[12]);",
+        "         if(isNaN(buffered) || buffered < -1 || buffered > 2147483647 || Math.floor(buffered) != buffered || isNaN(generation) || generation < 0 || generation > 2147483647 || Math.floor(generation) != generation || seekFlag != 0 && seekFlag != 1)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 254,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(duration >= 0 && buffered > duration)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 254,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(isNaN(position) || isNaN(duration) || isNaN(speed) || isNaN(activeSpeed) || isNaN(volume) || position < -1 || duration < -1)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 254,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(w3VoiceButton)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3VoiceButton.visible = localized && !missingPack;",
+        "            var voiceReady:Boolean = state == \"idle\" || state == \"paused\" && action == \"resume\" && seekFlag == 1 && duration > 0;",
+        "            w3VoiceButton.mouseEnabled = voiceReady;",
+        "            w3VoiceButton.alpha = voiceReady ? 1 : 0.4;",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(fields[0] == \"5\" || fields[0] == \"6\" && fields[15] != \"0\")",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            var primaryScan:Number = Number(fields[15]);",
+        "            var stopScan:Number = Number(fields[16]);",
+        "            if(isNaN(primaryScan) || isNaN(stopScan) || primaryScan < 1 || primaryScan > 127 || stopScan < 1 || stopScan > 127 || Math.floor(primaryScan) != primaryScan || Math.floor(stopScan) != stopScan)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 254,
+          "indent": "               ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "            ",
+          "tail": ""
+        },
+        "            w3PrimaryScan = primaryScan;",
+        "            w3StopScan = stopScan;",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 166,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3PrimaryScan = w3StopScan = 0;",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         w3StateSequence = sequence;",
+        "         w3ReadParagraph(fields,position,buffered,state,action);",
+        "         if(w3ProbeTimer)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3ProbeTimer.delay = w3Paragraph ? 120 : 500;",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(w3VoiceLabel)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3VoiceLabel.text = w3T(\"Голос: \",\"Voice: \") + (voiceId && !missingPack ? voiceId : \"—\");",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         w3StateReceivedAt = getTimer();",
+        "         w3SeekBuffer = buffered;",
+        "         w3SeekGeneration = generation;",
+        "         w3SeekSpeed = activeSpeed;",
+        "         w3SeekEnabled = seekFlag == 1 && duration > 0 && buffered >= duration && activeSpeed >= 70 && activeSpeed <= 170 && activeSpeed % 10 == 0 && (state == \"playing\" || state == \"paused\");",
+        "         var label:String = w3T(\"Остановлено\",\"Stopped\");",
+        "         if(state == \"preparing\")",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            label = w3T(\"Подготовка речи\",\"Preparing speech\");",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         else if(state == \"playing\")",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            label = w3T(\"Воспроизведение\",\"Playing\");",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         else if(state == \"paused\")",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            label = w3T(\"Пауза\",\"Pause\");",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         else if(state == \"finished\")",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            label = w3T(\"Завершено\",\"Finished\");",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         else if(state == \"unknown\")",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            label = w3T(\"Состояние неизвестно\",\"Unknown state\");",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         status.text = label + \"  \" + w3Time(position) + \" / \" + w3Time(duration);",
+        "         if(activeSpeed >= 70 && activeSpeed <= 170)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            status.text += \"  \" + String(activeSpeed / 100) + \"x\";",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(speed >= 70 && speed <= 170)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3SpeedLabel.text = w3T(\"Скорость: \",\"Speed: \") + String(speed / 100) + \"x\";",
+        "            if(state == \"playing\" || state == \"paused\")",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               if(speed != activeSpeed)",
+        {
+          "line": 1,
+          "indent": "               ",
+          "tail": ""
+        },
+        "                  status.text += \"  \" + w3T(\"след.: \",\"next: \") + String(speed / 100) + \"x\";",
+        {
+          "line": 81,
+          "indent": "               ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 166,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3SpeedLabel.text = w3T(\"Скорость: \",\"Speed: \") + \"—\";",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         w3VolumeLabel.text = volume >= 0 && volume <= 100 ? w3T(\"Громкость: \",\"Volume: \") + String(volume) + \"%\" : w3T(\"Громкость: \",\"Volume: \") + \"—\";",
+        "         w3PlayButton.label = w3KeyCaption(action == \"pause\" ? w3T(\"Пауза\",\"Pause\") : (action == \"resume\" ? w3T(\"Продолжить\",\"Resume\") : w3T(\"Читать\",\"Read\")),w3PrimaryScan);",
+        "         w3StopButton.label = w3KeyCaption(w3T(\"Стоп\",\"Stop\"),w3StopScan);",
+        "         w3PlayButton.alpha = action == \"preparing\" ? 0.65 : 1;",
+        "         w3StopButton.alpha = state == \"idle\" || state == \"finished\" ? 0.75 : 1;",
+        "         if(w3GenerationLabel)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3GenerationLabel.text = w3T(\"Озвучивается…\",\"Generating audio...\");",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         drawW3Seek(position,duration,buffered);",
+        "         setW3GenerationActive(duration < 0 && (state == \"preparing\" || state == \"playing\" || state == \"paused\") && action != \"play\" && action != \"none\");",
+        "         if(duration < 0 && buffered > 0)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3SeekHint.text = w3T(\"Готово: \",\"Ready: \") + w3Time(buffered) + w3T(\"; длительность неизвестна\",\"; duration unknown\");",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         else if(w3SeekEnabled)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3SeekHint.text = w3T(\"Нажмите на полосу для перемотки\",\"Click the timeline to seek\");",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         else if(action == \"play\" && (state == \"playing\" || state == \"paused\"))",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3SeekHint.text = w3T(\"Воспроизводится другая книга\",\"Another book is playing\");",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         else if(state == \"preparing\")",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3SeekHint.text = w3T(\"Ожидание готового аудио\",\"Waiting for audio\");",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 166,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3SeekHint.text = \"\";",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(missingPack)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3SeekHint.text = w3T(\"Установите пакет озвучки: \",\"Install the voice pack: \") + W3_VOICE_PACKS[String(fields[13])];",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         var ack:String = w3UiToken + \"|\" + state + \"|\" + action;",
+        "         if(ack != w3StateAck)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3StateAck = ack;",
+        "            dispatchEvent(new GameEvent(GameEvent.CALL,\"OnW3TTSPlayerDisplayed\",[payload]));",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function onW3PlayClick(event:Event) : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         sendW3MouseCommand(\"play\",event);",
+        {
+          "line": 81,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function onW3StopClick(event:Event) : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         sendW3MouseCommand(\"stop\",event);",
+        {
+          "line": 81,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function sendW3MouseCommand(command:String, event:Event) : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         event.stopImmediatePropagation();",
+        "         ++w3ClickCount;",
+        "         if(w3ProbeClosed || !stage)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            status.text += \" (closed)\";",
+        {
+          "line": 254,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         var now:int = getTimer();",
+        "         var elapsed:int = now - w3LastCommandAt;",
+        "         if(command == w3LastCommand && elapsed >= 0 && elapsed < 300)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 254,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         w3LastCommand = command;",
+        "         w3LastCommandAt = now;",
+        "         dispatchEvent(new GameEvent(GameEvent.CALL,\"OnW3TTSAudioCommand\",[command]));",
+        {
+          "line": 81,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function w3Shortcut(scan:int) : String",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         if(scan == 43)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            return String.fromCharCode(92);",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(scan == 27)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            return \"]\";",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(scan == 26)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            return \"[\";",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(scan >= 2 && scan <= 11)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            return \"1234567890\".charAt(scan - 2);",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(scan >= 16 && scan <= 25)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            return \"QWERTYUIOP\".charAt(scan - 16);",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(scan >= 30 && scan <= 38)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            return \"ASDFGHJKL\".charAt(scan - 30);",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(scan >= 44 && scan <= 50)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            return \"ZXCVBNM\".charAt(scan - 44);",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(scan >= 59 && scan <= 68)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            return \"F\" + (String(scan - 58));",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(scan == 57)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            return \"Space\";",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(scan == 28)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            return \"Enter\";",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(scan == 15)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            return \"Tab\";",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         return \"Scan \" + scan.toString(16).toUpperCase();",
+        {
+          "line": 81,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function w3KeyCaption(label:String, scan:int) : String",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         return scan > 0 ? label + \" (\" + w3Shortcut(scan) + \")\" : label;",
+        {
+          "line": 81,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function w3NormalizeLocale(locale:String) : String",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         var code:String = locale ? locale.toLowerCase().replace(/_/g,\"-\") : \"\";",
+        "         if(/^(cn|zh|zhcn|zhtw)(-|$)/.test(code))",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            return \"zh\";",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         code = code.split(\"-\")[0];",
+        "         return W3_VOICE_PACKS.hasOwnProperty(code) ? code : \"en\";",
+        {
+          "line": 81,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function w3SetUiLocale(locale:String) : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         var normalized:String = w3NormalizeLocale(locale);",
+        "         if(normalized == w3UiLocale)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 254,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         w3UiLocale = normalized;",
+        "         if(w3StateSequence < 0)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            if(w3PlayButton)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               w3PlayButton.label = w3T(\"Читать\",\"Read\");",
+        {
+          "line": 81,
+          "indent": "            ",
+          "tail": ""
+        },
+        "            if(w3StopButton)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               w3StopButton.label = w3T(\"Стоп\",\"Stop\");",
+        {
+          "line": 81,
+          "indent": "            ",
+          "tail": ""
+        },
+        "            if(status)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               status.text = w3T(\"Ожидание состояния плеера...\",\"Waiting for player...\");",
+        {
+          "line": 81,
+          "indent": "            ",
+          "tail": ""
+        },
+        "            if(w3SpeedLabel)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               w3SpeedLabel.text = w3T(\"Скорость: \",\"Speed: \") + \"—\";",
+        {
+          "line": 81,
+          "indent": "            ",
+          "tail": ""
+        },
+        "            if(w3VolumeLabel)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               w3VolumeLabel.text = w3T(\"Громкость: \",\"Volume: \") + \"—\";",
+        {
+          "line": 81,
+          "indent": "            ",
+          "tail": ""
+        },
+        "            if(w3VoiceLabel)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               w3VoiceLabel.text = w3T(\"Голос: \",\"Voice: \") + \"—\";",
+        {
+          "line": 81,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function w3ClearParagraph() : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         if(!w3Paragraph && !w3ParagraphShape)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 254,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         removeEventListener(Event.ENTER_FRAME,w3RefreshParagraph);",
+        "         if(w3ParagraphShape && w3ParagraphShape.parent)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3ParagraphShape.parent.removeChild(w3ParagraphShape);",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         w3ParagraphShape = null;",
+        "         w3ParagraphField = null;",
+        "         w3ParagraphText = null;",
+        "         w3ParagraphOffsets = null;",
+        "         w3Paragraph = null;",
+        "         w3ParagraphDrawKey = null;",
+        {
+          "line": 81,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function w3ReadParagraph(fields:Array, position:Number, buffered:Number, state:String, action:String) : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         if(fields[0] != \"6\" || state != \"playing\" && state != \"paused\" || action != \"pause\" && action != \"resume\" || position < 0 || buffered <= position)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3ClearParagraph();",
+        {
+          "line": 254,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         var values:Array = [];",
+        "         var index:int = 17;",
+        "         while(index < 24)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            if(!/^(?:0|[1-9][0-9]{0,9}|-1)$/.test(String(fields[index])))",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               w3ClearParagraph();",
+        {
+          "line": 254,
+          "indent": "               ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "            ",
+          "tail": ""
+        },
+        "            values.push(Number(fields[index]));",
+        "            index++;",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(values[0] < 0 || values[0] > 4294967295 || values[1] < 0 || values[2] <= values[1] || values[2] > 800000 || values[6] != buffered || (values[3] != -1 || values[4] != -1 || values[5] != -1) && (values[3] < values[2] || values[4] <= values[3] || values[4] > 800000 || values[5] <= position || values[5] >= buffered))",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3ClearParagraph();",
+        {
+          "line": 254,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(!w3Paragraph)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            addEventListener(Event.ENTER_FRAME,w3RefreshParagraph,false,0,true);",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         w3Paragraph = values;",
+        "         w3ParagraphPosition = position;",
+        "         w3ParagraphObserved = getTimer();",
+        "         w3ParagraphPlaying = state == \"playing\";",
+        "         w3RefreshParagraph();",
+        {
+          "line": 81,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function w3ParagraphWhitespace(code:int) : Boolean",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         return code >= 9 && code <= 13 || code >= 28 && code <= 32 || code == 133 || code == 160 || code == 5760 || code >= 8192 && code <= 8202 || code == 8232 || code == 8233 || code == 8239 || code == 8287 || code == 12288;",
+        {
+          "line": 81,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function w3MapParagraphText(raw:String) : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         w3ParagraphText = raw;",
+        "         w3ParagraphOffsets = [];",
+        "         w3ParagraphFingerprint = 0;",
+        "         if(raw.length > 800000)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 254,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         var index:int = 0;",
+        "         while(index < raw.length)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            var code:int = raw.charCodeAt(index);",
+        "            if(!w3ParagraphWhitespace(code))",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               w3ParagraphOffsets.push(index);",
+        "               w3ParagraphFingerprint = w3ParagraphFingerprint * 31 + code;",
+        {
+          "line": 81,
+          "indent": "            ",
+          "tail": ""
+        },
+        "            index++;",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function w3RefreshParagraph(event:Event = null) : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         if(!w3Paragraph || !stage)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 254,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         var now:int = getTimer();",
+        "         if(event && now - w3ParagraphCheckedAt < 40)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 254,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         w3ParagraphCheckedAt = now;",
+        "         var age:int = now - w3ParagraphObserved;",
+        "         var field:TextField = w3ParagraphTarget();",
+        "         if(!field || field.stage != stage || !field.visible || age > 1500)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            if(w3ParagraphShape)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               w3ParagraphShape.visible = false;",
+        {
+          "line": 81,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 254,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(field != w3ParagraphField || field.text != w3ParagraphText)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3ParagraphField = field;",
+        "            w3MapParagraphText(field.text);",
+        "            w3ParagraphDrawKey = null;",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         var position:Number = w3ParagraphPosition + (w3ParagraphPlaying ? Math.min(age,620) : 0);",
+        "         if(w3ParagraphFingerprint != w3Paragraph[0] || position >= w3Paragraph[6])",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            if(w3ParagraphShape)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               w3ParagraphShape.visible = false;",
+        {
+          "line": 81,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 254,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         var next:Boolean = w3Paragraph[5] >= 0 && position >= w3Paragraph[5];",
+        "         var start:int = int(w3Paragraph[next ? 3 : 1]);",
+        "         var end:int = int(w3Paragraph[next ? 4 : 2]);",
+        "         if(end > w3ParagraphOffsets.length)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            if(w3ParagraphShape)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               w3ParagraphShape.visible = false;",
+        {
+          "line": 81,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 254,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(!w3ParagraphShape)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3ParagraphShape = new Shape();",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         var holder:DisplayObjectContainer = field.parent;",
+        "         if(w3ParagraphShape.parent != holder)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            holder.addChildAt(w3ParagraphShape,holder.getChildIndex(field));",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         w3ParagraphShape.visible = true;",
+        "         w3ParagraphShape.alpha = field.alpha;",
+        "         w3ParagraphShape.transform.matrix = field.transform.matrix;",
+        "         var drawKey:String = start + \":\" + end + \":\" + field.scrollV + \":\" + field.bottomScrollV + \":\" + field.width + \":\" + field.height + \":\" + field.numLines;",
+        "         if(drawKey == w3ParagraphDrawKey)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 254,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         w3ParagraphDrawKey = drawKey;",
+        "         w3ParagraphShape.graphics.clear();",
+        "         var firstChar:int = int(w3ParagraphOffsets[start]);",
+        "         var lastChar:int = int(w3ParagraphOffsets[end - 1]);",
+        "         var first:int = field.getLineIndexOfChar(firstChar);",
+        "         var last:int = field.getLineIndexOfChar(lastChar);",
+        "         if(first < 0 || last < first)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 254,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         var viewport:Rectangle = field.getRect(field);",
+        "         var y:Number = 2;",
+        "         w3ParagraphShape.graphics.beginFill(9797978,0.28);",
+        "         var line:int = field.scrollV - 1;",
+        "         while(line < field.bottomScrollV && line <= last)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            var metrics:TextLineMetrics = field.getLineMetrics(line);",
+        "            if(line >= first && y < field.height - 2)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               var offset:int = field.getLineOffset(line);",
+        "               var from:int = Math.max(firstChar,offset);",
+        "               var to:int = Math.min(lastChar,offset + field.getLineLength(line) - 1);",
+        "               while(from <= to && w3ParagraphWhitespace(w3ParagraphText.charCodeAt(from)))",
+        {
+          "line": 1,
+          "indent": "               ",
+          "tail": ""
+        },
+        "                  from++;",
+        {
+          "line": 81,
+          "indent": "               ",
+          "tail": ""
+        },
+        "               while(to >= from && w3ParagraphWhitespace(w3ParagraphText.charCodeAt(to)))",
+        {
+          "line": 1,
+          "indent": "               ",
+          "tail": ""
+        },
+        "                  to--;",
+        {
+          "line": 81,
+          "indent": "               ",
+          "tail": ""
+        },
+        "               if(from <= to)",
+        {
+          "line": 1,
+          "indent": "               ",
+          "tail": ""
+        },
+        "                  var firstGlyph:Rectangle = field.getCharBoundaries(from);",
+        "                  var lastGlyph:Rectangle = field.getCharBoundaries(to);",
+        "                  if(firstGlyph && lastGlyph)",
+        {
+          "line": 1,
+          "indent": "                  ",
+          "tail": ""
+        },
+        "                     var left:Number = Math.max(0,firstGlyph.x - 2);",
+        "                     var right:Number = Math.min(viewport.width,lastGlyph.right + 2);",
+        "                     if(right > left)",
+        {
+          "line": 1,
+          "indent": "                     ",
+          "tail": ""
+        },
+        "                        w3ParagraphShape.graphics.drawRect(viewport.x + left,y,right - left,Math.min(metrics.height,field.height - 2 - y));",
+        {
+          "line": 81,
+          "indent": "                     ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "                  ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "               ",
+          "tail": ""
+        },
+        {
+          "line": 81,
+          "indent": "            ",
+          "tail": ""
+        },
+        "            y += metrics.height;",
+        "            line++;",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         w3ParagraphShape.graphics.endFill();",
+        {
+          "line": 81,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function w3ParagraphTarget() : TextField",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         return txtMessage ? txtMessage.textField : null;",
+        {
+          "line": 81,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function w3ShowGameLog(code:String) : Boolean",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         var labels:Object = W3_LOG_LABELS[w3UiLocale] || W3_LOG_LABELS.en;",
+        "         if(!labels.hasOwnProperty(code))",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            return false;",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(code != \"waiting\" || getTimer() - w3LogOpenedAt > 8000)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            status.text = String(labels[code]);",
+        "            invalidateW3Seek();",
+        "            w3Progress.graphics.clear();",
+        "            w3ClearParagraph();",
+        {
+          "line": 81,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         return true;",
+        {
+          "line": 81,
+          "indent": "      ",
+          "tail": ""
+        }
+      ]
+    }
+  ],
+  "screen": "inventory-tts",
+  "compile_order": 1,
+  "release_metadata_sha256": "3f969211281d664bccb85e789dd12f056d6df403f0b96445b701193f98db7610"
+}

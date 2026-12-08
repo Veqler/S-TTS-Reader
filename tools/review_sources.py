@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -15,7 +16,16 @@ from redswf_container import inspect as inspect_redswf
 
 
 ROOT = Path(__file__).resolve().parents[1]
-RELEASE = json.loads((ROOT / "release-source.json").read_text(encoding="utf-8"))
+edition = os.environ.get("STTS_SOURCE_EDITION")
+if edition not in (None, "IT-PL"):
+    raise ValueError(f"Unknown source edition: {edition}")
+record_root = ROOT / "editions" / edition if edition else ROOT
+RELEASE = json.loads((record_root / "release-source.json").read_text(encoding="utf-8"))
+
+
+def exact_source(member):
+    override = RELEASE.get("source_overrides", {}).get(member)
+    return ROOT / override if override else ROOT / "payload" / member
 
 
 def sha(data):
@@ -100,7 +110,7 @@ def verify(release_path):
         require_sha(edition_config(record).read_bytes(), record["config_sha256"], "source edition config")
         for member, digest in RELEASE["exact_sources"].items():
             require_sha(release.read(member), digest, member)
-            require_sha((ROOT / "payload" / member).read_bytes(), digest, f"source {member}")
+            require_sha(exact_source(member).read_bytes(), digest, f"source {member}")
         for patch in patches():
             if "release_member" in patch:
                 member = patch["release_member"]
@@ -159,7 +169,10 @@ def materialize(args):
             require_sha(result, patch["result_sha256"], patch["output"])
             results.append((patch["output"], result))
     args.output.mkdir()
-    shutil.copytree(ROOT / "payload", args.output / "payload")
+    for member in RELEASE["exact_sources"]:
+        target = args.output / "payload" / member
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(exact_source(member), target)
     config = edition_config(record).read_bytes()
     require_sha(config, record["config_sha256"], "source edition config")
     (args.output / "payload/reader/config.json").write_bytes(config)

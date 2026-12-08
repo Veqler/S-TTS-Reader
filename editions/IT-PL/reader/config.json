@@ -1,0 +1,57 @@
+{
+  "engine": "silero",
+  "language": "auto",
+  "speed": 1,
+  "models": {
+    "it": {
+      "model_path": "models/it/paola/model.onnx",
+      "model_sha256": "1b1df4a4ebcf0dfe3bfefc9d66e259a251d524c011ed7783519c5910ec2f6dfc",
+      "noise_scale": 0.5,
+      "noise_scale_w": 0.333,
+      "length_scale": 1.0,
+      "backend": "piper",
+      "voice": "paola",
+      "voices": [
+        "paola",
+        "riccardo"
+      ],
+      "voice_models": {
+        "paola": {
+          "model_path": "models/it/paola/model.onnx",
+          "model_sha256": "1b1df4a4ebcf0dfe3bfefc9d66e259a251d524c011ed7783519c5910ec2f6dfc",
+          "noise_scale": 0.5,
+          "noise_scale_w": 0.333,
+          "length_scale": 1.0
+        },
+        "riccardo": {
+          "model_path": "models/it/riccardo/model.onnx",
+          "model_sha256": "9257d8a673115e996f29b6183a8f672008f2b8c537894a675addf347aa7e45b6",
+          "noise_scale": 0.667,
+          "noise_scale_w": 0.8,
+          "length_scale": 1
+        }
+      }
+    },
+    "pl": {
+      "model_path": "models/pl/gosia/model.onnx",
+      "model_sha256": "7c7cf9f065dec526fe68d73c7aa8ab08d156efe6f3a15ec93fd12615b0796a89",
+      "backend": "piper",
+      "voice": "gosia",
+      "voices": [
+        "gosia",
+        "darkman"
+      ],
+      "voice_models": {
+        "gosia": {
+          "model_path": "models/pl/gosia/model.onnx",
+          "model_sha256": "7c7cf9f065dec526fe68d73c7aa8ab08d156efe6f3a15ec93fd12615b0796a89"
+        },
+        "darkman": {
+          "model_path": "models/pl/darkman/model.onnx",
+          "model_sha256": "8f444c41e5eeadcdfe8ad539475f0252f20151d37312ad036259fcd172f2ee30"
+        }
+      }
+    }
+  },
+  "ui_language_protocol": 4
+}

@@ -1,0 +1,51 @@
+{
+  "resource": "gameplay/gui_new/swf/inventory/panel_inventory.redswf",
+  "release_bundle": "mods/modW3TTSSearchInventory/content/blob0.bundle",
+  "base_export": "baseline-ui/inventory/scripts/red/game/witcher3/managers/ContextInfoManager.as",
+  "output": "ui-source/inventory/ContextInfoManager.as",
+  "class": "red.game.witcher3.managers.ContextInfoManager",
+  "screen": "inventory",
+  "compile_order": 0,
+  "release_bundle_sha256": "71ea164255a8b829cc5f06c617cf997764b48e352b581a817a44f6f1fa8a004b",
+  "release_swf_sha256": "15e870529865fc2fe8a74782b7fedaecaa6db5bd405e3bd6ba58f10dc62029f9",
+  "release_metadata_sha256": "135daf961bc01e885bd90b73e1042f723268f1e267505f2624a1979af0b48bac",
+  "baseline_lines_sha256": "6529addc203eed8b4f539e59e7c2e4fef2c256120a5ac2886bc3757410ce194c",
+  "result_sha256": "0bbfff8e11e7550ab1a4b392bce76daa378dc7606ce6ce83dfc4aa55fda144c5",
+  "encoding": "utf-8",
+  "newline": "CRLF",
+  "trailing_newline": true,
+  "edits": [
+    {
+      "start": 2,
+      "end": 2,
+      "lines": [
+        "   import flash.text.TextField;"
+      ]
+    },
+    {
+      "start": 768,
+      "end": 769,
+      "lines": [
+        "   ",
+        "      public function w3SearchDescriptionField():TextField",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         var item:TooltipInventory = _tooltip as TooltipInventory;",
+        "         return item && item.visible && !isHidden() ? item.tfDescription : null;",
+        {
+          "line": 116,
+          "indent": "      ",
+          "tail": ""
+        },
+        {
+          "line": 116,
+          "indent": "",
+          "tail": ""
+        }
+      ]
+    }
+  ]
+}

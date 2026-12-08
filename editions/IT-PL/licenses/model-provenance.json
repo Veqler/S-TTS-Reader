@@ -1,0 +1,38 @@
+{
+  "it": {
+    "paola": {
+      "model_path": "models/it/paola/model.onnx",
+      "model_sha256": "1b1df4a4ebcf0dfe3bfefc9d66e259a251d524c011ed7783519c5910ec2f6dfc",
+      "source": "https://huggingface.co/rhasspy/piper-voices/resolve/6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3/it/it_IT/paola/medium/it_IT-paola-medium.onnx",
+      "original_sha256": "f9b8658aa8c01f8280aa88488f6e7643a639b6225a81514c40440a01f6364a20",
+      "configuration_sha256": "41c062de55b3410bcc01e456ba6d037d56669ecbb68849ab8b330e30fc475c6e",
+      "model_card_sha256": "5213acedfdf04bacd511b8635697741a753aac40b769e64d9c52a58b56f78950"
+    },
+    "riccardo": {
+      "model_path": "models/it/riccardo/model.onnx",
+      "model_sha256": "9257d8a673115e996f29b6183a8f672008f2b8c537894a675addf347aa7e45b6",
+      "source": "https://huggingface.co/rhasspy/piper-voices/resolve/6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3/it/it_IT/riccardo/x_low/it_IT-riccardo-x_low.onnx",
+      "original_sha256": "1368de15f123275a7ef951c9e5e30be0f58a032daa14a0da44037443c1d1d21b",
+      "configuration_sha256": "146ab9c634afe524e9fb7530f2510df7a42fb1db56b52658ca1fb3d98001a62a",
+      "model_card_sha256": "7ce3b2fc4f454c84936887971574e436cc2154049b427a530f70bee050b2fdc6"
+    }
+  },
+  "pl": {
+    "gosia": {
+      "model_path": "models/pl/gosia/model.onnx",
+      "model_sha256": "7c7cf9f065dec526fe68d73c7aa8ab08d156efe6f3a15ec93fd12615b0796a89",
+      "source": "https://huggingface.co/rhasspy/piper-voices/resolve/0ca208afc2a2ee102b1e961e72e0a7e4907be3d0/pl/pl_PL/gosia/medium/pl_PL-gosia-medium.onnx",
+      "original_sha256": "d322ded1f1daffeab41bbacd43d6f62ac83a4a5d4d63a297aa39f345f506b358",
+      "configuration_sha256": "f0cc2f4f53d60274a79bf6ec9d8d17c02e188ae3c7cc170f6d308a97526c351b",
+      "model_card_sha256": "238bae411adb04592aedec7f297270323b6f6f4a41542232cfc1c25fb61f75a9"
+    },
+    "darkman": {
+      "model_path": "models/pl/darkman/model.onnx",
+      "model_sha256": "8f444c41e5eeadcdfe8ad539475f0252f20151d37312ad036259fcd172f2ee30",
+      "source": "https://huggingface.co/rhasspy/piper-voices/resolve/0ca208afc2a2ee102b1e961e72e0a7e4907be3d0/pl/pl_PL/darkman/medium/pl_PL-darkman-medium.onnx",
+      "original_sha256": "cf757ee307e3a7c23d5d8f69934deab51683d01c1c6be376d3e13146020f1530",
+      "configuration_sha256": "1208a7d257daba8d0a421e9f55ec8210db009d785cd4f7e0b0c9936b3168f1a0",
+      "model_card_sha256": "a2c89d3059a830d47fb0159973088c02ae3a4c7e56235a3abe63b9507340bdab"
+    }
+  }
+}

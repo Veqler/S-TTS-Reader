@@ -1,0 +1,1595 @@
+{
+  "base_export": "baseline-ui/alchemy/scripts/red/game/witcher3/menus/common/DropdownListModuleBase.as",
+  "class": "red.game.witcher3.menus.common.DropdownListModuleBase",
+  "resource": "gameplay/gui_new/swf/alchemy/panel_alchemy.redswf",
+  "output": "ui-source/alchemy/DropdownListModuleBase.as",
+  "release_bundle": "mods/modW3TTSSearchAlchemy/content/blob0.bundle",
+  "release_bundle_sha256": "33ea44f7d528e157e0e8d4232e237e57f838768432c4f3bf1e676d20abe6564c",
+  "release_swf_sha256": "f74edf68b665b3cb7d158f55aa87fd6259bbffe2c3ecf5675b38ef5117a2c121",
+  "baseline_lines_sha256": "1322665d46f37573c34de4830cd50bfea27ca818f5dd27ad0e963894180ad199",
+  "result_sha256": "a54afdb7be038561cd7300b38bafe066176ffab4704f231540bf98aa6e497924",
+  "encoding": "utf-8",
+  "newline": "CRLF",
+  "trailing_newline": true,
+  "edits": [
+    {
+      "start": 2,
+      "end": 2,
+      "lines": [
+        "   import flash.display.DisplayObject;",
+        "   import flash.display.Loader;"
+      ]
+    },
+    {
+      "start": 3,
+      "end": 3,
+      "lines": [
+        "   import flash.display.Sprite;"
+      ]
+    },
+    {
+      "start": 4,
+      "end": 4,
+      "lines": [
+        "   import flash.events.FocusEvent;"
+      ]
+    },
+    {
+      "start": 5,
+      "end": 5,
+      "lines": [
+        "   import flash.geom.Rectangle;"
+      ]
+    },
+    {
+      "start": 6,
+      "end": 6,
+      "lines": [
+        "   import flash.text.TextFieldType;",
+        "   import flash.text.TextFormat;",
+        "   import flash.ui.Keyboard;",
+        "   import flash.utils.ByteArray;",
+        "   import flash.utils.Dictionary;"
+      ]
+    },
+    {
+      "start": 7,
+      "end": 7,
+      "lines": [
+        "   import flash.utils.getTimer;"
+      ]
+    },
+    {
+      "start": 15,
+      "end": 15,
+      "lines": [
+        "   import red.game.witcher3.menus.alchemy.AlchemyMenu;",
+        "   import scaleform.clik.constants.InputValue;"
+      ]
+    },
+    {
+      "start": 21,
+      "end": 21,
+      "lines": [
+        "   import scaleform.clik.managers.InputDelegate;",
+        "   import scaleform.clik.ui.InputDetails;"
+      ]
+    },
+    {
+      "start": 67,
+      "end": 67,
+      "lines": [
+        "      private var w3Search:TextField;",
+        "      ",
+        "      private var w3SearchRaw:Array;",
+        "      ",
+        "      private var w3SearchEnabled:Boolean = false;",
+        "      ",
+        "      private var w3SearchCaret:TextField;",
+        "      ",
+        "      private var w3SearchDisplay:TextField;",
+        "      ",
+        "      private var w3SearchIcon:Sprite;",
+        "      ",
+        "      private var w3SearchClear:Sprite;",
+        "      ",
+        "      private var w3SearchSource:Array;",
+        "      ",
+        "      private var w3SearchRefresh:Boolean = false;",
+        "      ",
+        "      private var w3SearchLocale:String = \"ru\";",
+        "      ",
+        "      private var w3SearchSawKey:Boolean = false;",
+        "      ",
+        "      private var w3DescriptionEnabled:Boolean = false;",
+        "      ",
+        "      private var w3DescriptionToggle:Sprite;",
+        "      ",
+        "      private var w3DescriptionLabel:TextField;",
+        "      ",
+        "      private var w3DescriptionCache:Dictionary = new Dictionary(true);",
+        "      ",
+        "      private var w3DescriptionNormalizer:TextField;",
+        "      ",
+        "      private var w3HighlightQuery:String = \"\";",
+        "      ",
+        "      private var w3HighlightField:TextField;",
+        "      ",
+        "      private var w3OriginalColors:Array = [];",
+        "      ",
+        "      private var w3AppliedHTML:String;",
+        "      ",
+        "      private var w3HighlightCheckedAt:int;",
+        "      "
+      ]
+    },
+    {
+      "start": 95,
+      "end": 95,
+      "lines": [
+        {
+          "line": 71,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      public function setW3SearchLocale(locale:String) : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         var baseLocale:String = locale ? locale.toLowerCase().replace(/_/g,\"-\").split(\"-\")[0] : \"en\";",
+        "         w3SearchLocale = baseLocale == \"ru\" || baseLocale == \"pl\" || baseLocale == \"it\" ? baseLocale : \"en\";",
+        "         drawW3DescriptionToggle();",
+        {
+          "line": 71,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function buildW3Search() : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         if(w3Search || !parent || _dataBindingKey != \"alchemy.list\" || !w3SearchEnabled)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 191,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         w3Search = new TextField();",
+        "         w3Search.type = TextFieldType.INPUT;",
+        "         w3Search.defaultTextFormat = new TextFormat(\"$NormalFont\",18,1118223);",
+        "         w3Search.textColor = 1118223;",
+        "         w3Search.background = true;",
+        "         w3Search.backgroundColor = 1118223;",
+        "         w3Search.border = true;",
+        "         w3Search.borderColor = 10847824;",
+        "         w3Search.width = 187;",
+        "         w3Search.height = 34;",
+        "         w3Search.selectable = true;",
+        "         var bounds:Rectangle = this.getBounds(parent);",
+        "         w3Search.x = bounds.left + 82;",
+        "         w3Search.y = TextField(parent[\"txtActiveFiltersTitle\"]).y - 42;",
+        "         parent.addChild(w3Search);",
+        "         w3SearchIcon = new Sprite();",
+        "         var iconBytes:ByteArray = new ByteArray();",
+        {
+          "before": "         var iconHex:String = \"",
+          "after": "\";",
+          "png_sha256": "2c08ee1fa51511bcbb14e7f103442545e912c454a412795586e81b400b378d52"
+        },
+        "         var iconIndex:int = 0;",
+        "         while(iconIndex < iconHex.length)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            iconBytes.writeByte(parseInt(iconHex.substr(iconIndex,2),16));",
+        "            iconIndex += 2;",
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         iconBytes.position = 0;",
+        "         var iconLoader:Loader = new Loader();",
+        "         iconLoader.mouseEnabled = false;",
+        "         iconLoader.scaleX = iconLoader.scaleY = 0.84;",
+        "         w3SearchIcon.addChild(iconLoader);",
+        "         iconLoader.loadBytes(iconBytes);",
+        "         w3SearchIcon.x = w3Search.x - 34;",
+        "         w3SearchIcon.y = w3Search.y + 2;",
+        "         w3SearchIcon.mouseEnabled = false;",
+        "         w3SearchIcon.mouseChildren = false;",
+        "         parent.addChild(w3SearchIcon);",
+        "         w3SearchClear = new Sprite();",
+        "         w3SearchClear.graphics.beginFill(1118223,0.01);",
+        "         w3SearchClear.graphics.drawRect(0,0,28,30);",
+        "         w3SearchClear.graphics.endFill();",
+        "         w3SearchClear.graphics.lineStyle(1.5,12297587);",
+        "         w3SearchClear.graphics.moveTo(9,10);",
+        "         w3SearchClear.graphics.lineTo(19,20);",
+        "         w3SearchClear.graphics.moveTo(19,10);",
+        "         w3SearchClear.graphics.lineTo(9,20);",
+        "         w3SearchClear.x = w3Search.x + w3Search.width - 33;",
+        "         w3SearchClear.y = w3Search.y + 2;",
+        "         w3SearchClear.buttonMode = true;",
+        "         w3SearchClear.visible = false;",
+        "         w3SearchClear.addEventListener(MouseEvent.CLICK,onW3SearchClear);",
+        "         parent.addChild(w3SearchClear);",
+        "         w3SearchDisplay = new TextField();",
+        "         w3SearchDisplay.defaultTextFormat = new TextFormat(\"$NormalFont\",18,13812378);",
+        "         w3SearchDisplay.x = w3Search.x + 6;",
+        "         w3SearchDisplay.y = w3Search.y + 4;",
+        "         w3SearchDisplay.width = w3Search.width - 42;",
+        "         w3SearchDisplay.height = 26;",
+        "         w3SearchDisplay.mouseEnabled = false;",
+        "         w3SearchDisplay.selectable = false;",
+        "         parent.addChild(w3SearchDisplay);",
+        "         w3SearchCaret = new TextField();",
+        "         w3SearchCaret.defaultTextFormat = new TextFormat(\"$NormalFont\",18,13812378);",
+        "         w3SearchCaret.width = 15;",
+        "         w3SearchCaret.height = 30;",
+        "         w3SearchCaret.mouseEnabled = false;",
+        "         w3SearchCaret.text = \"|\";",
+        "         w3SearchCaret.visible = false;",
+        "         parent.addChild(w3SearchCaret);",
+        "         w3Search.addEventListener(FocusEvent.FOCUS_IN,onW3SearchFocus);",
+        "         w3Search.addEventListener(FocusEvent.FOCUS_OUT,onW3SearchBlur);",
+        "         addEventListener(Event.REMOVED_FROM_STAGE,onW3SearchRemoved);",
+        "         InputDelegate.getInstance().addEventListener(InputEvent.INPUT,onW3SearchInput,false,int.MAX_VALUE,true);",
+        "         buildW3DescriptionToggle();",
+        {
+          "line": 71,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function filterW3Search(items:Array) : Array",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         if(items && items.length && items[0].w3SearchLocale)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            setW3SearchLocale(String(items[0].w3SearchLocale));",
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(!w3SearchRefresh)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3SearchSource = items ? items.concat() : [];",
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         var query:String = w3Search ? w3Search.text.toLocaleLowerCase() : \"\";",
+        "         var result:Array = [];",
+        "         if(!items)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            return result;",
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         for each(var item:Object in items)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            var titleMatch:Boolean = String(item.label).toLocaleLowerCase().indexOf(query) >= 0;",
+        "            var groupMatch:Boolean = String(item.dropDownLabel).toLocaleLowerCase().indexOf(query) >= 0;",
+        "            if(!query)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               result.push(item);",
+        {
+          "line": 71,
+          "indent": "            ",
+          "tail": ""
+        },
+        "            else if(titleMatch || groupMatch || w3DescriptionEnabled && w3DescriptionMatch(item,query))",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               var shown:Object = {};",
+        "               for(var field:String in item)",
+        {
+          "line": 1,
+          "indent": "               ",
+          "tail": ""
+        },
+        "                  shown[field] = item[field];",
+        {
+          "line": 71,
+          "indent": "               ",
+          "tail": ""
+        },
+        "               shown.dropDownOpened = true;",
+        "               result.push(shown);",
+        {
+          "line": 71,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         return result;",
+        {
+          "line": 71,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function onW3SearchChange() : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         w3UpdateHighlightSearch();",
+        "         if(!w3SearchRaw)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 191,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         w3SearchRefresh = true;",
+        "         try",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            this.handleListData(w3SearchRaw.concat(),-1);",
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         finally",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3SearchRefresh = false;",
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 71,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function updateW3SearchCaret() : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         w3SearchDisplay.text = w3Search.text;",
+        "         var cursor:Number = 1;",
+        "         if(w3SearchDisplay.length)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            var lastGlyph:Rectangle = w3SearchDisplay.getCharBoundaries(w3SearchDisplay.length - 1);",
+        "            cursor = lastGlyph ? Math.max(1,lastGlyph.right - 2) : Math.max(1,w3SearchDisplay.textWidth - 6);",
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         w3SearchCaret.x = w3SearchDisplay.x + Math.min(w3SearchDisplay.width - 12,cursor);",
+        "         w3SearchClear.visible = w3Search.text.length > 0;",
+        "         w3SearchCaret.y = w3Search.y + 1;",
+        {
+          "line": 71,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function onW3SearchClear(event:MouseEvent) : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         w3Search.text = \"\";",
+        "         onW3SearchChange();",
+        "         updateW3SearchCaret();",
+        "         if(stage)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            stage.focus = w3Search;",
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 71,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function onW3SearchInput(event:InputEvent) : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         if(!stage || stage.focus != w3Search || event.handled)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 191,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         var details:InputDetails = event.details;",
+        "         if(!details || details.type != \"key\")",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 191,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(!w3SearchSawKey)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3SearchSawKey = true;",
+        "            dispatchEvent(new GameEvent(GameEvent.CALL,\"OnW3TTSAudioCommand\",[\"search_key\"]));",
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         event.handled = true;",
+        "         event.stopImmediatePropagation();",
+        "         if(details.value != InputValue.KEY_DOWN && details.value != InputValue.KEY_HOLD)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 191,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         var code:int = details.code;",
+        "         var value:String = w3Search.text;",
+        "         if(code == Keyboard.ESCAPE)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            if(value.length)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               w3Search.text = \"\";",
+        {
+          "line": 71,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 104,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               stage.focus = null;",
+        {
+          "line": 71,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         else if(code == Keyboard.ENTER)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            stage.focus = null;",
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         else if(code == Keyboard.BACKSPACE)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3Search.text = value.substr(0,value.length - 1);",
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         else if(code == Keyboard.DELETE)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3Search.text = \"\";",
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 104,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            var letter:String = w3SearchCharacter(code,details.shiftKey,details.altKey);",
+        "            if(letter)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               w3Search.text = value + letter;",
+        {
+          "line": 71,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(value != w3Search.text)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            onW3SearchChange();",
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         updateW3SearchCaret();",
+        {
+          "line": 71,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function w3SearchCharacter(code:int, shift:Boolean, alt:Boolean) : String",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         if(w3SearchLocale == \"it\" && !alt)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            switch(code)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               case 186: return shift ? \"é\" : \"è\";",
+        "               case 191: return shift ? \"\" : \"ù\";",
+        "               case 192: return shift ? \"ç\" : \"ò\";",
+        "               case 219: return shift ? \"\" : \"'\";",
+        "               case 221: return shift ? \"\" : \"ì\";",
+        "               case 222: return shift ? \"\" : \"à\";",
+        {
+          "line": 71,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "",
+        "         if(w3SearchLocale == \"pl\" && alt)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            var polishKeys:String = \"ACELNOSXZ\";",
+        "            var polishLetters:String = \"ąćęłńóśźż\";",
+        "            var polishIndex:int = polishKeys.indexOf(String.fromCharCode(code));",
+        "            if(polishIndex < 0)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               return \"\";",
+        {
+          "line": 71,
+          "indent": "            ",
+          "tail": ""
+        },
+        "            var polishLetter:String = polishLetters.charAt(polishIndex);",
+        "            return shift ? polishLetter.toUpperCase() : polishLetter;",
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(code == Keyboard.SPACE)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            return \" \";",
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(code >= 48 && code <= 57)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            return String.fromCharCode(code);",
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(w3SearchLocale == \"ru\")",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            var codes:Array = [81,87,69,82,84,89,85,73,79,80,219,221,65,83,68,70,71,72,74,75,76,186,222,90,88,67,86,66,78,77,188,190,192];",
+        "            var letters:String = \"йцукенгшщзхъфывапролджэячсмитьбюё\";",
+        "            var index:int = codes.indexOf(code);",
+        "            if(index >= 0)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               var ru:String = letters.charAt(index);",
+        "               return shift ? ru.toUpperCase() : ru;",
+        {
+          "line": 71,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         else if(code >= 65 && code <= 90)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            var en:String = String.fromCharCode(code);",
+        "            return shift ? en : en.toLowerCase();",
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         return code == 189 ? \"-\" : \"\";",
+        {
+          "line": 71,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function onW3SearchFocus(event:FocusEvent) : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         w3Search.borderColor = 13809776;",
+        "         w3SearchCaret.visible = true;",
+        "         updateW3SearchCaret();",
+        "         dispatchEvent(new GameEvent(GameEvent.CALL,\"OnW3TTSAudioCommand\",[\"search_focus\"]));",
+        {
+          "line": 71,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function onW3SearchBlur(event:FocusEvent) : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         w3Search.borderColor = 10847824;",
+        "         w3SearchCaret.visible = false;",
+        "         dispatchEvent(new GameEvent(GameEvent.CALL,\"OnW3TTSAudioCommand\",[\"search_blur\"]));",
+        {
+          "line": 71,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function onW3SearchRemoved(event:Event) : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         InputDelegate.getInstance().removeEventListener(InputEvent.INPUT,onW3SearchInput);",
+        "         for each(var view:DisplayObject in [w3Search,w3SearchDisplay,w3SearchCaret,w3SearchIcon,w3SearchClear])",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            if(view && view.parent)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               view.parent.removeChild(view);",
+        {
+          "line": 71,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         dispatchEvent(new GameEvent(GameEvent.CALL,\"OnW3TTSAudioCommand\",[\"search_blur\"]));"
+      ]
+    },
+    {
+      "start": 194,
+      "end": 194,
+      "lines": [
+        "         if(_dataBindingKey == \"alchemy.list\" && !w3SearchRefresh)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3SearchRaw = _loc3_ ? _loc3_.concat() : [];",
+        "            if(w3SearchRaw.length)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               w3SearchEnabled = Boolean(w3SearchRaw[0].w3SearchEnabled);",
+        "               if(w3SearchEnabled)",
+        {
+          "line": 1,
+          "indent": "               ",
+          "tail": ""
+        },
+        "                  buildW3Search();",
+        {
+          "line": 71,
+          "indent": "               ",
+          "tail": ""
+        },
+        {
+          "line": 71,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        }
+      ]
+    },
+    {
+      "start": 197,
+      "end": 197,
+      "lines": [
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(w3SearchEnabled)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            _loc3_ = filterW3Search(_loc3_);"
+      ]
+    },
+    {
+      "start": 301,
+      "end": 302,
+      "lines": [
+        "         if(Boolean(_loc3_) && _loc3_.isOpen() && _loc3_.IsSubListItemSelected())"
+      ]
+    },
+    {
+      "start": 393,
+      "end": 393,
+      "lines": [
+        "      ",
+        "      private function buildW3DescriptionToggle() : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         if(w3DescriptionToggle || !w3Search || !w3Search.parent)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 191,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         w3DescriptionToggle = new Sprite();",
+        "         w3DescriptionToggle.x = w3Search.x + w3Search.width + 12;",
+        "         w3DescriptionToggle.y = w3Search.y + (w3Search.height - 20) / 2;",
+        "         w3DescriptionToggle.buttonMode = true;",
+        "         w3DescriptionToggle.mouseChildren = false;",
+        "         w3Search.parent.addChild(w3DescriptionToggle);",
+        "         w3DescriptionLabel = new TextField();",
+        "         w3DescriptionLabel.defaultTextFormat = new TextFormat(\"$NormalFont\",14,12166265);",
+        "         w3DescriptionLabel.x = 22;",
+        "         w3DescriptionLabel.y = -1;",
+        "         w3DescriptionLabel.width = 205;",
+        "         w3DescriptionLabel.height = 22;",
+        "         w3DescriptionLabel.mouseEnabled = false;",
+        "         w3DescriptionLabel.selectable = false;",
+        "         w3DescriptionToggle.addChild(w3DescriptionLabel);",
+        "         w3DescriptionToggle.addEventListener(MouseEvent.CLICK,onW3DescriptionToggle);",
+        "         drawW3DescriptionToggle();",
+        {
+          "line": 71,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function drawW3DescriptionToggle() : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         if(!w3DescriptionToggle)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 191,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         w3DescriptionToggle.graphics.clear();",
+        "         w3DescriptionToggle.graphics.beginFill(0,0);",
+        "         w3DescriptionToggle.graphics.drawRect(0,0,227,20);",
+        "         w3DescriptionToggle.graphics.endFill();",
+        "         w3DescriptionToggle.graphics.lineStyle(1,10848862,0.9);",
+        "         w3DescriptionToggle.graphics.beginFill(1512979,0.95);",
+        "         w3DescriptionToggle.graphics.drawRect(0,1,15,15);",
+        "         w3DescriptionToggle.graphics.endFill();",
+        "         if(w3DescriptionEnabled)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3DescriptionToggle.graphics.lineStyle(2,13944225,1);",
+        "            w3DescriptionToggle.graphics.moveTo(3,8);",
+        "            w3DescriptionToggle.graphics.lineTo(6,12);",
+        "            w3DescriptionToggle.graphics.lineTo(12,4);",
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         w3DescriptionLabel.text = w3SearchLocale == \"ru\" ? \"Искать в тексте\" : (w3SearchLocale == \"pl\" ? \"Szukaj w tekście\" : (w3SearchLocale == \"it\" ? \"Cerca nel testo\" : \"Search descriptions\"));",
+        {
+          "line": 71,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function onW3DescriptionToggle(event:MouseEvent) : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         event.stopImmediatePropagation();",
+        "         w3DescriptionEnabled = !w3DescriptionEnabled;",
+        "         drawW3DescriptionToggle();",
+        "         onW3SearchChange();",
+        {
+          "line": 71,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function w3DescriptionMatch(item:Object, query:String) : Boolean",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         var raw:String = item.w3SearchText ? String(item.w3SearchText) : \"\";",
+        "         var cached:Object = w3DescriptionCache[item];",
+        "         if(!cached || cached.raw != raw)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            if(!w3DescriptionNormalizer)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               w3DescriptionNormalizer = new TextField();",
+        "               w3DescriptionNormalizer.multiline = true;",
+        {
+          "line": 71,
+          "indent": "            ",
+          "tail": ""
+        },
+        "            w3DescriptionNormalizer.htmlText = raw.replace(/<!--[\\s\\S]*?-->/g,\"\").replace(/<img\\b[^>]*>/gi,\" \").replace(/<br\\s*\\/?\\s*>|<\\/(?:p|div|li)>/gi,\" \");",
+        "            cached = {",
+        "               \"raw\":raw,",
+        "               \"value\":w3DescriptionNormalizer.text.replace(/[\\s\\u00a0]+/g,\" \").toLocaleLowerCase()",
+        "            };",
+        "            w3DescriptionCache[item] = cached;",
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         var needle:String = query.replace(/[\\s\\u00a0]+/g,\" \").toLocaleLowerCase();",
+        "         return needle.length > 0 && cached.value.indexOf(needle) >= 0;",
+        {
+          "line": 71,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function w3HighlightTarget() : TextField",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         var item:DisplayObject = parent;",
+        "         while(item && !(item is AlchemyMenu))",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            item = item.parent;",
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         var menu:AlchemyMenu = item as AlchemyMenu;",
+        "         if(!menu)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            return null;",
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         return menu.mcCraftedItemTooltipModule && menu.mcCraftedItemTooltipModule.visible ? menu.mcCraftedItemTooltipModule.txtItemDescription : null;",
+        {
+          "line": 71,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function w3UpdateHighlightSearch() : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         var query:String = w3DescriptionEnabled && w3Search && w3Search.visible ? w3Search.text.replace(/[\\s\\u00a0]+/g,\" \").toLocaleLowerCase() : \"\";",
+        "         if(query == \" \")",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            query = \"\";",
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(query == w3HighlightQuery)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 191,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(w3HighlightQuery == \"\" && query != \"\")",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            addEventListener(Event.ENTER_FRAME,w3RefreshHighlight,false,0,true);",
+        "            addEventListener(Event.REMOVED_FROM_STAGE,w3StopHighlight,false,0,true);",
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         w3RestoreHighlight();",
+        "         w3HighlightQuery = query;",
+        "         if(query == \"\")",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3StopHighlight();",
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 104,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3RefreshHighlight();",
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 71,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function w3StopHighlight(event:Event = null) : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         removeEventListener(Event.ENTER_FRAME,w3RefreshHighlight);",
+        "         removeEventListener(Event.REMOVED_FROM_STAGE,w3StopHighlight);",
+        "         w3HighlightQuery = \"\";",
+        "         w3RestoreHighlight();",
+        {
+          "line": 71,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function w3RestoreHighlight() : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         if(w3HighlightField && w3OriginalColors.length && w3HighlightField.htmlText == w3AppliedHTML)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            var format:TextFormat = new TextFormat();",
+        "            for each(var run:Array in w3OriginalColors)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               format.color = run[2];",
+        "               w3HighlightField.setTextFormat(format,run[0],run[1]);",
+        {
+          "line": 71,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         w3HighlightField = null;",
+        "         w3AppliedHTML = null;",
+        "         w3OriginalColors = [];",
+        {
+          "line": 71,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function w3RefreshHighlight(event:Event = null) : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         if(!stage || !w3Search || !w3Search.visible)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            w3StopHighlight();",
+        {
+          "line": 191,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         var now:int = getTimer();",
+        "         if(event && now - w3HighlightCheckedAt < 100)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 191,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         w3HighlightCheckedAt = now;",
+        "         var field:TextField = w3HighlightTarget();",
+        "         var view:DisplayObject = field;",
+        "         while(view)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            if(!view.visible)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               field = null;",
+        "               break;",
+        {
+          "line": 71,
+          "indent": "            ",
+          "tail": ""
+        },
+        "            view = view.parent;",
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(field && field.stage != stage)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            field = null;",
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         if(field == w3HighlightField && (!field || field.htmlText == w3AppliedHTML))",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 191,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         w3RestoreHighlight();",
+        "         if(!field)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        {
+          "line": 191,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         w3HighlightField = field;",
+        "         var format:TextFormat = new TextFormat();",
+        "         format.color = 16765554;",
+        "         var ranges:Array = w3FindHighlightRanges(field.text,w3HighlightQuery);",
+        "         for each(var range:Array in ranges)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            var color:Object = field.getTextFormat(range[0],range[1]).color;",
+        "            if(color != null)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               w3OriginalColors.push([range[0],range[1],color]);",
+        {
+          "line": 71,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 104,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               w3RememberMixedColors(field,range[0],range[1]);",
+        {
+          "line": 71,
+          "indent": "            ",
+          "tail": ""
+        },
+        "            field.setTextFormat(format,range[0],range[1]);",
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         w3AppliedHTML = field.htmlText;",
+        {
+          "line": 71,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function w3RememberMixedColors(field:TextField, start:int, end:int) : void",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         var runStart:int = start;",
+        "         var color:Object = field.getTextFormat(start,start + 1).color;",
+        "         var index:int = start + 1;",
+        "         while(index < end)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            var nextColor:Object = field.getTextFormat(index,index + 1).color;",
+        "            if(nextColor != color)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               w3OriginalColors.push([runStart,index,color]);",
+        "               runStart = index;",
+        "               color = nextColor;",
+        {
+          "line": 71,
+          "indent": "            ",
+          "tail": ""
+        },
+        "            index++;",
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         w3OriginalColors.push([runStart,end,color]);",
+        {
+          "line": 71,
+          "indent": "      ",
+          "tail": ""
+        },
+        "      ",
+        "      private function w3FindHighlightRanges(raw:String, query:String) : Array",
+        {
+          "line": 1,
+          "indent": "      ",
+          "tail": ""
+        },
+        "         var folded:String = \"\";",
+        "         var starts:Array = [];",
+        "         var ends:Array = [];",
+        "         var inSpace:Boolean = false;",
+        "         var index:int = 0;",
+        "         while(index < raw.length)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            var character:String = raw.charAt(index);",
+        "            var space:Boolean = /[\\s\\u00a0]/.test(character);",
+        "            if(space && inSpace)",
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               ends[ends.length - 1] = index + 1;",
+        {
+          "line": 71,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 104,
+          "indent": "            ",
+          "tail": ""
+        },
+        {
+          "line": 1,
+          "indent": "            ",
+          "tail": ""
+        },
+        "               inSpace = space;",
+        "               var piece:String = space ? \" \" : character.toLocaleLowerCase();",
+        "               folded += piece;",
+        "               var unit:int = 0;",
+        "               while(unit < piece.length)",
+        {
+          "line": 1,
+          "indent": "               ",
+          "tail": ""
+        },
+        "                  starts.push(index);",
+        "                  ends.push(index + 1);",
+        "                  unit++;",
+        {
+          "line": 71,
+          "indent": "               ",
+          "tail": ""
+        },
+        {
+          "line": 71,
+          "indent": "            ",
+          "tail": ""
+        },
+        "            index++;",
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         var result:Array = [];",
+        "         if(!query.length)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            return result;",
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         var match:int = folded.indexOf(query);",
+        "         while(match >= 0)",
+        {
+          "line": 1,
+          "indent": "         ",
+          "tail": ""
+        },
+        "            result.push([starts[match],ends[match + query.length - 1]]);",
+        "            match = folded.indexOf(query,match + query.length);",
+        {
+          "line": 71,
+          "indent": "         ",
+          "tail": ""
+        },
+        "         return result;",
+        {
+          "line": 71,
+          "indent": "      ",
+          "tail": ""
+        }
+      ]
+    }
+  ],
+  "screen": "alchemy",
+  "compile_order": 1,
+  "release_metadata_sha256": "2a232507da7801fc9594a77624cbcce702d1d4e16233c3cc7494fd74f04b8a6d"
+}
