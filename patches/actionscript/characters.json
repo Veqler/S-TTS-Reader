@@ -4,8 +4,8 @@
   "resource": "gameplay/gui_new/swf/glossary/panel_glossary_encyclopedia.redswf",
   "output": "ui-source/characters/GlossaryEncyclopediaMenu.as",
   "release_bundle": "mods/modW3TTSTW3SEGlossaryCharacters/content/blob0.bundle",
-  "release_bundle_sha256": "fcaac2d6b6ec3e2bdaad321ecb14465f64aaa654aeeed7431e5eaacd1e8b58c0",
-  "release_swf_sha256": "fed8d44644a0079744e26f5f94b2958a8d222488fec50343e8e1f9429538cebd",
+  "release_bundle_sha256": "2d3574e89e00b4da394de8eb0d19a0e6ef285d010cbf6d3b430afe660ab29405",
+  "release_swf_sha256": "bcc5689321336ae676471e5b80fb2137f63f3b92bcb072c16aa35d8076e84c99",
   "baseline_lines_sha256": "6b277c05031a50dbf1d0451c7d67e0129d086040a2ebe1b4ad2b437f822668ef",
   "result_sha256": "a7f0de64e009206d23092ffa84b83ed41f986fa8121a5056afb0faafc43464e4",
   "encoding": "utf-8",
@@ -3652,5 +3652,6 @@
   ],
   "screen": "characters",
   "compile_order": 1,
-  "release_metadata_sha256": "bcf7013eb79957ec348c798399d4551d43cbe266ae8b2f9ba589bb349f648999"
+  "release_metadata_sha256": "4cce44289b35b54ae37c9c5e75300a72ec1c255a4bf66d9f71515ac3af755d67",
+  "fix_scaleform_extensions": true
 }

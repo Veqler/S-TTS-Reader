@@ -1,27 +1,27 @@
 {
   "nexus_version": "1.1",
-  "tag": "v1.1",
+  "tag": "v1.1.1",
   "release_version": "1.1",
   "archives": {
-    "S+TTS-Reader-1.1-EN-RU.zip": {
+    "S+TTS-Reader-1.1-EN-RU-GlossaryFix.zip": {
       "edition": "EN-RU",
       "language_pack": "ru-en",
-      "size": 491838876,
-      "sha256": "405d6eeb82a3710ded0d681bc973ce063eff339b62f86af0b1c3e102387ebc9b",
+      "size": 513077061,
+      "sha256": "2477296e2a2dd1456ddcf914b1e3cfcadcc33f0de1d139b4d8759cf3beb1d23d",
       "config_sha256": "ea7407176730fef13dde192e81057227df248ae108cc274bfb5a2ed367b382a8"
     },
-    "S+TTS-Reader-1.1-FR-ES-DE.zip": {
+    "S+TTS-Reader-1.1-FR-ES-DE-GlossaryFix.zip": {
       "edition": "FR-ES-DE",
       "language_pack": "fr-de-es",
-      "size": 447331501,
-      "sha256": "770992dd88fc88fc4c6ea8536e98c723d2a3786cef57a25b62d4bc7d2c1028f0",
+      "size": 465009937,
+      "sha256": "3bef8182f1c28b1687bf40f49c7660bef178b0c5602a2fa9fd1f653934f506f0",
       "config_sha256": "576f204732dd132d011f48993445b1faf1f5cf40cf7e36d1f4e7b88ddc55bc90"
     },
-    "S+TTS-Reader-1.1-CN.zip": {
+    "S+TTS-Reader-1.1-CN-GlossaryFix.zip": {
       "edition": "CN",
       "language_pack": "cn",
-      "size": 586354318,
-      "sha256": "dc75ddfeff2a6ec62df5a5b02be433c224689db3d2a7f95b256ce8162118c1d9",
+      "size": 593374466,
+      "sha256": "e18ab36856d56c3de5c036b80e4cbe7aac3b333f696cf40dda8394c63e7e771c",
       "config_sha256": "0dcd85535ac3de5b1e61bb3e47d8414f3e8d0b9620604e828010693336d7cf9f"
     }
   },

@@ -1,10 +1,10 @@
-# Build and review S+TTS Reader 1.1 on Windows
+# Build and review S+TTS Reader v1.1.1 on Windows
 
-Use Windows x64, CPython 3.12.2, a locally installed copy of The Witcher 3 5.02 and matching REDkit data, Java 17 and FFDec 26.4.0. Use a short path for the output and an empty build folder outside the game installation. You can build against any one of the four [verified release ZIPs](https://github.com/Veqler/S-TTS-Reader/releases/tag/v1.1). That ZIP supplies the matching portable runtime, model assets, license notices and the exact search icon. The source checkout contains each edition's configuration.
+Use Windows x64, CPython 3.12.2, a locally installed copy of The Witcher 3 5.02 and matching REDkit data, Java 17 and FFDec 26.4.0. Use a short path for the output and an empty build folder outside the game installation. You can build against any one of the four [verified release ZIPs](https://github.com/Veqler/S-TTS-Reader/releases/tag/v1.1.1). That ZIP supplies the matching portable runtime, model assets, license notices and the exact search icon. The source checkout contains each edition's configuration.
 
 Set `$releaseZip`, `$game`, `$redkit`, `$java`, `$ffdec` and `$scratch` to the absolute paths for your ZIP, game, REDkit, Java executable, FFDec JAR and an empty working directory. Run the following in PowerShell from the repository root.
 
-For Italian and Polish, check out `v1.1-it-pl`, set `$env:STTS_SOURCE_EDITION = 'IT-PL'` in the build shell and use the exact IT/PL release ZIP. Leave that environment variable unset for EN/RU, FR/ES/DE and CN.
+Check out `v1.1.1` for the four ZIPs attached to this release. For Italian and Polish, set `$env:STTS_SOURCE_EDITION = 'IT-PL'` in the build shell and use the exact IT/PL release ZIP. Leave that environment variable unset for EN/RU, FR/ES/DE and CN.
 
 ## Verify and reconstruct sources
 

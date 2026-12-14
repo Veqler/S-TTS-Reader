@@ -4,8 +4,8 @@
   "resource": "gameplay/gui_new/swf/glossary/panel_glossary_books.redswf",
   "output": "ui-source/books/GlossaryBooksMenu.as",
   "release_bundle": "mods/modW3TTSTW3SEGlossaryBooks/content/blob0.bundle",
-  "release_bundle_sha256": "f0a00cb1e80491975885e0cbb73442dcd5d5c70af53a205858a3a3afc15e07e3",
-  "release_swf_sha256": "c36932d30fcc6538ee2cb6dc9828096a678a750f0f7196ea88e634a8f06de7da",
+  "release_bundle_sha256": "a90ee78041d6169bae1664f94ad6055b6e61b1440ed8ea378784ec03ad108ce2",
+  "release_swf_sha256": "eb8db3be87d0d7f48009ab191442eed06b5e158381a8500d3c5c38faedb51fa2",
   "baseline_lines_sha256": "6487f3faced96d42d067e346f0dfdca2f3cecbbb42232b872b8561b3a9b36b5e",
   "result_sha256": "1e69b90ac2f13bdad1580e2588976bf8de75cf5af9e60d1d770c6be3c5a4db68",
   "encoding": "utf-8",
@@ -3675,5 +3675,6 @@
   ],
   "screen": "books",
   "compile_order": 1,
-  "release_metadata_sha256": "2c26e3f7a4501712384a61fa34c7817fb82518331ca2f1cf95f11157964e2a38"
+  "release_metadata_sha256": "f3d7988fd7db7ad11ff984309f7c5e7050e76f1b6e23c81b762ba863cc8aa4ef",
+  "fix_scaleform_extensions": true
 }

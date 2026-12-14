@@ -1,3 +1,8 @@
+# v1.1.1
+
+- Fixed a Scaleform class reference that could leave Books, Characters and Bestiary blank in EN/RU, FR/ES/DE and CN.
+- Published full GitHub ZIPs with the fix for those editions. IT/PL keeps its previously verified archive.
+
 # S+TTS Reader 1.1
 
 - Supports the Steam DX12 build of The Witcher 3 5.02 with TW3SE 1.4.3.

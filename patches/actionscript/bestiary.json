@@ -4,8 +4,8 @@
   "resource": "gameplay/gui_new/swf/glossary/panel_glossary_bestiary.redswf",
   "output": "ui-source/bestiary/GlossaryBestiaryMenu.as",
   "release_bundle": "mods/modW3TTSTW3SEBestiary/content/blob0.bundle",
-  "release_bundle_sha256": "aa464b9f7f2a8ccfa55ae4ec15b04ea13a91ccf6ba06cd490e66abf1538c0af6",
-  "release_swf_sha256": "80032a38d30b613cb3cbb85ae5f561b47404e73332dca237578a820461a3b15e",
+  "release_bundle_sha256": "cf6f58f3a13d7227f7c6096dff226cf6225abfca2da7a5f7eafb18ea37658c63",
+  "release_swf_sha256": "d168d0e2f2437b2a01e1ef3fcdb39efd2bb46bca2639101f4e1e9aea2239f237",
   "baseline_lines_sha256": "8182de8b198255ad85804589ecde45b02f2c6af49f1d58c65abd06939216e397",
   "result_sha256": "2adfdb2ef43461be81abe4961514291d088222f1f5099383524c0ba8c55e2b84",
   "encoding": "utf-8",
@@ -3807,5 +3807,6 @@
   ],
   "screen": "bestiary",
   "compile_order": 1,
-  "release_metadata_sha256": "6e04b13c7f02beca60146f085baeee48a5190e4f832b9db4077012e479bda8bb"
+  "release_metadata_sha256": "f71cc76033d3cd72989a4ff6f383f8db954dc93de81dd1caa2043459a4d07840",
+  "fix_scaleform_extensions": true
 }
